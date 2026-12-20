@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HiLook e HiWatch: URL RTSP e configuração no Android, sem nuvem | Guias ProSight</title>
+<meta name="description" content="Como ativar RTSP e ONVIF em câmeras HiLook e HiWatch, o endereço exato do stream e as portas, e como assistir a elas no Android na sua rede doméstica.">
+<link rel="canonical" href="https://guides.dimitec.ca/pt-br/hilook-hiwatch/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/hilook-hiwatch/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/hilook-hiwatch/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/hilook-hiwatch/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/hilook-hiwatch/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/hilook-hiwatch/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/hilook-hiwatch/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/hilook-hiwatch/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/hilook-hiwatch/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/hilook-hiwatch/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/hilook-hiwatch/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/hilook-hiwatch/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/hilook-hiwatch/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/hilook-hiwatch/">
+<meta property="og:title" content="HiLook e HiWatch: URL RTSP e configuração no Android, sem nuvem | Guias ProSight">
+<meta property="og:description" content="Como ativar RTSP e ONVIF em câmeras HiLook e HiWatch, o endereço exato do stream e as portas, e como assistir a elas no Android na sua rede doméstica.">
+<meta property="og:url" content="https://guides.dimitec.ca/pt-br/hilook-hiwatch/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"pt-BR","name":"Como ver câmeras HiLook e HiWatch no Android sem a nuvem","description":"Como ativar RTSP e ONVIF em câmeras HiLook e HiWatch, o endereço exato do stream e as portas, e como assistir a elas no Android na sua rede doméstica.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Ative a câmera. Ela sai de fábrica SEM senha e não passa tráfego até ser ativada. Use um navegador no IP dela, ou a ferramenta SADP para encontrá-la. A senha deve ter de 8 a 16 caracteres, com pelo menos dois tipos de caractere."},{"@type":"HowToStep","position":2,"text":"Acerte o relógio antes de qualquer coisa. Configuration → System → System Settings → Time Settings (Configuração → Sistema → Configurações do sistema → Configurações de hora). Aponte para um servidor NTP e defina o fuso horário correto. Um relógio desajustado faz a autenticação ONVIF falhar com um erro enganoso."},{"@type":"HowToStep","position":3,"text":"Ative o ONVIF. Configuration → Network → Advanced Settings → Integration Protocol (Configuração → Rede → Configurações avançadas → Protocolo de integração) → marque Enable ONVIF. Ele vem DESLIGADO por padrão no firmware V5.5.0 e posteriores."},{"@type":"HowToStep","position":4,"text":"Adicione um usuário ONVIF nessa mesma página — clique em Add. Esse é um banco de contas SEPARADO do da interface web; o seu login de admin não existe para o ONVIF. Use o nome de usuário onvif, defina Level como Administrator e reutilize a senha de ativação."},{"@type":"HowToStep","position":5,"text":"Mude o menu suspenso de autenticação ONVIF de Digest para Digest&WS-UsernameToken e depois REINICIE a câmera. A mudança não tem efeito sem a reinicialização — é aqui que termina a maioria dos chamados de 'falha de autenticação ONVIF'."},{"@type":"HowToStep","position":6,"text":"Configure a autenticação RTSP. System → Security → Authentication (Sistema → Segurança → Autenticação): RTSP Authentication = digest/basic, RTSP Digest Algorithm = MD5, WEB Digest Algorithm = MD5. Clientes mais antigos precisam de Basic disponível; o Network Optix 6.1+ rejeita Basic e exige Digest."},{"@type":"HowToStep","position":7,"text":"Desative o Smart codec. Configuration → Video/Audio → Video: defina Video Encoding como H.264 (não H.264+ nem H.265+), perfil High e uma taxa de bits de no máximo 4096 kbps. As variantes '+' são proprietárias e quebram decodificadores de terceiros."},{"@type":"HowToStep","position":8,"text":"Desative o bloqueio de login enquanto faz a configuração inicial. Maintenance and Security → Security → Login Management (Manutenção e segurança → Segurança → Gerenciamento de login) → desmarque Enable Illegal Login Lock (interface antiga: System → Security → Security Service). Ele coloca o IP do seu VMS na lista de bloqueio após algumas tentativas falhas e causa uma falha do tipo 'funcionou e depois parou'."},{"@type":"HowToStep","position":9,"text":"Teste o stream: ffprobe -rtsp_transport tcp \"rtsp://onvif:PASS@IP:554/Streaming/Channels/101\""},{"@type":"HowToStep","position":10,"text":"Fórmula do ID de canal: (canal × 100) + stream, em que 1=principal, 2=sub, 3=terceiro. Canal 1 principal = 101. Em um NVR com 16 entradas analógicas, os canais digitais começam em 17, então 1701."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/pt-br/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> Guias de câmeras ProSight</a>
+  <nav aria-label="Site"><a href="/pt-br/">Todas as marcas</a><a href="https://thebestjason.github.io/camera-lookup/">Consulta de modelos</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">Plataforma Hikvision</p>
+<h1>Como ver câmeras HiLook e HiWatch no Android sem a nuvem</h1>
+<p class="lede">As câmeras HiLook e HiWatch usam a plataforma <strong>Hikvision</strong>. Este guia abrange Hikvision, Annke, HiLook, HiWatch, Anpviz e unidades OEM da Hikvision vendidas por outras marcas (identifique pelo caminho /Streaming/Channels/ ou por um IP padrão 192.0.0.64 / 192.168.1.64). Siga os passos para ativar o stream de vídeo local da câmera e depois adicione-a a um visualizador como o ProSight.</p>
+
+<section class="facts">
+  <h2>Referência rápida</h2>
+  <dl>
+    <dt>Endereço do stream</dt><dd><ul class="plain"><li><code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/Streaming/Channels/101</code></li></ul><span class="small">&lt;u&gt; e &lt;p&gt; são o usuário e a senha da câmera; &lt;ip&gt; é o endereço dela na sua rede.</span></dd>
+    <dt>Portas</dt><dd>ONVIF 80 · RTSP 554 · SDK 8000 (não é ONVIF)</dd>
+    <dt>Modelos na nossa consulta</dt><dd>11 — <a href="https://thebestjason.github.io/camera-lookup/">encontre o seu modelo exato</a></dd>
+  </dl>
+</section>
+
+<h2>Configure a câmera, passo a passo</h2>
+<ol class="steps">
+  <li>Ative a câmera. Ela sai de fábrica SEM senha e não passa tráfego até ser ativada. Use um navegador no IP dela, ou a ferramenta SADP para encontrá-la. A senha deve ter de 8 a 16 caracteres, com pelo menos dois tipos de caractere.</li>
+  <li>Acerte o relógio antes de qualquer coisa. Configuration → System → System Settings → Time Settings (Configuração → Sistema → Configurações do sistema → Configurações de hora). Aponte para um servidor NTP e defina o fuso horário correto. Um relógio desajustado faz a autenticação ONVIF falhar com um erro enganoso.</li>
+  <li>Ative o ONVIF. Configuration → Network → Advanced Settings → Integration Protocol (Configuração → Rede → Configurações avançadas → Protocolo de integração) → marque Enable ONVIF. Ele vem DESLIGADO por padrão no firmware V5.5.0 e posteriores.</li>
+  <li>Adicione um usuário ONVIF nessa mesma página — clique em Add. Esse é um banco de contas SEPARADO do da interface web; o seu login de admin não existe para o ONVIF. Use o nome de usuário onvif, defina Level como Administrator e reutilize a senha de ativação.</li>
+  <li>Mude o menu suspenso de autenticação ONVIF de Digest para Digest&amp;WS-UsernameToken e depois REINICIE a câmera. A mudança não tem efeito sem a reinicialização — é aqui que termina a maioria dos chamados de 'falha de autenticação ONVIF'.</li>
+  <li>Configure a autenticação RTSP. System → Security → Authentication (Sistema → Segurança → Autenticação): RTSP Authentication = digest/basic, RTSP Digest Algorithm = MD5, WEB Digest Algorithm = MD5. Clientes mais antigos precisam de Basic disponível; o Network Optix 6.1+ rejeita Basic e exige Digest.</li>
+  <li>Desative o Smart codec. Configuration → Video/Audio → Video: defina Video Encoding como H.264 (não H.264+ nem H.265+), perfil High e uma taxa de bits de no máximo 4096 kbps. As variantes '+' são proprietárias e quebram decodificadores de terceiros.</li>
+  <li>Desative o bloqueio de login enquanto faz a configuração inicial. Maintenance and Security → Security → Login Management (Manutenção e segurança → Segurança → Gerenciamento de login) → desmarque Enable Illegal Login Lock (interface antiga: System → Security → Security Service). Ele coloca o IP do seu VMS na lista de bloqueio após algumas tentativas falhas e causa uma falha do tipo 'funcionou e depois parou'.</li>
+  <li>Teste o stream: <code>ffprobe -rtsp_transport tcp &quot;rtsp://onvif:PASS@IP:554/Streaming/Channels/101&quot;</code></li>
+  <li>Fórmula do ID de canal: (canal × 100) + stream, em que 1=principal, 2=sub, 3=terceiro. Canal 1 principal = 101. Em um NVR com 16 entradas analógicas, os canais digitais começam em 17, então 1701.</li>
+</ol>
+<p class="small">Verifique a partir de um computador (opcional): <code>ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height &quot;rtsp://&lt;user&gt;:&lt;pass&gt;@&lt;ip&gt;:554/Streaming/Channels/101&quot;</code></p>
+
+<h2>Adicione ao ProSight</h2>
+<ol class="steps">
+  <li>Confira se o celular está na mesma rede Wi-Fi que a câmera.</li>
+  <li>Abra o ProSight e vá em <strong>Settings → Camera Pairing</strong> (Configurações → Pareamento de câmeras). O ProSight procura câmeras na sua rede.</li>
+  <li>Toque em <strong>Pair</strong> (Parear) ao lado da sua câmera e entre com o usuário e a senha da câmera.</li>
+  <li>Se ela não for encontrada, toque em <strong>Add by RTSP URL</strong> (Adicionar por URL RTSP) e digite o endereço do stream acima com o IP, o usuário e a senha da sua câmera. <strong>Manual setup (advanced)</strong> (Configuração manual, avançada) permite que você mesmo defina a porta e o caminho.</li>
+</ol>
+
+<p class="small">A conversa bidirecional e o pan/tilt/zoom exigem o ONVIF ativado, além do RTSP.</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> é um app Android gratuito e sem anúncios que mostra até oito câmeras RTSP/ONVIF da sua rede doméstica, com som, conversa bidirecional, PTZ e alertas de movimento. O vídeo vai direto da câmera para o celular.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=pt-BR&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Dhilook-hiwatch-pt-br">Disponível no Google Play</a></p>
+  <p class="small">Funciona apenas na mesma rede das câmeras (sem visualização remota). Android 8.0 ou mais recente. Uma assinatura opcional, o ProSight Plus, adiciona visualização dividida e em quatro telas, snapshots, gravação e detecção de pessoas no próprio aparelho. Os menus do app estão em inglês.</p>
+</aside>
+
+<h2>Mesma plataforma, mesmos passos</h2><ul><li><a href="/pt-br/hikvision/">Hikvision</a></li><li><a href="/pt-br/annke/">Annke</a></li><li><a href="/pt-br/anpviz/">Anpviz</a></li></ul>
+<p class="small">Verificado pela última vez em 2026-12-20.</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">Idioma: <a href="/hilook-hiwatch/" hreflang="en" lang="en">English</a> · <a href="/de/hilook-hiwatch/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/hilook-hiwatch/" hreflang="fr" lang="fr">Français</a> · <a href="/es/hilook-hiwatch/" hreflang="es" lang="es">Español</a> · <a href="/it/hilook-hiwatch/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/hilook-hiwatch/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/hilook-hiwatch/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/hilook-hiwatch/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/hilook-hiwatch/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/hilook-hiwatch/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/hilook-hiwatch/" hreflang="id" lang="id">Bahasa Indonesia</a> · <strong lang="pt-BR">Português (Brasil)</strong></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Imprensa</a> · <a href="https://prosight.dimitec.ca/privacy.html">Privacidade do ProSight</a></div>
+  <div class="small">Os passos vêm da nossa referência <a href="https://thebestjason.github.io/camera-lookup/">Consulta de modelos de câmera</a>. Atualizações de firmware mudam os menus e podem desativar protocolos de uma versão para outra, então confira com a câmera que você tem em mãos. As marcas pertencem aos seus respectivos donos; este site não tem vínculo com elas.</div>
+</div></footer>
+</body>
+</html>

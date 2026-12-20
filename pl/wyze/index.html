@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wyze: adres RTSP i konfiguracja na Androidzie bez chmury | Poradniki ProSight</title>
+<meta name="description" content="Jak włączyć RTSP i ONVIF w kamerach Wyze, dokładny adres strumienia i porty oraz jak oglądać obraz na Androidzie w sieci domowej.">
+<link rel="canonical" href="https://guides.dimitec.ca/pl/wyze/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/wyze/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/wyze/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/wyze/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/wyze/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/wyze/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/wyze/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/wyze/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/wyze/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/wyze/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/wyze/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/wyze/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/wyze/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/wyze/">
+<meta property="og:title" content="Wyze: adres RTSP i konfiguracja na Androidzie bez chmury | Poradniki ProSight">
+<meta property="og:description" content="Jak włączyć RTSP i ONVIF w kamerach Wyze, dokładny adres strumienia i porty oraz jak oglądać obraz na Androidzie w sieci domowej.">
+<meta property="og:url" content="https://guides.dimitec.ca/pl/wyze/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pl">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"pl","name":"Jak oglądać kamery Wyze na Androidzie bez chmury","description":"Jak włączyć RTSP i ONVIF w kamerach Wyze, dokładny adres strumienia i porty oraz jak oglądać obraz na Androidzie w sieci domowej.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Zrozum, co wybierasz. Firmware RTSP od Wyze to wycofana wersja beta, dostępna tylko dla Cam v2, Cam v3 i Cam Pan v1. Wyze usunęło pliki do pobrania i deklaruje, że nie zobowiązuje się do dalszego utrzymania. Wgranie go blokuje też wszystkie przyszłe funkcje aplikacji i destabilizuje Cam Plus AI. Żaden model Wyze nie ma i nigdy nie miał ONVIF."},{"@type":"HowToStep","position":2,"text":"Lepszą drogą dla prawie wszystkich jest docker-wyze-bridge (mrlt8/docker-wyze-bridge), który obsługuje protokół P2P TUTK od Wyze na FABRYCZNYM firmware i publikuje obraz ponownie jako RTSP, WebRTC, RTMP i LL-HLS. Obsługuje około 20 modeli, w tym od v1 do v4, v3 Pro, wszystkie warianty Pan, Outdoor, Doorbell i Floodlight."},{"@type":"HowToStep","position":3,"text":"Dla mostu: zdobądź Wyze API Key i Key ID w portalu deweloperskim Wyze — są wymagane od maja 2024 oprócz danych logowania do konta."},{"@type":"HowToStep","position":4,"text":"Uruchom kontener, a następnie pobieraj strumień z rtsp://BRIDGE-HOST:8554/CAMERA-NICKNAME. Zdjęcia (snapshoty) są pod http://BRIDGE-HOST:5000/snapshot/CAMERA-NICKNAME.jpg, a interfejs WWW działa na porcie 5000."},{"@type":"HowToStep","position":5,"text":"Jeśli jednak wybierzesz drogę przez firmware: pobierz wersję z RTSP z mirrora społeczności (Lukejb14/Wyze-RTSP lub whotookmylogin/Wyze-RTSP), zmień nazwę pliku na demo.bin na karcie microSD sformatowanej w FAT32, włóż kartę i przytrzymaj przycisk Setup podczas włączania zasilania, aż dioda zacznie świecić ciągłym niebieskim światłem."},{"@type":"HowToStep","position":6,"text":"Następnie w aplikacji Wyze: wybierz kamerę → Settings → Advanced Settings → RTSP → włącz → utwórz nazwę użytkownika i hasło (od 4 do 10 znaków, tylko litery i cyfry) → Generate URL. Menu RTSP pojawia się dopiero po wgraniu firmware'u."},{"@type":"HowToStep","position":7,"text":"Test: ffprobe -rtsp_transport tcp \"rtsp://user:pass@IP:554/live\""},{"@type":"HowToStep","position":8,"text":"gtxaspec/wz_mini_hacks to trzecia opcja — własny firmware dla kamer Wyze opartych na układach Ingenic, który przywraca RTSP w modelach, których Wyze nigdy nie obsługiwało."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/pl/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> Poradniki kamer ProSight</a>
+  <nav aria-label="Site"><a href="/pl/">Wszystkie marki</a><a href="https://thebestjason.github.io/camera-lookup/">Wyszukiwarka modeli</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">Wyze</p>
+<h1>Jak oglądać kamery Wyze na Androidzie bez chmury</h1>
+<p class="lede">Kamery Wyze działają na platformie <strong>Wyze</strong>. Ten poradnik dotyczy następujących urządzeń: Wyze Cam v2, v3 i Pan v1 przez wycofany firmware; wszystkie inne przez docker-wyze-bridge. Wykonaj poniższe kroki, aby włączyć lokalny strumień wideo kamery, a potem dodaj ją do przeglądarki obrazu, takiej jak ProSight.</p>
+
+<section class="facts">
+  <h2>W skrócie</h2>
+  <dl>
+    <dt>Adres strumienia</dt><dd><ul class="plain"><li><code>rtsp://&lt;bridge&gt;:8554/&lt;nickname&gt;</code></li></ul><span class="small">&lt;u&gt; i &lt;p&gt; to nazwa użytkownika i hasło kamery; &lt;ip&gt; to jej adres w twojej sieci.</span></dd>
+    
+    <dt>Modele w naszej wyszukiwarce</dt><dd>21 — <a href="https://thebestjason.github.io/camera-lookup/">znajdź swój model</a></dd>
+  </dl>
+</section>
+
+<h2>Konfiguracja kamery krok po kroku</h2>
+<ol class="steps">
+  <li>Zrozum, co wybierasz. Firmware RTSP od Wyze to wycofana wersja beta, dostępna tylko dla Cam v2, Cam v3 i Cam Pan v1. Wyze usunęło pliki do pobrania i deklaruje, że nie zobowiązuje się do dalszego utrzymania. Wgranie go blokuje też wszystkie przyszłe funkcje aplikacji i destabilizuje Cam Plus AI. Żaden model Wyze nie ma i nigdy nie miał ONVIF.</li>
+  <li>Lepszą drogą dla prawie wszystkich jest docker-wyze-bridge (mrlt8/docker-wyze-bridge), który obsługuje protokół P2P TUTK od Wyze na FABRYCZNYM firmware i publikuje obraz ponownie jako RTSP, WebRTC, RTMP i LL-HLS. Obsługuje około 20 modeli, w tym od v1 do v4, v3 Pro, wszystkie warianty Pan, Outdoor, Doorbell i Floodlight.</li>
+  <li>Dla mostu: zdobądź Wyze API Key i Key ID w portalu deweloperskim Wyze — są wymagane od maja 2024 oprócz danych logowania do konta.</li>
+  <li>Uruchom kontener, a następnie pobieraj strumień z <code>rtsp://BRIDGE-HOST:8554/CAMERA-NICKNAME</code>. Zdjęcia (snapshoty) są pod <code>http://BRIDGE-HOST:5000/snapshot/CAMERA-NICKNAME.jpg</code>, a interfejs WWW działa na porcie 5000.</li>
+  <li>Jeśli jednak wybierzesz drogę przez firmware: pobierz wersję z RTSP z mirrora społeczności (Lukejb14/Wyze-RTSP lub whotookmylogin/Wyze-RTSP), zmień nazwę pliku na demo.bin na karcie microSD sformatowanej w FAT32, włóż kartę i przytrzymaj przycisk Setup podczas włączania zasilania, aż dioda zacznie świecić ciągłym niebieskim światłem.</li>
+  <li>Następnie w aplikacji Wyze: wybierz kamerę → Settings → Advanced Settings → RTSP → włącz → utwórz nazwę użytkownika i hasło (od 4 do 10 znaków, tylko litery i cyfry) → Generate URL. Menu RTSP pojawia się dopiero po wgraniu firmware'u.</li>
+  <li>Test: <code>ffprobe -rtsp_transport tcp &quot;rtsp://user:pass@IP:554/live&quot;</code></li>
+  <li>gtxaspec/wz_mini_hacks to trzecia opcja — własny firmware dla kamer Wyze opartych na układach Ingenic, który przywraca RTSP w modelach, których Wyze nigdy nie obsługiwało.</li>
+</ol>
+<p class="small">Sprawdzenie z komputera (opcjonalnie): <code>ffprobe -v warning -rtsp_transport tcp &quot;rtsp://&lt;bridge-host&gt;:8554/&lt;camera-nickname&gt;&quot;</code></p>
+
+<h2>Dodaj kamerę do ProSight</h2>
+<ol class="steps">
+  <li>Upewnij się, że telefon jest w tej samej sieci Wi-Fi co kamera.</li>
+  <li>Otwórz ProSight i przejdź do <strong>Settings → Camera Pairing</strong> (Ustawienia → Parowanie kamer). ProSight wyszuka kamery w twojej sieci.</li>
+  <li>Stuknij <strong>Pair</strong> (Paruj) obok swojej kamery i zaloguj się nazwą użytkownika i hasłem kamery.</li>
+  <li>Jeśli kamera nie zostanie znaleziona, stuknij <strong>Add by RTSP URL</strong> (Dodaj przez adres RTSP) i wpisz podany wyżej adres strumienia z adresem IP, nazwą użytkownika i hasłem kamery. <strong>Manual setup (advanced)</strong> (konfiguracja ręczna, zaawansowana) pozwala samodzielnie ustawić port i ścieżkę.</li>
+</ol>
+<p class="note"><strong>Wskazówka z aplikacji dla Wyze:</strong> Wyze wymaga wgrania opcjonalnego firmware'u z RTSP, a dane logowania ustawiasz samodzielnie.</p>
+<p class="small">Dwukierunkowa rozmowa i sterowanie obrotem/pochyleniem/zoomem wymagają włączenia oprócz RTSP także ONVIF.</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> to darmowa aplikacja na Androida bez reklam, która wyświetla do ośmiu kamer RTSP/ONVIF w twojej sieci domowej — z dźwiękiem, dwukierunkową rozmową, sterowaniem PTZ i powiadomieniami o ruchu. Obraz trafia prosto z kamery na telefon.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=pl&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Dwyze-pl">Pobierz z Google Play</a></p>
+  <p class="small">Działa tylko w tej samej sieci co kamery (bez podglądu zdalnego). Android 8.0 lub nowszy. Opcjonalna subskrypcja ProSight Plus dodaje widok dzielony i poczwórny, zdjęcia z kamer, nagrywanie oraz wykrywanie osób na urządzeniu. Menu aplikacji są w języku angielskim.</p>
+</aside>
+
+
+<p class="small">Ostatnio sprawdzono: 2026-12-20.</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">Język: <a href="/wyze/" hreflang="en" lang="en">English</a> · <a href="/de/wyze/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/wyze/" hreflang="fr" lang="fr">Français</a> · <a href="/es/wyze/" hreflang="es" lang="es">Español</a> · <a href="/it/wyze/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/wyze/" hreflang="nl" lang="nl">Nederlands</a> · <strong lang="pl">Polski</strong> · <a href="/tr/wyze/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/wyze/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/wyze/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/wyze/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/wyze/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Dla prasy</a> · <a href="https://prosight.dimitec.ca/privacy.html">Prywatność w ProSight</a></div>
+  <div class="small">Kroki pochodzą z naszej <a href="https://thebestjason.github.io/camera-lookup/">wyszukiwarki modeli kamer</a>. Aktualizacje firmware'u zmieniają menu i potrafią wyłączać protokoły między wersjami, więc porównuj wszystko z kamerą, którą masz przed sobą. Nazwy marek należą do ich właścicieli; ta strona nie jest z nimi powiązana.</div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring, Arlo, Nest, Blink: kun je ze via RTSP bekijken? | ProSight-handleidingen</title>
+<meta name="description" content="Welke cloudcamera's geen lokale RTSP- of ONVIF-stream hebben, welke communitybridges er bestaan en waarom een lokale viewer ze niet rechtstreeks kan openen.">
+<link rel="canonical" href="https://guides.dimitec.ca/nl/cloud-cameras/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/cloud-cameras/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/cloud-cameras/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/cloud-cameras/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/cloud-cameras/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/cloud-cameras/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/cloud-cameras/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/cloud-cameras/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/cloud-cameras/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/cloud-cameras/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/cloud-cameras/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/cloud-cameras/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/cloud-cameras/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/cloud-cameras/">
+<meta property="og:title" content="Ring, Arlo, Nest, Blink: kun je ze via RTSP bekijken? | ProSight-handleidingen">
+<meta property="og:description" content="Welke cloudcamera's geen lokale RTSP- of ONVIF-stream hebben, welke communitybridges er bestaan en waarom een lokale viewer ze niet rechtstreeks kan openen.">
+<meta property="og:url" content="https://guides.dimitec.ca/nl/cloud-cameras/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/nl/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight-camerahandleidingen</a>
+  <nav aria-label="Site"><a href="/nl/">Alle merken</a><a href="https://thebestjason.github.io/camera-lookup/">Modelzoeker</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">Camera's die alleen via de cloud werken</p>
+<h1>Ring, Arlo, Nest, Blink en andere cloudcamera's: kun je ze lokaal bekijken?</h1>
+<p class="lede">Kort antwoord: niet rechtstreeks. Deze camera's sturen hun beeld naar de cloud van de fabrikant en hebben geen RTSP- of ONVIF-stream op je netwerk, dus ProSight en andere lokale viewers kunnen ze niet zelfstandig openen. Voor sommige bestaan communitybridges die de cloudstream lokaal opnieuw publiceren. Die zijn onofficieel en kunnen ermee ophouden zodra de fabrikant iets verandert.</p>
+<section class="facts"><h2>Per merk</h2><dl>
+<dt>Ring</dt><dd>rtsp://&lt;ring-mqtt-host&gt;/&lt;camera_id&gt;_live</dd>
+<dt>Arlo</dt><dd>via arlo-cam-api (nepbasisstation)</dd>
+<dt>Google Nest</dt><dd>rtsps:// in de cloud via de SDM API, sessies van 5 minuten</dd>
+<dt>Blink</dt><dd>geen — blinkbridge maakt een stilstaand beeld, geen video</dd>
+<dt>SimpliSafe</dt><dd>geen</dd>
+<dt>TP-Link Kasa</dt><dd>geen</dd>
+<dt>Tuya / Smart Life</dt><dd>rtsp://localhost:&lt;port&gt;/&lt;camera-name&gt; via tuya-ipc-terminal</dd>
+<dt>Xiaomi / Mi Home</dt><dd>alleen via de aangepaste firmware Dafang-Hacks</dd>
+<dt>Apple HomeKit Secure Video</dt><dd>geen — HKSV neemt streams af, het levert ze niet</dd>
+</dl></section>
+<h2>Alleen cloud — bridge nodig</h2>
+<p>Ring, Arlo-modellen met directe wifi, Google Nest 2021+, Blink, Tuya/Smart Life, Xiaomi Mi Home met originele firmware</p>
+<ol class="steps"><li>Op de camera zelf valt geen RTSP of ONVIF in te schakelen. Alles wat je krijgt, komt van een bridge die namens jou inlogt bij de cloud van de fabrikant en de stream lokaal opnieuw publiceert. Elk van deze bridges kan op elk moment eenzijdig door de fabrikant onbruikbaar worden gemaakt — zie ze als gemak, nooit als garantie dat het blijft werken.</li>
+<li>RING — gebruik tsightler/ring-mqtt. Dat bevat go2rtc en draait een RTSP-server op aanvraag; een verbinding van een client start FFmpeg, dat de cloudstream van Ring ophaalt en REMUXT (de video wordt gekopieerd, niet getranscodeerd). De streams zijn <code>rtsp://HOST/CAMERAID_live</code> en <code>rtsp://HOST/CAMERAID_event</code>. Let op: Ring ONDERDRUKT BEWEGINGSMELDINGEN zolang er een livestream actief is, en continu streamen sloopt de accu van batterijmodellen. Gebeurtenissen terugkijken vereist een Ring Protect-abonnement.</li>
+<li>ARLO — alleen modellen die aan een basisstation gekoppeld zijn (Pro, Pro 2, Audio Doorbell op VMB4000/VMB4500). Meatballs1/arlo-cam-api EMULEERT een VMB4000r3-basisstation op een Raspberry Pi met een USB-wifiadapter, door de SSID en WPA-PSK van het echte basisstation te klonen of de camera's via WPS aan je nepbasisstation te koppelen. Het biedt een REST API op TCP 5000. Modellen met directe wifi (Pro 3/4/5, Essential, Ultra) maken nooit verbinding met het WLAN van een basisstation en zijn onbereikbaar. FFmpeg-clients laten de camera na ongeveer 6 seconden wegvallen door de manier waarop RTCP-time-outs worden afgehandeld — libVLC en Live555 zijn betrouwbaarder. De Arlo-app stopt volledig met werken zodra een camera aan je nepbasisstation hangt.</li>
+<li>GOOGLE NEST — er bestaat geen lokale route. Oudere modellen (Nest Cam Indoor/Outdoor, Cam IQ, Nest Hub Max, de oude Doorbell) kunnen via de Smart Device Management API een kortlevende URL van het type rtsps:// teruggeven, die 5 minuten geldig is en waarbij je ExtendRtspStream nodig hebt om hem actief te houden. Device Access vereist een eenmalige registratie van US$5 per Google-account plus een GCP-project. En let op de valkuil: RTSP werkt alleen zolang de camera wordt beheerd door de NEST-app — migreer je hem naar Google Home, dan schakelt hij over op WebRTC en verdwijnt RTSP. Alle apparaten van 2021+ werken alleen met WebRTC. Leid die via de nest-integratie van Home Assistant naar go2rtc.</li>
+<li>BLINK — wees eerlijk over wat roger-/blinkbridge doet. Het is GEEN livestream. Het vraagt via blinkpy periodiek de cloud van Blink op, downloadt de nieuwste bewegingsclip, haalt met FFmpeg het LAATSTE FRAME eruit, maakt daar een stilstaande video van een halve seconde van en speelt die in een lus af via MediaMTX, met tot 30 seconden vertraging. Schakel Photo Capture uit in de Blink-app, anders raakt blinkpy in de war. Gebruik fronzbot/blinkpy rechtstreeks als je gebeurtenissen en snapshots wilt in plaats van nepvideo. Gebruik met Frigate of een NVR is niet haalbaar.</li>
+<li>TUYA / SMART LIFE — het platform werkt met WebRTC via de cloud. tuya-local is een integratie voor LOKALE BEDIENING van schakelaars, sensoren en PTZ-commando's en KAN GEEN beeld leveren. Gebruik seydx/tuya-ipc-terminal, dat inlogt bij Tuya Cloud, camera's via MQTT vindt, dezelfde WebRTC-sessie opent als de webclient en de stream opnieuw publiceert als <code>rtsp://localhost:PORT/CAMERA-NAME</code>. Werkt met de apparaatcategorieën sp en dghsxj. Nog steeds volledig afhankelijk van de cloud. Een minderheid van de Tuya-ODM-camera's biedt wel zelf RTSP op poort 554 — kijk in de eigen webinterface van de camera op <code>http://IP</code>, niet in de Smart Life-app.</li>
+<li>XIAOMI / MI HOME — de originele firmware heeft geen van beide. De enige echte route is EliasKotlyar/Xiaomi-Dafang-Hacks, alternatieve firmware die vanaf een SD-kaart opstart, voor de Xiaofang 1S en Dafang met Ingenic T10/T20, en die RTSP, MJPEG, ONVIF en MQTT levert zonder cloud. Moderne Xiaomi-camera's vanaf 2020 gebruiken andere SoC's en vallen hierbuiten. Installeer niet de nieuwste originele firmware op een gehackt apparaat — dan werkt de hack niet meer.</li></ol>
+<h2>Er bestaat geen lokale streamingroute</h2>
+<p>TP-Link Kasa, SimpliSafe, Rhombus, Apple HomeKit Secure Video, Defender PhoenixM2, en de lijnen van Swann en Night Owl die alleen via de app werken</p>
+<ol class="steps"><li>Er valt niets te configureren. Deze producten hebben geen RTSP, geen ONVIF en geen bridge die het aanraden waard is. Stel dit vast voordat je er tijd in steekt.</li>
+<li>TP-LINK KASA — TP-Link zegt het ronduit: Kasa-camera's ondersteunen geen RTSP of ONVIF, dus een stream op een computer bekijken is niet mogelijk. Al lang bestaande verzoeken uit de community zijn afgewezen. TP-Links eigen antwoord is om in plaats daarvan Tapo te kopen.</li>
+<li>SIMPLISAFE — het officiële standpunt is dat de camera's alleen bedoeld zijn voor het SimpliSafe-systeem. bachya/simplisafe-python dekt alarmstatus, sensoren en gebeurtenissen; video is uitdrukkelijk niet geïmplementeerd.</li>
+<li>RHOMBUS — geen RTSP- en geen ONVIF-uitvoer. Integratie verloopt via een eigen Secure Raw Stream, H.264 via HTTPS, op te halen via Copy Link in de console onder Devices → camera → More Details → Secure Raw Streams → Create. Het werkt alleen in het LAN, bevat geen AI-analyses, tijdstempels of gebeurtenismarkeringen, en stopt zodra de licentie verloopt. Ontgrendeling van RTSP wordt alleen aangeboden als concessie aan het einde van de levensduur en heeft gevolgen voor de garantie. Rhombus NEEMT wel ONVIF-camera's van derden OP via Rhombus Relay — dat is invoer, geen uitvoer.</li>
+<li>APPLE HOMEKIT SECURE VIDEO — een categoriefout die het benoemen waard is. HKSV is een AFNEMER van camerastreams, geen leverancier. Een HomeKit-camera streamt SRTP naar je woninghub en versleutelde clips naar iCloud; er is geen API en geen lokaal eindpunt. Scrypted en Homebridge nemen een RTSP-camera die je al hebt en bieden die AAN HomeKit aan — de pijl wijst alleen naar binnen. De juiste opzet is een camera kopen die zelf RTSP spreekt en die via een bridge aan HomeKit koppelen.</li>
+<li>DEFENDER PHOENIXM2 — analoge draadloze camera's die gekoppeld zijn aan een eigen basisstation met lcd-monitor, zonder enige IP-stack. Er is bewust geen netwerkstream om op te halen.</li>
+<li>Lijnen van SWANN EN NIGHT OWL die alleen via de app werken — de SWIFI-*-cloudlijn en de wificamera's en deurbel van Night Owl hebben geen gedocumenteerde RTSP of ONVIF, en de fabrikanten bevestigen dat er geen desktopclient is. Losse Night Owl-camera's zijn volgens veel meldingen vergrendeld op hun eigen NVR.</li></ol>
+<p class="note">Draai je een van deze bridges en levert die een adres op dat gewoon met <code>rtsp://</code> begint, dan kun je dat in ProSight proberen met <strong>Add by RTSP URL</strong> (Toevoegen via RTSP-URL). We testen en ondersteunen geen bridges. Kies je een camera om lokaal te bekijken, neem dan een model met ingebouwde RTSP/ONVIF: zie de <a href="/nl/">merkhandleidingen</a>.</p>
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> is een gratis Android-app zonder advertenties die tot acht RTSP/ONVIF-camera's op je thuisnetwerk toont, met geluid, tweerichtingsaudio, PTZ en bewegingsmeldingen. Het beeld gaat rechtstreeks van de camera naar je telefoon.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=nl&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Dcloud-cameras-nl">Ontdek het op Google Play</a></p>
+  <p class="small">Werkt alleen op hetzelfde netwerk als de camera's (niet op afstand bekijken). Android 8.0 of nieuwer. Een optioneel abonnement, ProSight Plus, voegt gesplitst en viervoudig beeld, snapshots, opnemen en persoonsdetectie op het apparaat zelf toe. De menu's van de app zijn in het Engels.</p>
+</aside>
+</main>
+<footer><div class="wrap">
+  <div class="langs">Taal: <a href="/cloud-cameras/" hreflang="en" lang="en">English</a> · <a href="/de/cloud-cameras/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/cloud-cameras/" hreflang="fr" lang="fr">Français</a> · <a href="/es/cloud-cameras/" hreflang="es" lang="es">Español</a> · <a href="/it/cloud-cameras/" hreflang="it" lang="it">Italiano</a> · <strong lang="nl">Nederlands</strong> · <a href="/pl/cloud-cameras/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/cloud-cameras/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/cloud-cameras/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/cloud-cameras/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/cloud-cameras/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/cloud-cameras/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Pers</a> · <a href="https://prosight.dimitec.ca/privacy.html">Privacy bij ProSight</a></div>
+  <div class="small">De stappen komen uit ons naslagwerk <a href="https://thebestjason.github.io/camera-lookup/">Camera Model Lookup</a>. Firmware verandert menu's en kan protocollen tussen versies uitschakelen, dus controleer alles aan de hand van de camera die voor je ligt. Merknamen zijn eigendom van hun eigenaren; deze site is niet aan hen verbonden.</div>
+</div></footer>
+</body>
+</html>

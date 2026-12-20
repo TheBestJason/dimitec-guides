@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defender RTSP-URL en Android-installatie, zonder cloud | ProSight-handleidingen</title>
+<meta name="description" content="Zo zet je RTSP en ONVIF aan op Defender-camera's, met het exacte streamadres en de poorten, en zo bekijk je ze op Android binnen je thuisnetwerk.">
+<link rel="canonical" href="https://guides.dimitec.ca/nl/defender/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/defender/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/defender/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/defender/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/defender/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/defender/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/defender/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/defender/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/defender/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/defender/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/defender/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/defender/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/defender/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/defender/">
+<meta property="og:title" content="Defender RTSP-URL en Android-installatie, zonder cloud | ProSight-handleidingen">
+<meta property="og:description" content="Zo zet je RTSP en ONVIF aan op Defender-camera's, met het exacte streamadres en de poorten, en zo bekijk je ze op Android binnen je thuisnetwerk.">
+<meta property="og:url" content="https://guides.dimitec.ca/nl/defender/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"nl","name":"Defender-camera's bekijken op Android zonder cloud","description":"Zo zet je RTSP en ONVIF aan op Defender-camera's, met het exacte streamadres en de poorten, en zo bekijk je ze op Android binnen je thuisnetwerk.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Raad geen URL's. Detecteer in plaats daarvan de stream-URI — dat gaat sneller en is per definitie correct."},{"@type":"HowToStep","position":2,"text":"Scan eerst de poorten: nmap -sV -p 80,443,554,558,88,888,2020,3702,7070,7441,8000,8080,8554,8899,9008,10554,34567 <IP>. Is poort 34567 open, dan is het Xiongmai. Is poort 8899 open, dan is het Xiongmai of een verwant van V380/YOOSEE. Poort 7070 wijst op ACTi."},{"@type":"HowToStep","position":3,"text":"Controleer of ONVIF antwoordt, zonder authenticatie: curl -s -X POST http://IP/onvif/device_service -H 'Content-Type: application/soap+xml; charset=utf-8' --data '<?xml version=\"1.0\"?><s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><GetSystemDateAndTime xmlns=\"http://www.onvif.org/ver10/device/wsdl\"/></s:Body></s:Envelope>'"},{"@type":"HowToStep","position":4,"text":"Die aanroep geeft je ook de klok van de camera. Vergelijk die met de jouwe — meer dan ongeveer twee minuten afwijking laat WS-UsernameToken-authenticatie mislukken met een misleidende foutmelding."},{"@type":"HowToStep","position":5,"text":"Vraag de mediaprofielen op: onvif-cli media GetProfiles --user admin --password 'PASS' --host IP --port 80"},{"@type":"HowToStep","position":6,"text":"Haal daarna met GetStreamUri de echte stream-URI op aan de hand van een profieltoken. Stel hem niet zelf samen en sla hem niet voor altijd op — hij kan veranderen na een herstart, een IP-wijziging of een herconfiguratie."},{"@type":"HowToStep","position":7,"text":"Antwoordt ONVIF wel, maar krijg je 401 met inloggegevens waarvan je zeker weet dat ze kloppen, dan houdt de camera vrijwel zeker een aparte lijst met ONVIF-accounts bij. Zoek naar een ONVIF User-menu in de webinterface."},{"@type":"HowToStep","position":8,"text":"Valideer via TCP: ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height \"<uri>\""},{"@type":"HowToStep","position":9,"text":"Maakt hij verbinding maar zie je geen beeld, dan heb je een propriëtaire codec — stel gewoon H.264 in en zet Smart Codec of een '+'-variant uit. Ontbreekt het geluid, controleer dan of er op de camera een AudioEncoderConfiguration aan het mediaprofiel is gekoppeld."},{"@type":"HowToStep","position":10,"text":"Lukt dat allemaal niet, probeer dan de gangbare paden in deze volgorde: /Streaming/Channels/101 (Hikvision-familie), /cam/realmonitor?channel=1&subtype=0 (Dahua-familie), /live/ch0, /live0.264, /11, /onvif1, /stream1, /profile1, /h264, /media/video1."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/nl/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight-camerahandleidingen</a>
+  <nav aria-label="Site"><a href="/nl/">Alle merken</a><a href="https://thebestjason.github.io/camera-lookup/">Modelzoeker</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">Onbekend platform — eerst detecteren</p>
+<h1>Defender-camera's bekijken op Android zonder cloud</h1>
+<p class="lede">Defender-camera's draaien op het <strong>Unknown platform — discovery-first</strong>-platform. Deze handleiding behandelt Elke camera waarvan je het platform niet kunt vaststellen, en elk merk in dit document dat als summier gedocumenteerd is gemarkeerd. Volg de stappen om de lokale videostream van de camera aan te zetten en voeg hem daarna toe aan een viewer zoals ProSight.</p>
+
+<section class="facts">
+  <h2>Snel overzicht</h2>
+  <dl>
+    <dt>Streamadres</dt><dd><ul class="plain"><li><code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/cam/realmonitor?channel=1&amp;subtype=00</code></li></ul><span class="small">&lt;u&gt; en &lt;p&gt; zijn de gebruikersnaam en het wachtwoord van de camera; &lt;ip&gt; is het adres van de camera in je netwerk.</span></dd>
+    
+    <dt>Modellen in onze modelzoeker</dt><dd>7 — <a href="https://thebestjason.github.io/camera-lookup/">zoek je exacte model</a></dd>
+  </dl>
+</section>
+
+<h2>De camera instellen, stap voor stap</h2>
+<ol class="steps">
+  <li>Raad geen URL's. Detecteer in plaats daarvan de stream-URI — dat gaat sneller en is per definitie correct.</li>
+  <li>Scan eerst de poorten: nmap -sV -p 80,443,554,558,88,888,2020,3702,7070,7441,8000,8080,8554,8899,9008,10554,34567 &lt;IP&gt;. Is poort 34567 open, dan is het Xiongmai. Is poort 8899 open, dan is het Xiongmai of een verwant van V380/YOOSEE. Poort 7070 wijst op ACTi.</li>
+  <li>Controleer of ONVIF antwoordt, zonder authenticatie: curl -s -X POST <code>http://IP/onvif/device_service</code> -H 'Content-Type: application/soap+xml; charset=utf-8' --data '&lt;?xml version=&quot;1.0&quot;?&gt;&lt;s:Envelope xmlns:s=&quot;<code>http://www.w3.org/2003/05/soap-envelope</code>&quot;&gt;&lt;s:Body&gt;&lt;GetSystemDateAndTime xmlns=&quot;<code>http://www.onvif.org/ver10/device/wsdl</code>&quot;/&gt;&lt;/s:Body&gt;&lt;/s:Envelope&gt;'</li>
+  <li>Die aanroep geeft je ook de klok van de camera. Vergelijk die met de jouwe — meer dan ongeveer twee minuten afwijking laat WS-UsernameToken-authenticatie mislukken met een misleidende foutmelding.</li>
+  <li>Vraag de mediaprofielen op: onvif-cli media GetProfiles --user admin --password 'PASS' --host IP --port 80</li>
+  <li>Haal daarna met GetStreamUri de echte stream-URI op aan de hand van een profieltoken. Stel hem niet zelf samen en sla hem niet voor altijd op — hij kan veranderen na een herstart, een IP-wijziging of een herconfiguratie.</li>
+  <li>Antwoordt ONVIF wel, maar krijg je 401 met inloggegevens waarvan je zeker weet dat ze kloppen, dan houdt de camera vrijwel zeker een aparte lijst met ONVIF-accounts bij. Zoek naar een ONVIF User-menu in de webinterface.</li>
+  <li>Valideer via TCP: <code>ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height &quot;&lt;uri&gt;&quot;</code></li>
+  <li>Maakt hij verbinding maar zie je geen beeld, dan heb je een propriëtaire codec — stel gewoon H.264 in en zet Smart Codec of een '+'-variant uit. Ontbreekt het geluid, controleer dan of er op de camera een AudioEncoderConfiguration aan het mediaprofiel is gekoppeld.</li>
+  <li>Lukt dat allemaal niet, probeer dan de gangbare paden in deze volgorde: <code>/Streaming/Channels/101</code> (Hikvision-familie), /cam/realmonitor?channel=1&amp;subtype=0 (Dahua-familie), /live/ch0, /live0.264, /11, /onvif1, /stream1, /profile1, /h264, <code>/media/video1</code>.</li>
+</ol>
+<p class="small">Controleren vanaf een computer (optioneel): <code>onvif-cli media GetProfiles --user admin --password '&lt;pw&gt;' --host &lt;ip&gt; --port 80</code></p>
+
+<h2>Toevoegen aan ProSight</h2>
+<ol class="steps">
+  <li>Zorg dat je telefoon op hetzelfde wifinetwerk zit als de camera.</li>
+  <li>Open ProSight en ga naar <strong>Settings → Camera Pairing</strong> (Instellingen → Camera koppelen). ProSight zoekt je netwerk af naar camera's.</li>
+  <li>Tik op <strong>Pair</strong> (Koppelen) naast je camera en log in met de gebruikersnaam en het wachtwoord van de camera.</li>
+  <li>Wordt hij niet gevonden, tik dan op <strong>Add by RTSP URL</strong> (Toevoegen via RTSP-URL) en vul het streamadres hierboven in met het IP-adres, de gebruikersnaam en het wachtwoord van je camera. Met <strong>Manual setup (advanced)</strong> (Handmatig instellen, geavanceerd) stel je de poort en het pad zelf in.</li>
+</ol>
+<p class="note"><strong>Tip voor Defender uit de app:</strong> Dahua-platform. De ONVIF-gebruiker is een apart account, los van de weblogin.</p>
+<p class="small">Voor tweerichtingsaudio en pan/tilt/zoom moet naast RTSP ook ONVIF aan staan.</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> is een gratis Android-app zonder advertenties die tot acht RTSP/ONVIF-camera's op je thuisnetwerk toont, met geluid, tweerichtingsaudio, PTZ en bewegingsmeldingen. Het beeld gaat rechtstreeks van de camera naar je telefoon.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=nl&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Ddefender-nl">Ontdek het op Google Play</a></p>
+  <p class="small">Werkt alleen op hetzelfde netwerk als de camera's (niet op afstand bekijken). Android 8.0 of nieuwer. Een optioneel abonnement, ProSight Plus, voegt gesplitst en viervoudig beeld, snapshots, opnemen en persoonsdetectie op het apparaat zelf toe. De menu's van de app zijn in het Engels.</p>
+</aside>
+
+
+<p class="small">Laatst gecontroleerd: 2026-12-20.</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">Taal: <a href="/defender/" hreflang="en" lang="en">English</a> · <a href="/de/defender/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/defender/" hreflang="fr" lang="fr">Français</a> · <a href="/es/defender/" hreflang="es" lang="es">Español</a> · <a href="/it/defender/" hreflang="it" lang="it">Italiano</a> · <strong lang="nl">Nederlands</strong> · <a href="/pl/defender/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/defender/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/defender/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/defender/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/defender/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/defender/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Pers</a> · <a href="https://prosight.dimitec.ca/privacy.html">Privacy bij ProSight</a></div>
+  <div class="small">De stappen komen uit ons naslagwerk <a href="https://thebestjason.github.io/camera-lookup/">Camera Model Lookup</a>. Firmware verandert menu's en kan protocollen tussen versies uitschakelen, dus controleer alles aan de hand van de camera die voor je ligt. Merknamen zijn eigendom van hun eigenaren; deze site is niet aan hen verbonden.</div>
+</div></footer>
+</body>
+</html>

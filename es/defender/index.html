@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL RTSP de Defender y configuración en Android, sin la nube | Guías de ProSight</title>
+<meta name="description" content="Cómo activar RTSP y ONVIF en cámaras Defender, la dirección de stream y los puertos exactos, y cómo verlas en Android en tu red doméstica.">
+<link rel="canonical" href="https://guides.dimitec.ca/es/defender/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/defender/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/defender/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/defender/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/defender/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/defender/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/defender/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/defender/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/defender/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/defender/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/defender/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/defender/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/defender/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/defender/">
+<meta property="og:title" content="URL RTSP de Defender y configuración en Android, sin la nube | Guías de ProSight">
+<meta property="og:description" content="Cómo activar RTSP y ONVIF en cámaras Defender, la dirección de stream y los puertos exactos, y cómo verlas en Android en tu red doméstica.">
+<meta property="og:url" content="https://guides.dimitec.ca/es/defender/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"es","name":"Cómo ver cámaras Defender en Android sin la nube","description":"Cómo activar RTSP y ONVIF en cámaras Defender, la dirección de stream y los puertos exactos, y cómo verlas en Android en tu red doméstica.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"No adivines las URL. Detecta la URI del stream: es más rápido y, por definición, es correcta."},{"@type":"HowToStep","position":2,"text":"Primero haz un barrido de puertos: nmap -sV -p 80,443,554,558,88,888,2020,3702,7070,7441,8000,8080,8554,8899,9008,10554,34567 <IP>. Si el puerto 34567 está abierto, es Xiongmai. Si el 8899 está abierto, es Xiongmai o un pariente de V380/YOOSEE. El puerto 7070 apunta a ACTi."},{"@type":"HowToStep","position":3,"text":"Confirma que ONVIF responde sin autenticación: curl -s -X POST http://IP/onvif/device_service -H 'Content-Type: application/soap+xml; charset=utf-8' --data '<?xml version=\"1.0\"?><s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><GetSystemDateAndTime xmlns=\"http://www.onvif.org/ver10/device/wsdl\"/></s:Body></s:Envelope>'"},{"@type":"HowToStep","position":4,"text":"Esa llamada también te da la hora del reloj de la cámara. Compárala con la tuya: una desviación de más de unos dos minutos hará que la autenticación WS-UsernameToken falle con un error engañoso."},{"@type":"HowToStep","position":5,"text":"Enumera los perfiles de medios: onvif-cli media GetProfiles --user admin --password 'PASS' --host IP --port 80"},{"@type":"HowToStep","position":6,"text":"Después obtén la URI real del stream a partir del token de un perfil con GetStreamUri. No la construyas tú ni la guardes en caché para siempre: puede cambiar tras un reinicio, un cambio de IP o una reconfiguración."},{"@type":"HowToStep","position":7,"text":"Si ONVIF responde pero devuelve 401 con credenciales que sabes que son correctas, es casi seguro que la cámara mantiene una lista de cuentas ONVIF aparte. Busca un menú ONVIF User en la interfaz web."},{"@type":"HowToStep","position":8,"text":"Valida por TCP: ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height \"<uri>\""},{"@type":"HowToStep","position":9,"text":"Si negocia pero no muestra video, tienes un códec propietario: configura H.264 simple y desactiva cualquier Smart Codec o variante '+'. Si falta el audio, comprueba que haya una AudioEncoderConfiguration vinculada al perfil de medios en la cámara."},{"@type":"HowToStep","position":10,"text":"Si todo eso falla, prueba las rutas habituales en este orden: /Streaming/Channels/101 (familia Hikvision), /cam/realmonitor?channel=1&subtype=0 (familia Dahua), /live/ch0, /live0.264, /11, /onvif1, /stream1, /profile1, /h264, /media/video1."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/es/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> Guías de cámaras de ProSight</a>
+  <nav aria-label="Site"><a href="/es/">Todas las marcas</a><a href="https://thebestjason.github.io/camera-lookup/">Buscador de modelos</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">Plataforma desconocida: primero la detección</p>
+<h1>Cómo ver cámaras Defender en Android sin la nube</h1>
+<p class="lede">Las cámaras Defender funcionan con la plataforma <strong>Unknown platform — discovery-first</strong>. Esta guía cubre cualquier cámara cuya plataforma no puedas identificar y todas las marcas de este documento marcadas como poco documentadas. Sigue los pasos para activar el stream de video local de la cámara y luego agrégala a un visor como ProSight.</p>
+
+<section class="facts">
+  <h2>Referencia rápida</h2>
+  <dl>
+    <dt>Dirección del stream</dt><dd><ul class="plain"><li><code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/cam/realmonitor?channel=1&amp;subtype=00</code></li></ul><span class="small">&lt;u&gt; y &lt;p&gt; son el usuario y la contraseña de la cámara; &lt;ip&gt; es su dirección en tu red.</span></dd>
+    
+    <dt>Modelos en nuestro buscador</dt><dd>7 — <a href="https://thebestjason.github.io/camera-lookup/">busca tu modelo exacto</a></dd>
+  </dl>
+</section>
+
+<h2>Configura la cámara paso a paso</h2>
+<ol class="steps">
+  <li>No adivines las URL. Detecta la URI del stream: es más rápido y, por definición, es correcta.</li>
+  <li>Primero haz un barrido de puertos: nmap -sV -p 80,443,554,558,88,888,2020,3702,7070,7441,8000,8080,8554,8899,9008,10554,34567 &lt;IP&gt;. Si el puerto 34567 está abierto, es Xiongmai. Si el 8899 está abierto, es Xiongmai o un pariente de V380/YOOSEE. El puerto 7070 apunta a ACTi.</li>
+  <li>Confirma que ONVIF responde sin autenticación: curl -s -X POST <code>http://IP/onvif/device_service</code> -H 'Content-Type: application/soap+xml; charset=utf-8' --data '&lt;?xml version=&quot;1.0&quot;?&gt;&lt;s:Envelope xmlns:s=&quot;<code>http://www.w3.org/2003/05/soap-envelope</code>&quot;&gt;&lt;s:Body&gt;&lt;GetSystemDateAndTime xmlns=&quot;<code>http://www.onvif.org/ver10/device/wsdl</code>&quot;/&gt;&lt;/s:Body&gt;&lt;/s:Envelope&gt;'</li>
+  <li>Esa llamada también te da la hora del reloj de la cámara. Compárala con la tuya: una desviación de más de unos dos minutos hará que la autenticación WS-UsernameToken falle con un error engañoso.</li>
+  <li>Enumera los perfiles de medios: onvif-cli media GetProfiles --user admin --password 'PASS' --host IP --port 80</li>
+  <li>Después obtén la URI real del stream a partir del token de un perfil con GetStreamUri. No la construyas tú ni la guardes en caché para siempre: puede cambiar tras un reinicio, un cambio de IP o una reconfiguración.</li>
+  <li>Si ONVIF responde pero devuelve 401 con credenciales que sabes que son correctas, es casi seguro que la cámara mantiene una lista de cuentas ONVIF aparte. Busca un menú ONVIF User en la interfaz web.</li>
+  <li>Valida por TCP: <code>ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height &quot;&lt;uri&gt;&quot;</code></li>
+  <li>Si negocia pero no muestra video, tienes un códec propietario: configura H.264 simple y desactiva cualquier Smart Codec o variante '+'. Si falta el audio, comprueba que haya una AudioEncoderConfiguration vinculada al perfil de medios en la cámara.</li>
+  <li>Si todo eso falla, prueba las rutas habituales en este orden: <code>/Streaming/Channels/101</code> (familia Hikvision), /cam/realmonitor?channel=1&amp;subtype=0 (familia Dahua), /live/ch0, /live0.264, /11, /onvif1, /stream1, /profile1, /h264, <code>/media/video1</code>.</li>
+</ol>
+<p class="small">Comprobación desde una computadora (opcional): <code>onvif-cli media GetProfiles --user admin --password '&lt;pw&gt;' --host &lt;ip&gt; --port 80</code></p>
+
+<h2>Agrégala a ProSight</h2>
+<ol class="steps">
+  <li>Asegúrate de que tu teléfono esté en la misma red Wi-Fi que la cámara.</li>
+  <li>Abre ProSight y ve a <strong>Settings → Camera Pairing</strong> (Ajustes → Vinculación de cámaras). ProSight busca cámaras en tu red.</li>
+  <li>Toca <strong>Pair</strong> (Vincular) junto a tu cámara e inicia sesión con el usuario y la contraseña de la cámara.</li>
+  <li>Si no aparece, toca <strong>Add by RTSP URL</strong> (Agregar por URL RTSP) e introduce la dirección del stream indicada arriba con la dirección IP, el usuario y la contraseña de tu cámara. <strong>Manual setup (advanced)</strong> (Configuración manual, avanzada) te permite indicar tú mismo el puerto y la ruta.</li>
+</ol>
+<p class="note"><strong>Consejo de la aplicación para Defender:</strong> Plataforma Dahua. El usuario ONVIF es una cuenta distinta del inicio de sesión web.</p>
+<p class="small">El audio bidireccional y el movimiento horizontal/vertical/zoom requieren tener activado ONVIF además de RTSP.</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> es una aplicación para Android gratuita y sin anuncios que muestra hasta ocho cámaras RTSP/ONVIF de tu red doméstica, con sonido, audio bidireccional, PTZ y alertas de movimiento. El video va directamente de la cámara al teléfono.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=es&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Ddefender-es">Disponible en Google Play</a></p>
+  <p class="small">Solo funciona en la misma red que las cámaras (sin visualización remota). Android 8.0 o posterior. Una suscripción opcional, ProSight Plus, añade vista dividida y cuádruple, capturas, grabación y detección de personas en el propio dispositivo. Los menús de la aplicación están en inglés.</p>
+</aside>
+
+
+<p class="small">Última revisión: 2026-12-20.</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">Idioma: <a href="/defender/" hreflang="en" lang="en">English</a> · <a href="/de/defender/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/defender/" hreflang="fr" lang="fr">Français</a> · <strong lang="es">Español</strong> · <a href="/it/defender/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/defender/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/defender/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/defender/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/defender/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/defender/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/defender/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/defender/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Prensa</a> · <a href="https://prosight.dimitec.ca/privacy.html">Privacidad de ProSight</a></div>
+  <div class="small">Los pasos proceden de nuestra referencia <a href="https://thebestjason.github.io/camera-lookup/">Camera Model Lookup</a> (buscador de modelos de cámara). El firmware cambia los menús y puede desactivar protocolos de una versión a otra, así que compruébalo con la cámara que tienes delante. Los nombres de marca pertenecen a sus propietarios; este sitio no está afiliado a ellos.</div>
+</div></footer>
+</body>
+</html>

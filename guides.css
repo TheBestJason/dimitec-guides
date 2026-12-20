@@ -25,3 +25,4 @@ ul.plain { list-style: none; padding: 0; margin: 0 0 .3rem; }
 footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
 footer .wrap > div { margin: .3rem 0; }
 .grid section { padding: 0; border: 0; margin: 0; background: none; }
+.langs { margin-bottom: .6rem; line-height: 1.9; }

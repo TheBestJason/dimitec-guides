@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reolink RTSP URL'si ve Android kurulumu, bulutsuz | ProSight rehberleri</title>
+<meta name="description" content="Reolink kameralarda RTSP ve ONVIF'i açma, tam akış adresi ve portlar ve bunları ev ağınızda Android'de izleme.">
+<link rel="canonical" href="https://guides.dimitec.ca/tr/reolink/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/reolink/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/reolink/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/reolink/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/reolink/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/reolink/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/reolink/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/reolink/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/reolink/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/reolink/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/reolink/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/reolink/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/reolink/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/reolink/">
+<meta property="og:title" content="Reolink RTSP URL'si ve Android kurulumu, bulutsuz | ProSight rehberleri">
+<meta property="og:description" content="Reolink kameralarda RTSP ve ONVIF'i açma, tam akış adresi ve portlar ve bunları ev ağınızda Android'de izleme.">
+<meta property="og:url" content="https://guides.dimitec.ca/tr/reolink/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="tr">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"tr","name":"Reolink kameraları bulut olmadan Android'de nasıl izlenir","description":"Reolink kameralarda RTSP ve ONVIF'i açma, tam akış adresi ve portlar ve bunları ev ağınızda Android'de izleme.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Önce modelin bunu desteklediğini kontrol edin. Pilli modeller (Argus, Altas, D340B) yalnızca bir Reolink Home Hub üzerinden akış verir; 4G/LTE serisinde (Go, TrackMix LTE, Duo 2 LTE) ise hiç RTSP veya ONVIF yoktur."},{"@type":"HowToStep","position":2,"text":"Kamerayı Reolink Client'taki 'Scan Device in LAN' (Yerel ağda cihaz tara) özelliğiyle bulun. Sabit bir varsayılan IP yoktur."},{"@type":"HowToStep","position":3,"text":"Protokolleri etkinleştirin — birçok yeni firmware'de varsayılan olarak KAPALIDIR. Uygulamada: Device Settings → Network → Advanced (Cihaz Ayarları → Ağ → Gelişmiş). Client'ta veya web arayüzünde: Device Settings → Network → Advanced → Server Settings. RTSP ve ONVIF'i açın."},{"@type":"HowToStep","position":4,"text":"ONVIF portunun 80 değil 8000 olduğuna dikkat edin. Bir ONVIF istemcisini 80 numaralı porta yönlendirmek, en yaygın Reolink yapılandırma hatasıdır."},{"@type":"HowToStep","position":5,"text":"Yalnızca harf ve rakamlardan oluşan bir parola kullanın. Reolink'in kendi belgeleri, özel karakterlerin URL ayrıştırmasını bozduğu konusunda uyarır."},{"@type":"HowToStep","position":6,"text":"8MP ve daha büyük modellerde ana akış H.265'tir; birçok VMS ve tüm RTMP yolları bununla başa çıkamaz. Kodlayıcıyı H.264'e çevirin ya da alt akışı kullanın."},{"@type":"HowToStep","position":7,"text":"Test: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/h264Preview_01_main\""},{"@type":"HowToStep","position":8,"text":"İki URL biçimi çalışır: /h264Preview_01_main (kameranın bildirdiği, tercih edilen) ve daha kısa olan /Preview_01_main. Kanal numarası iki hanelidir ve 1'den başlar; anlık görüntü CGI'ındaki kanal numarası ise 0'dan başlar."},{"@type":"HowToStep","position":9,"text":"Eşzamanlı akış sayısı, mobil uygulama dahil yaklaşık 2–4 ile sınırlıdır. Birden fazla istemci bağlamak yerine kameraya tek bir istemci bağlayın ve akışı go2rtc veya MediaMTX ile yerel olarak yeniden yayınlayın."},{"@type":"HowToStep","position":10,"text":"Home Hub veya NVR arkasındaki pilli kameraların bağlantısı yaklaşık 5 dakika sonra kesilir ve akışı yeniden istemeleri gerekir — istemci zaman aşımını en az 20 saniye olarak ayarlayın."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/tr/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight kamera rehberleri</a>
+  <nav aria-label="Site"><a href="/tr/">Tüm markalar</a><a href="https://thebestjason.github.io/camera-lookup/">Model arama</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">Reolink</p>
+<h1>Reolink kameraları bulut olmadan Android'de nasıl izlenir</h1>
+<p class="lede">Reolink kameraları şu platformu kullanır: <strong>Reolink</strong>. Bu rehber şunları kapsar: Reolink PoE ve şebeke elektrikli Wi-Fi kameralar, NVR'lar ve Home Hub'lar. Kameranın yerel video akışını açmak için adımları izleyin, ardından kamerayı ProSight gibi bir görüntüleyiciye ekleyin.</p>
+
+<section class="facts">
+  <h2>Hızlı başvuru</h2>
+  <dl>
+    <dt>Akış adresi</dt><dd><ul class="plain"><li><code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/h264Preview_01_main</code></li></ul><span class="small">&lt;u&gt; ve &lt;p&gt; kameranın kullanıcı adı ve parolasıdır; &lt;ip&gt; ise kameranın ağınızdaki adresidir.</span></dd>
+    <dt>Portlar</dt><dd>ONVIF 8000 (80 değil) · RTSP 554 · HTTP 80</dd>
+    <dt>Arama aracımızdaki modeller</dt><dd>216 — <a href="https://thebestjason.github.io/camera-lookup/">tam modelinizi bulun</a></dd>
+  </dl>
+</section>
+
+<h2>Kamerayı adım adım kurun</h2>
+<ol class="steps">
+  <li>Önce modelin bunu desteklediğini kontrol edin. Pilli modeller (Argus, Altas, D340B) yalnızca bir Reolink Home Hub üzerinden akış verir; 4G/LTE serisinde (Go, TrackMix LTE, Duo 2 LTE) ise hiç RTSP veya ONVIF yoktur.</li>
+  <li>Kamerayı Reolink Client'taki 'Scan Device in LAN' (Yerel ağda cihaz tara) özelliğiyle bulun. Sabit bir varsayılan IP yoktur.</li>
+  <li>Protokolleri etkinleştirin — birçok yeni firmware'de varsayılan olarak KAPALIDIR. Uygulamada: Device Settings → Network → Advanced (Cihaz Ayarları → Ağ → Gelişmiş). Client'ta veya web arayüzünde: Device Settings → Network → Advanced → Server Settings. RTSP ve ONVIF'i açın.</li>
+  <li>ONVIF portunun 80 değil 8000 olduğuna dikkat edin. Bir ONVIF istemcisini 80 numaralı porta yönlendirmek, en yaygın Reolink yapılandırma hatasıdır.</li>
+  <li>Yalnızca harf ve rakamlardan oluşan bir parola kullanın. Reolink'in kendi belgeleri, özel karakterlerin URL ayrıştırmasını bozduğu konusunda uyarır.</li>
+  <li>8MP ve daha büyük modellerde ana akış H.265'tir; birçok VMS ve tüm RTMP yolları bununla başa çıkamaz. Kodlayıcıyı H.264'e çevirin ya da alt akışı kullanın.</li>
+  <li>Test: <code>ffprobe -rtsp_transport tcp &quot;rtsp://admin:PASS@IP:554/h264Preview_01_main&quot;</code></li>
+  <li>İki URL biçimi çalışır: <code>/h264Preview_01_main</code> (kameranın bildirdiği, tercih edilen) ve daha kısa olan <code>/Preview_01_main</code>. Kanal numarası iki hanelidir ve 1'den başlar; anlık görüntü CGI'ındaki kanal numarası ise 0'dan başlar.</li>
+  <li>Eşzamanlı akış sayısı, mobil uygulama dahil yaklaşık 2–4 ile sınırlıdır. Birden fazla istemci bağlamak yerine kameraya tek bir istemci bağlayın ve akışı go2rtc veya MediaMTX ile yerel olarak yeniden yayınlayın.</li>
+  <li>Home Hub veya NVR arkasındaki pilli kameraların bağlantısı yaklaşık 5 dakika sonra kesilir ve akışı yeniden istemeleri gerekir — istemci zaman aşımını en az 20 saniye olarak ayarlayın.</li>
+</ol>
+<p class="small">Bir bilgisayardan kontrol edin (isteğe bağlı): <code>ffprobe -v warning -rtsp_transport tcp &quot;rtsp://&lt;user&gt;:&lt;pass&gt;@&lt;ip&gt;:554/h264Preview_01_main&quot;</code></p>
+
+<h2>ProSight'a ekleyin</h2>
+<ol class="steps">
+  <li>Telefonunuzun kamerayla aynı Wi-Fi ağında olduğundan emin olun.</li>
+  <li>ProSight'ı açın ve <strong>Settings → Camera Pairing</strong> (Ayarlar → Kamera Eşleştirme) bölümüne gidin. ProSight ağınızda kamera arar.</li>
+  <li>Kameranızın yanındaki <strong>Pair</strong> (Eşleştir) düğmesine dokunun ve kameranın kullanıcı adı ve parolasıyla oturum açın.</li>
+  <li>Kamera bulunamazsa <strong>Add by RTSP URL</strong> (RTSP URL'si ile ekle) seçeneğine dokunun ve yukarıdaki akış adresini kameranızın IP adresi, kullanıcı adı ve parolasıyla girin. <strong>Manual setup (advanced)</strong> (Elle kurulum, gelişmiş) ile portu ve yolu kendiniz ayarlayabilirsiniz.</li>
+</ol>
+
+<p class="small">Çift yönlü konuşma ve pan/tilt/zoom için RTSP'nin yanı sıra ONVIF'in de açık olması gerekir.</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong>, ev ağınızdaki sekiz adede kadar RTSP/ONVIF kamerayı ses, çift yönlü konuşma, PTZ ve hareket uyarılarıyla gösteren ücretsiz ve reklamsız bir Android uygulamasıdır. Görüntü doğrudan kameradan telefona gelir.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=tr&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Dreolink-tr">Google Play'den alın</a></p>
+  <p class="small">Yalnızca kameralarla aynı ağdayken çalışır (uzaktan izleme yoktur). Android 8.0 veya üzeri. İsteğe bağlı abonelik ProSight Plus; bölünmüş ve dörtlü görünüm, anlık görüntü, kayıt ve cihaz üzerinde kişi algılama ekler. Uygulamanın menüleri İngilizcedir.</p>
+</aside>
+
+
+<p class="small">Son kontrol: 2026-12-20.</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">Dil: <a href="/reolink/" hreflang="en" lang="en">English</a> · <a href="/de/reolink/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/reolink/" hreflang="fr" lang="fr">Français</a> · <a href="/es/reolink/" hreflang="es" lang="es">Español</a> · <a href="/it/reolink/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/reolink/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/reolink/" hreflang="pl" lang="pl">Polski</a> · <strong lang="tr">Türkçe</strong> · <a href="/ja/reolink/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/reolink/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/reolink/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/reolink/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Basın</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight gizlilik</a></div>
+  <div class="small">Adımlar <a href="https://thebestjason.github.io/camera-lookup/">Kamera Modeli Arama</a> başvuru kaynağımızdan alınmıştır. Firmware güncellemeleri menüleri değiştirir ve sürümler arasında protokolleri kapatabilir; bu yüzden elinizdeki kamerayla karşılaştırarak kontrol edin. Marka adları sahiplerine aittir; bu sitenin onlarla herhangi bir bağlantısı yoktur.</div>
+</div></footer>
+</body>
+</html>

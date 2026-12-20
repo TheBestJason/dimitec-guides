@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anpviz の RTSP URL と Android での設定（クラウド不要） | ProSight ガイド</title>
+<meta name="description" content="Anpviz カメラで RTSP と ONVIF を有効にする方法、正確なストリームアドレスとポート、自宅ネットワーク内の Android で視聴する方法を解説します。">
+<link rel="canonical" href="https://guides.dimitec.ca/ja/anpviz/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/anpviz/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/anpviz/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/anpviz/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/anpviz/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/anpviz/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/anpviz/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/anpviz/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/anpviz/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/anpviz/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/anpviz/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/anpviz/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/anpviz/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/anpviz/">
+<meta property="og:title" content="Anpviz の RTSP URL と Android での設定（クラウド不要） | ProSight ガイド">
+<meta property="og:description" content="Anpviz カメラで RTSP と ONVIF を有効にする方法、正確なストリームアドレスとポート、自宅ネットワーク内の Android で視聴する方法を解説します。">
+<meta property="og:url" content="https://guides.dimitec.ca/ja/anpviz/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"ja","name":"Anpviz カメラをクラウドなしで Android で見る方法","description":"Anpviz カメラで RTSP と ONVIF を有効にする方法、正確なストリームアドレスとポート、自宅ネットワーク内の Android で視聴する方法を解説します。","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"カメラをアクティベートします。出荷時はパスワードが設定されておらず、アクティベートするまで通信できません。ブラウザでカメラの IP にアクセスするか、SADP ツールで探します。パスワードは 8〜16 文字で、2 種類以上の文字種を含める必要があります。"},{"@type":"HowToStep","position":2,"text":"何よりも先に時計を合わせます。Configuration → System → System Settings → Time Settings（設定 → システム → システム設定 → 時刻設定）。NTP サーバーを指定し、正しいタイムゾーンを設定します。時計がずれていると、ONVIF 認証が紛らわしいエラーで失敗します。"},{"@type":"HowToStep","position":3,"text":"ONVIF を有効にします。Configuration → Network → Advanced Settings → Integration Protocol（設定 → ネットワーク → 詳細設定 → 統合プロトコル）→ Enable ONVIF にチェックを入れます。ファームウェア V5.5.0 以降では初期状態で OFF です。"},{"@type":"HowToStep","position":4,"text":"同じページで ONVIF ユーザーを追加します（Add をクリック）。これは Web UI とは別のアカウントデータベースで、admin のログインは ONVIF には存在しません。ユーザー名は onvif、Level は Administrator にし、アクティベーション時のパスワードを再利用します。"},{"@type":"HowToStep","position":5,"text":"ONVIF の認証方式のドロップダウンを Digest から Digest&WS-UsernameToken に変更し、必ずカメラを再起動します。再起動しないと変更は反映されません。「ONVIF 認証に失敗する」という問い合わせの多くはここで解決します。"},{"@type":"HowToStep","position":6,"text":"RTSP 認証を設定します。System → Security → Authentication（システム → セキュリティ → 認証）: RTSP Authentication = digest/basic、RTSP Digest Algorithm = MD5、WEB Digest Algorithm = MD5。古いクライアントには Basic が必要で、Network Optix 6.1 以降は Basic を拒否して Digest を要求します。"},{"@type":"HowToStep","position":7,"text":"スマートコーデックをオフにします。Configuration → Video/Audio → Video（設定 → ビデオ/オーディオ → ビデオ）: Video Encoding を H.264（H.264+ や H.265+ ではない）、プロファイルを High、ビットレートを 4096 kbps 以下に設定します。「+」付きの方式は独自仕様で、他社製デコーダーで再生できなくなります。"},{"@type":"HowToStep","position":8,"text":"設定作業中はログインロックを無効にします。Maintenance and Security → Security → Login Management（メンテナンスとセキュリティ → セキュリティ → ログイン管理）→ Enable Illegal Login Lock のチェックを外します（古い UI: System → Security → Security Service）。数回失敗すると VMS の IP がブラックリストに登録され、「最初は動いたのに止まった」という障害が起きます。"},{"@type":"HowToStep","position":9,"text":"ストリームをテストします: ffprobe -rtsp_transport tcp \"rtsp://onvif:PASS@IP:554/Streaming/Channels/101\""},{"@type":"HowToStep","position":10,"text":"チャンネル ID の計算式: (チャンネル × 100) + ストリーム。1=メイン、2=サブ、3=サード。チャンネル 1 のメインは 101 です。アナログ入力が 16 系統ある NVR では、デジタルチャンネルは 17 から始まるので 1701 になります。"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/ja/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight カメラガイド</a>
+  <nav aria-label="Site"><a href="/ja/">すべてのブランド</a><a href="https://thebestjason.github.io/camera-lookup/">型番検索</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">Hikvision プラットフォーム</p>
+<h1>Anpviz カメラをクラウドなしで Android で見る方法</h1>
+<p class="lede">Anpviz カメラは <strong>Hikvision</strong> プラットフォームで動作しています。このガイドの対象は Hikvision、Annke、HiLook、HiWatch、Anpviz、および他ブランドの Hikvision OEM 機（/Streaming/Channels/ パス、またはデフォルト IP 192.0.0.64 / 192.168.1.64 で識別できます） です。手順に従ってカメラのローカル映像ストリームを有効にし、ProSight などのビューアに追加してください。</p>
+
+<section class="facts">
+  <h2>早見表</h2>
+  <dl>
+    <dt>ストリームアドレス</dt><dd><ul class="plain"><li><code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/Streaming/Channels/101</code></li></ul><span class="small">&lt;u&gt; と &lt;p&gt; はカメラのユーザー名とパスワード、&lt;ip&gt; はネットワーク上のカメラのアドレスです。</span></dd>
+    <dt>ポート</dt><dd>ONVIF 80 · RTSP 554 · SDK 8000（ONVIF ではない）</dd>
+    <dt>型番検索に掲載のモデル</dt><dd>7 — <a href="https://thebestjason.github.io/camera-lookup/">お使いの型番を探す</a></dd>
+  </dl>
+</section>
+
+<h2>カメラの設定手順</h2>
+<ol class="steps">
+  <li>カメラをアクティベートします。出荷時はパスワードが設定されておらず、アクティベートするまで通信できません。ブラウザでカメラの IP にアクセスするか、SADP ツールで探します。パスワードは 8〜16 文字で、2 種類以上の文字種を含める必要があります。</li>
+  <li>何よりも先に時計を合わせます。Configuration → System → System Settings → Time Settings（設定 → システム → システム設定 → 時刻設定）。NTP サーバーを指定し、正しいタイムゾーンを設定します。時計がずれていると、ONVIF 認証が紛らわしいエラーで失敗します。</li>
+  <li>ONVIF を有効にします。Configuration → Network → Advanced Settings → Integration Protocol（設定 → ネットワーク → 詳細設定 → 統合プロトコル）→ Enable ONVIF にチェックを入れます。ファームウェア V5.5.0 以降では初期状態で OFF です。</li>
+  <li>同じページで ONVIF ユーザーを追加します（Add をクリック）。これは Web UI とは別のアカウントデータベースで、admin のログインは ONVIF には存在しません。ユーザー名は onvif、Level は Administrator にし、アクティベーション時のパスワードを再利用します。</li>
+  <li>ONVIF の認証方式のドロップダウンを Digest から Digest&amp;WS-UsernameToken に変更し、必ずカメラを再起動します。再起動しないと変更は反映されません。「ONVIF 認証に失敗する」という問い合わせの多くはここで解決します。</li>
+  <li>RTSP 認証を設定します。System → Security → Authentication（システム → セキュリティ → 認証）: RTSP Authentication = digest/basic、RTSP Digest Algorithm = MD5、WEB Digest Algorithm = MD5。古いクライアントには Basic が必要で、Network Optix 6.1 以降は Basic を拒否して Digest を要求します。</li>
+  <li>スマートコーデックをオフにします。Configuration → Video/Audio → Video（設定 → ビデオ/オーディオ → ビデオ）: Video Encoding を H.264（H.264+ や H.265+ ではない）、プロファイルを High、ビットレートを 4096 kbps 以下に設定します。「+」付きの方式は独自仕様で、他社製デコーダーで再生できなくなります。</li>
+  <li>設定作業中はログインロックを無効にします。Maintenance and Security → Security → Login Management（メンテナンスとセキュリティ → セキュリティ → ログイン管理）→ Enable Illegal Login Lock のチェックを外します（古い UI: System → Security → Security Service）。数回失敗すると VMS の IP がブラックリストに登録され、「最初は動いたのに止まった」という障害が起きます。</li>
+  <li>ストリームをテストします: <code>ffprobe -rtsp_transport tcp &quot;rtsp://onvif:PASS@IP:554/Streaming/Channels/101&quot;</code></li>
+  <li>チャンネル ID の計算式: (チャンネル × 100) + ストリーム。1=メイン、2=サブ、3=サード。チャンネル 1 のメインは 101 です。アナログ入力が 16 系統ある NVR では、デジタルチャンネルは 17 から始まるので 1701 になります。</li>
+</ol>
+<p class="small">パソコンで確認する（任意）: <code>ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height &quot;rtsp://&lt;user&gt;:&lt;pass&gt;@&lt;ip&gt;:554/Streaming/Channels/101&quot;</code></p>
+
+<h2>ProSight に追加する</h2>
+<ol class="steps">
+  <li>スマートフォンがカメラと同じ Wi-Fi ネットワークに接続されていることを確認します。</li>
+  <li>ProSight を開き、<strong>Settings → Camera Pairing</strong>（設定 → カメラのペアリング）を開きます。ProSight がネットワーク上のカメラを検索します。</li>
+  <li>カメラの横にある <strong>Pair</strong>（ペアリング）をタップし、カメラのユーザー名とパスワードでサインインします。</li>
+  <li>見つからない場合は <strong>Add by RTSP URL</strong>（RTSP URL で追加）をタップし、上記のストリームアドレスにカメラの IP アドレス、ユーザー名、パスワードを当てはめて入力します。<strong>Manual setup (advanced)</strong>（手動設定・上級者向け）では、ポートとパスを自分で指定できます。</li>
+</ol>
+
+<p class="small">双方向通話とパン・チルト・ズームには、RTSP に加えて ONVIF も有効にする必要があります。</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> は、自宅ネットワーク上の RTSP/ONVIF カメラを最大 8 台表示できる、無料・広告なしの Android アプリです。音声、双方向通話、PTZ、動体検知アラートに対応しています。映像はカメラからスマートフォンへ直接届きます。</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=ja&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Danpviz-ja">Google Play で手に入れよう</a></p>
+  <p class="small">カメラと同じネットワーク上でのみ動作します（リモート視聴は不可）。Android 8.0 以降。オプションのサブスクリプション ProSight Plus では、分割表示と 4 分割表示、スナップショット、録画、端末上での人物検知が使えます。 アプリのメニューは英語表記です。</p>
+</aside>
+
+<h2>同じプラットフォーム、同じ手順</h2><ul><li><a href="/ja/hikvision/">Hikvision</a></li><li><a href="/ja/annke/">Annke</a></li><li><a href="/ja/hilook-hiwatch/">HiLook と HiWatch</a></li></ul>
+<p class="small">最終確認日: 2026-12-20</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">言語: <a href="/anpviz/" hreflang="en" lang="en">English</a> · <a href="/de/anpviz/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/anpviz/" hreflang="fr" lang="fr">Français</a> · <a href="/es/anpviz/" hreflang="es" lang="es">Español</a> · <a href="/it/anpviz/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/anpviz/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/anpviz/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/anpviz/" hreflang="tr" lang="tr">Türkçe</a> · <strong lang="ja">日本語</strong> · <a href="/ko/anpviz/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/anpviz/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/anpviz/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">プレス</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight プライバシー</a></div>
+  <div class="small">手順は当社の<a href="https://thebestjason.github.io/camera-lookup/">カメラ型番検索（Camera Model Lookup）</a>の資料に基づいています。ファームウェアによってメニューは変わり、リリースの間にプロトコルが無効化されることもあるため、お手元のカメラで確認してください。ブランド名は各所有者に帰属します。本サイトはそれらの企業と提携していません。</div>
+</div></footer>
+</body>
+</html>

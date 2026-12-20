@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VStarcam 및 Sricam RTSP URL 및 Android 설정, 클라우드 없이 | ProSight 가이드</title>
+<meta name="description" content="VStarcam 및 Sricam 카메라에서 RTSP와 ONVIF를 켜는 방법, 정확한 스트림 주소와 포트, 그리고 홈 네트워크에서 Android로 보는 방법을 안내합니다.">
+<link rel="canonical" href="https://guides.dimitec.ca/ko/vstarcam-sricam/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/vstarcam-sricam/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/vstarcam-sricam/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/vstarcam-sricam/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/vstarcam-sricam/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/vstarcam-sricam/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/vstarcam-sricam/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/vstarcam-sricam/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/vstarcam-sricam/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/vstarcam-sricam/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/vstarcam-sricam/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/vstarcam-sricam/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/vstarcam-sricam/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/vstarcam-sricam/">
+<meta property="og:title" content="VStarcam 및 Sricam RTSP URL 및 Android 설정, 클라우드 없이 | ProSight 가이드">
+<meta property="og:description" content="VStarcam 및 Sricam 카메라에서 RTSP와 ONVIF를 켜는 방법, 정확한 스트림 주소와 포트, 그리고 홈 네트워크에서 Android로 보는 방법을 안내합니다.">
+<meta property="og:url" content="https://guides.dimitec.ca/ko/vstarcam-sricam/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"ko","name":"클라우드 없이 Android에서 VStarcam 및 Sricam 카메라를 보는 방법","description":"VStarcam 및 Sricam 카메라에서 RTSP와 ONVIF를 켜는 방법, 정확한 스트림 주소와 포트, 그리고 홈 네트워크에서 Android로 보는 방법을 안내합니다.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"LAN에서 카메라를 찾으세요. 이 제품들은 DHCP로 출고됩니다."},{"@type":"HowToStep","position":2,"text":"공장 출고 자격 증명으로 로그인하세요: VStarcam은 admin/888888, Sricam은 admin/admin 또는 admin에 빈 비밀번호입니다. 즉시 비밀번호를 바꾸세요."},{"@type":"HowToStep","position":3,"text":"VStarcam의 RTSP 포트는 554가 아니라 10554입니다. 테스트: ffprobe -rtsp_transport tcp \"rtsp://admin:888888@IP:10554/udp/av0_0\" — av0_0은 메인, av0_1은 서브입니다. 일부 펌웨어는 /udp/ 대신 /tcp/av0_0을 사용합니다."},{"@type":"HowToStep","position":4,"text":"Sricam은 먼저 554번 포트에서 /onvif1(메인)과 /onvif2(서브)를 시도하고, 다음으로 제조사가 공개한 554번의 /1/h264major와 8554번의 /profile0을 시도하세요."},{"@type":"HowToStep","position":5,"text":"ONVIF 포트를 추측하지 말고 ONVIF 검색(discovery) 스캔을 실행하세요. 같은 브랜드 안에서도 80, 81, 888, 8080으로 제각각입니다."},{"@type":"HowToStep","position":6,"text":"ONVIF 호환성은 부분적이라고 보세요. 영상은 대체로 동작하지만, 이 플랫폼에서는 PTZ와 이벤트·모션 토픽이 자주 실패합니다. 영상만 연동한다고 생각하고 계획하세요."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/ko/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight 카메라 가이드</a>
+  <nav aria-label="Site"><a href="/ko/">모든 브랜드</a><a href="https://thebestjason.github.io/camera-lookup/">모델 검색</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">VStarcam / Sricam ODM 계열</p>
+<h1>클라우드 없이 Android에서 VStarcam 및 Sricam 카메라를 보는 방법</h1>
+<p class="lede">VStarcam 및 Sricam 카메라는 <strong>VStarcam / Sricam ODM family</strong> 플랫폼에서 동작합니다. 이 가이드의 대상: VStarcam C 시리즈, Sricam SP/AP 시리즈, 그리고 이들과 펌웨어를 공유하는 선전(Shenzhen) ODM 카메라. 아래 단계에 따라 카메라의 로컬 영상 스트림을 켠 다음 ProSight 같은 뷰어에 추가하세요.</p>
+
+<section class="facts">
+  <h2>빠른 참조</h2>
+  <dl>
+    <dt>스트림 주소</dt><dd><ul class="plain"><li>VStarcam: <code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:10554/udp/av0_0</code></li><li>Sricam: <code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/onvif1</code></li></ul><span class="small">&lt;u&gt;와 &lt;p&gt;는 카메라의 사용자 이름과 비밀번호이고, &lt;ip&gt;는 네트워크에서의 카메라 주소입니다.</span></dd>
+    <dt>포트</dt><dd>VStarcam RTSP 10554 · Sricam RTSP 554 및 8554 · ONVIF 80, 81, 888 또는 8080(펌웨어에 따라 다름)</dd>
+    <dt>검색 자료에 있는 모델</dt><dd>78 — <a href="https://thebestjason.github.io/camera-lookup/">정확한 모델 찾기</a></dd>
+  </dl>
+</section>
+
+<h2>카메라 설정 단계별 안내</h2>
+<ol class="steps">
+  <li>LAN에서 카메라를 찾으세요. 이 제품들은 DHCP로 출고됩니다.</li>
+  <li>공장 출고 자격 증명으로 로그인하세요: VStarcam은 admin/888888, Sricam은 admin/admin 또는 admin에 빈 비밀번호입니다. 즉시 비밀번호를 바꾸세요.</li>
+  <li>VStarcam의 RTSP 포트는 554가 아니라 10554입니다. 테스트: <code>ffprobe -rtsp_transport tcp &quot;rtsp://admin:888888@IP:10554/udp/av0_0&quot;</code> — av0_0은 메인, av0_1은 서브입니다. 일부 펌웨어는 /udp/ 대신 /tcp/av0_0을 사용합니다.</li>
+  <li>Sricam은 먼저 554번 포트에서 /onvif1(메인)과 /onvif2(서브)를 시도하고, 다음으로 제조사가 공개한 554번의 /1/h264major와 8554번의 /profile0을 시도하세요.</li>
+  <li>ONVIF 포트를 추측하지 말고 ONVIF 검색(discovery) 스캔을 실행하세요. 같은 브랜드 안에서도 80, 81, 888, 8080으로 제각각입니다.</li>
+  <li>ONVIF 호환성은 부분적이라고 보세요. 영상은 대체로 동작하지만, 이 플랫폼에서는 PTZ와 이벤트·모션 토픽이 자주 실패합니다. 영상만 연동한다고 생각하고 계획하세요.</li>
+</ol>
+<p class="small">컴퓨터에서 확인(선택 사항): <code>ffprobe -v warning -rtsp_transport tcp &quot;rtsp://&lt;user&gt;:&lt;pass&gt;@&lt;ip&gt;:10554/udp/av0_0&quot;</code></p>
+
+<h2>ProSight에 추가하기</h2>
+<ol class="steps">
+  <li>휴대폰이 카메라와 같은 Wi-Fi 네트워크에 연결되어 있는지 확인하세요.</li>
+  <li>ProSight를 열고 <strong>Settings → Camera Pairing</strong>(설정 → 카메라 페어링)으로 이동하세요. ProSight가 네트워크에서 카메라를 검색합니다.</li>
+  <li>카메라 옆의 <strong>Pair</strong>(페어링)를 누르고 카메라의 사용자 이름과 비밀번호로 로그인하세요.</li>
+  <li>카메라가 검색되지 않으면 <strong>Add by RTSP URL</strong>(RTSP URL로 추가)을 누르고, 위의 스트림 주소에 카메라의 IP 주소, 사용자 이름, 비밀번호를 넣어 입력하세요. <strong>Manual setup (advanced)</strong>(수동 설정 - 고급)에서는 포트와 경로를 직접 지정할 수 있습니다.</li>
+</ol>
+
+<p class="small">양방향 대화와 팬/틸트/줌을 사용하려면 RTSP뿐 아니라 ONVIF도 켜야 합니다.</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong>는 홈 네트워크의 RTSP/ONVIF 카메라를 최대 8대까지 보여 주는 무료·무광고 Android 앱으로, 소리, 양방향 대화, PTZ, 모션 알림을 지원합니다. 영상은 카메라에서 휴대폰으로 바로 전송됩니다.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=ko&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Dvstarcam-sricam-ko">Google Play에서 다운로드</a></p>
+  <p class="small">카메라와 같은 네트워크에서만 동작합니다(원격 보기 불가). Android 8.0 이상. 선택형 구독인 ProSight Plus를 이용하면 분할 화면과 4분할 화면, 스냅샷, 녹화, 기기 내 사람 감지 기능이 추가됩니다. 앱의 메뉴는 영어로 되어 있습니다.</p>
+</aside>
+
+
+<p class="small">최종 확인일: 2026-12-20.</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">언어: <a href="/vstarcam-sricam/" hreflang="en" lang="en">English</a> · <a href="/de/vstarcam-sricam/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/vstarcam-sricam/" hreflang="fr" lang="fr">Français</a> · <a href="/es/vstarcam-sricam/" hreflang="es" lang="es">Español</a> · <a href="/it/vstarcam-sricam/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/vstarcam-sricam/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/vstarcam-sricam/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/vstarcam-sricam/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/vstarcam-sricam/" hreflang="ja" lang="ja">日本語</a> · <strong lang="ko">한국어</strong> · <a href="/id/vstarcam-sricam/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/vstarcam-sricam/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">보도 자료</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight 개인정보처리방침</a></div>
+  <div class="small">각 단계는 <a href="https://thebestjason.github.io/camera-lookup/">카메라 모델 검색</a> 참조 자료를 바탕으로 합니다. 펌웨어가 바뀌면 메뉴가 달라지고 버전에 따라 프로토콜이 꺼질 수도 있으니, 실제 사용 중인 카메라와 대조해 확인하세요. 브랜드명은 각 소유자의 것이며, 이 사이트는 해당 브랜드와 제휴 관계가 없습니다.</div>
+</div></footer>
+</body>
+</html>

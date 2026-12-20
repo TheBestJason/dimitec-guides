@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reolink RTSP-URL en Android-installatie, zonder cloud | ProSight-handleidingen</title>
+<meta name="description" content="Zo zet je RTSP en ONVIF aan op Reolink-camera's, met het exacte streamadres en de poorten, en zo bekijk je ze op Android binnen je thuisnetwerk.">
+<link rel="canonical" href="https://guides.dimitec.ca/nl/reolink/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/reolink/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/reolink/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/reolink/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/reolink/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/reolink/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/reolink/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/reolink/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/reolink/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/reolink/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/reolink/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/reolink/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/reolink/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/reolink/">
+<meta property="og:title" content="Reolink RTSP-URL en Android-installatie, zonder cloud | ProSight-handleidingen">
+<meta property="og:description" content="Zo zet je RTSP en ONVIF aan op Reolink-camera's, met het exacte streamadres en de poorten, en zo bekijk je ze op Android binnen je thuisnetwerk.">
+<meta property="og:url" content="https://guides.dimitec.ca/nl/reolink/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="nl">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"nl","name":"Reolink-camera's bekijken op Android zonder cloud","description":"Zo zet je RTSP en ONVIF aan op Reolink-camera's, met het exacte streamadres en de poorten, en zo bekijk je ze op Android binnen je thuisnetwerk.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Controleer eerst of het model het ondersteunt. Batterijmodellen (Argus, Altas, D340B) streamen alleen via een Reolink Home Hub, en de 4G/LTE-lijn (Go, TrackMix LTE, Duo 2 LTE) heeft helemaal geen RTSP of ONVIF."},{"@type":"HowToStep","position":2,"text":"Zoek de camera met 'Scan Device in LAN' in de Reolink Client. Er is geen vast standaard-IP-adres."},{"@type":"HowToStep","position":3,"text":"Schakel de protocollen in — op veel recente firmware staan ze standaard UIT. In de app: Device Settings → Network → Advanced. In de Client of de webinterface: Device Settings → Network → Advanced → Server Settings (Apparaatinstellingen → Netwerk → Geavanceerd → Serverinstellingen). Zet RTSP en ONVIF aan."},{"@type":"HowToStep","position":4,"text":"Let op: de ONVIF-poort is 8000, niet 80. Een ONVIF-client naar poort 80 laten wijzen is verreweg de meest voorkomende configuratiefout bij Reolink."},{"@type":"HowToStep","position":5,"text":"Gebruik een wachtwoord dat alleen uit letters en cijfers bestaat. Reolink waarschuwt in zijn eigen documentatie dat speciale tekens het verwerken van de URL verstoren."},{"@type":"HowToStep","position":6,"text":"Op modellen van 8MP en groter is de hoofdstream H.265, waar veel VMS'en en alle RTMP-routes op vastlopen. Zet de encoder op H.264 of gebruik de substream."},{"@type":"HowToStep","position":7,"text":"Test: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/h264Preview_01_main\""},{"@type":"HowToStep","position":8,"text":"Er werken twee URL-vormen: /h264Preview_01_main (wat de camera zelf aangeeft, heeft de voorkeur) en de kortere /Preview_01_main. Het kanaalnummer heeft twee cijfers en begint bij 1; het kanaal van de snapshot-CGI begint bij 0."},{"@type":"HowToStep","position":9,"text":"Het aantal gelijktijdige streams is beperkt tot ongeveer 2–4, de mobiele app meegerekend. Laat één programma de stream van de camera ophalen en herstream lokaal met go2rtc of MediaMTX, in plaats van meerdere clients te verbinden."},{"@type":"HowToStep","position":10,"text":"Batterijcamera's achter een Home Hub of NVR verbreken na ongeveer 5 minuten de verbinding en moeten de stream opnieuw aanvragen — stel een client-time-out in van minstens 20 seconden."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/nl/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight-camerahandleidingen</a>
+  <nav aria-label="Site"><a href="/nl/">Alle merken</a><a href="https://thebestjason.github.io/camera-lookup/">Modelzoeker</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">Reolink</p>
+<h1>Reolink-camera's bekijken op Android zonder cloud</h1>
+<p class="lede">Reolink-camera's draaien op het <strong>Reolink</strong>-platform. Deze handleiding behandelt Reolink-camera's met PoE of met wifi op netstroom, NVR's en Home Hubs. Volg de stappen om de lokale videostream van de camera aan te zetten en voeg hem daarna toe aan een viewer zoals ProSight.</p>
+
+<section class="facts">
+  <h2>Snel overzicht</h2>
+  <dl>
+    <dt>Streamadres</dt><dd><ul class="plain"><li><code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/h264Preview_01_main</code></li></ul><span class="small">&lt;u&gt; en &lt;p&gt; zijn de gebruikersnaam en het wachtwoord van de camera; &lt;ip&gt; is het adres van de camera in je netwerk.</span></dd>
+    <dt>Poorten</dt><dd>ONVIF 8000 (niet 80) · RTSP 554 · HTTP 80</dd>
+    <dt>Modellen in onze modelzoeker</dt><dd>216 — <a href="https://thebestjason.github.io/camera-lookup/">zoek je exacte model</a></dd>
+  </dl>
+</section>
+
+<h2>De camera instellen, stap voor stap</h2>
+<ol class="steps">
+  <li>Controleer eerst of het model het ondersteunt. Batterijmodellen (Argus, Altas, D340B) streamen alleen via een Reolink Home Hub, en de 4G/LTE-lijn (Go, TrackMix LTE, Duo 2 LTE) heeft helemaal geen RTSP of ONVIF.</li>
+  <li>Zoek de camera met 'Scan Device in LAN' in de Reolink Client. Er is geen vast standaard-IP-adres.</li>
+  <li>Schakel de protocollen in — op veel recente firmware staan ze standaard UIT. In de app: Device Settings → Network → Advanced. In de Client of de webinterface: Device Settings → Network → Advanced → Server Settings (Apparaatinstellingen → Netwerk → Geavanceerd → Serverinstellingen). Zet RTSP en ONVIF aan.</li>
+  <li>Let op: de ONVIF-poort is 8000, niet 80. Een ONVIF-client naar poort 80 laten wijzen is verreweg de meest voorkomende configuratiefout bij Reolink.</li>
+  <li>Gebruik een wachtwoord dat alleen uit letters en cijfers bestaat. Reolink waarschuwt in zijn eigen documentatie dat speciale tekens het verwerken van de URL verstoren.</li>
+  <li>Op modellen van 8MP en groter is de hoofdstream H.265, waar veel VMS'en en alle RTMP-routes op vastlopen. Zet de encoder op H.264 of gebruik de substream.</li>
+  <li>Test: <code>ffprobe -rtsp_transport tcp &quot;rtsp://admin:PASS@IP:554/h264Preview_01_main&quot;</code></li>
+  <li>Er werken twee URL-vormen: <code>/h264Preview_01_main</code> (wat de camera zelf aangeeft, heeft de voorkeur) en de kortere <code>/Preview_01_main</code>. Het kanaalnummer heeft twee cijfers en begint bij 1; het kanaal van de snapshot-CGI begint bij 0.</li>
+  <li>Het aantal gelijktijdige streams is beperkt tot ongeveer 2–4, de mobiele app meegerekend. Laat één programma de stream van de camera ophalen en herstream lokaal met go2rtc of MediaMTX, in plaats van meerdere clients te verbinden.</li>
+  <li>Batterijcamera's achter een Home Hub of NVR verbreken na ongeveer 5 minuten de verbinding en moeten de stream opnieuw aanvragen — stel een client-time-out in van minstens 20 seconden.</li>
+</ol>
+<p class="small">Controleren vanaf een computer (optioneel): <code>ffprobe -v warning -rtsp_transport tcp &quot;rtsp://&lt;user&gt;:&lt;pass&gt;@&lt;ip&gt;:554/h264Preview_01_main&quot;</code></p>
+
+<h2>Toevoegen aan ProSight</h2>
+<ol class="steps">
+  <li>Zorg dat je telefoon op hetzelfde wifinetwerk zit als de camera.</li>
+  <li>Open ProSight en ga naar <strong>Settings → Camera Pairing</strong> (Instellingen → Camera koppelen). ProSight zoekt je netwerk af naar camera's.</li>
+  <li>Tik op <strong>Pair</strong> (Koppelen) naast je camera en log in met de gebruikersnaam en het wachtwoord van de camera.</li>
+  <li>Wordt hij niet gevonden, tik dan op <strong>Add by RTSP URL</strong> (Toevoegen via RTSP-URL) en vul het streamadres hierboven in met het IP-adres, de gebruikersnaam en het wachtwoord van je camera. Met <strong>Manual setup (advanced)</strong> (Handmatig instellen, geavanceerd) stel je de poort en het pad zelf in.</li>
+</ol>
+
+<p class="small">Voor tweerichtingsaudio en pan/tilt/zoom moet naast RTSP ook ONVIF aan staan.</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> is een gratis Android-app zonder advertenties die tot acht RTSP/ONVIF-camera's op je thuisnetwerk toont, met geluid, tweerichtingsaudio, PTZ en bewegingsmeldingen. Het beeld gaat rechtstreeks van de camera naar je telefoon.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=nl&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Dreolink-nl">Ontdek het op Google Play</a></p>
+  <p class="small">Werkt alleen op hetzelfde netwerk als de camera's (niet op afstand bekijken). Android 8.0 of nieuwer. Een optioneel abonnement, ProSight Plus, voegt gesplitst en viervoudig beeld, snapshots, opnemen en persoonsdetectie op het apparaat zelf toe. De menu's van de app zijn in het Engels.</p>
+</aside>
+
+
+<p class="small">Laatst gecontroleerd: 2026-12-20.</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">Taal: <a href="/reolink/" hreflang="en" lang="en">English</a> · <a href="/de/reolink/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/reolink/" hreflang="fr" lang="fr">Français</a> · <a href="/es/reolink/" hreflang="es" lang="es">Español</a> · <a href="/it/reolink/" hreflang="it" lang="it">Italiano</a> · <strong lang="nl">Nederlands</strong> · <a href="/pl/reolink/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/reolink/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/reolink/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/reolink/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/reolink/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/reolink/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Pers</a> · <a href="https://prosight.dimitec.ca/privacy.html">Privacy bij ProSight</a></div>
+  <div class="small">De stappen komen uit ons naslagwerk <a href="https://thebestjason.github.io/camera-lookup/">Camera Model Lookup</a>. Firmware verandert menu's en kan protocollen tussen versies uitschakelen, dus controleer alles aan de hand van de camera die voor je ligt. Merknamen zijn eigendom van hun eigenaren; deze site is niet aan hen verbonden.</div>
+</div></footer>
+</body>
+</html>

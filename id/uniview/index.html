@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL RTSP Uniview (UNV) dan penyiapan Android, tanpa cloud | Panduan ProSight</title>
+<meta name="description" content="Cara menyalakan RTSP dan ONVIF di kamera Uniview (UNV), alamat stream dan port yang tepat, serta cara menontonnya di Android melalui jaringan rumah Anda.">
+<link rel="canonical" href="https://guides.dimitec.ca/id/uniview/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/uniview/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/uniview/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/uniview/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/uniview/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/uniview/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/uniview/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/uniview/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/uniview/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/uniview/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/uniview/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/uniview/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/uniview/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/uniview/">
+<meta property="og:title" content="URL RTSP Uniview (UNV) dan penyiapan Android, tanpa cloud | Panduan ProSight">
+<meta property="og:description" content="Cara menyalakan RTSP dan ONVIF di kamera Uniview (UNV), alamat stream dan port yang tepat, serta cara menontonnya di Android melalui jaringan rumah Anda.">
+<meta property="og:url" content="https://guides.dimitec.ca/id/uniview/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="id">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"id","name":"Cara melihat kamera Uniview (UNV) di Android tanpa cloud","description":"Cara menyalakan RTSP dan ONVIF di kamera Uniview (UNV), alamat stream dan port yang tepat, serta cara menontonnya di Android melalui jaringan rumah Anda.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Temukan kamera. DHCP aktif secara default; kamera hanya kembali ke 192.168.1.13 jika tidak ada server DHCP yang menjawab. NVR default-nya 192.168.1.30, dan NIC PoE pada NVR menjalankan cakupan DHCP sendiri di 172.16.0.x."},{"@type":"HowToStep","position":2,"text":"Login sebagai admin / 123456 dan selesaikan penggantian kata sandi yang diwajibkan — 9 hingga 32 karakter dengan angka, huruf, dan karakter khusus."},{"@type":"HowToStep","position":3,"text":"Tidak ada yang perlu diaktifkan. ONVIF MENYALA secara default dan tidak ada sakelar ONVIF di UI web kamera standar. Tidak perlu mencari menunya."},{"@type":"HowToStep","position":4,"text":"Gunakan akun admin biasa untuk ONVIF. Uniview TIDAK menyimpan daftar akun ONVIF terpisah, tidak seperti Hikvision dan Dahua."},{"@type":"HowToStep","position":5,"text":"Atur NTP di Setup → Common → Time."},{"@type":"HowToStep","position":6,"text":"Periksa port RTSP di Setup → Network → Port jika Anda perlu mengubahnya dari 554."},{"@type":"HowToStep","position":7,"text":"Untuk kamera, path stream dimulai dari 1: /media/video1 utama, /media/video2 sub, /media/video3 ketiga. Pada model lensa ganda, lensa kedua ada di /media2/video1."},{"@type":"HowToStep","position":8,"text":"Untuk NVR, indeks stream dimulai dari 0: /unicast/c1/s0/live adalah channel 1 utama, /unicast/c1/s1/live adalah channel 1 sub. Kedua konvensi ini berlawanan dalam keluarga produk yang sama — ini sering menjebak orang."},{"@type":"HowToStep","position":9,"text":"Uji: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/media/video1\""},{"@type":"HowToStep","position":10,"text":"Uniview menggunakan LAPI, REST API miliknya sendiri — path Hikvision ISAPI dan Dahua CGI tidak akan berfungsi di sini."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/id/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> Panduan kamera ProSight</a>
+  <nav aria-label="Site"><a href="/id/">Semua merek</a><a href="https://thebestjason.github.io/camera-lookup/">Cari model</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">Uniview (UNV) / Uniarch</p>
+<h1>Cara melihat kamera Uniview (UNV) di Android tanpa cloud</h1>
+<p class="lede">Kamera Uniview (UNV) berjalan di platform <strong>Uniview (UNV) / Uniarch</strong>. Panduan ini mencakup kamera dan NVR Uniview, lini ekonomis Uniarch. Ikuti langkah-langkahnya untuk menyalakan stream video lokal kamera, lalu tambahkan ke penampil seperti ProSight.</p>
+
+<section class="facts">
+  <h2>Referensi cepat</h2>
+  <dl>
+    <dt>Alamat stream</dt><dd><ul class="plain"><li><code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/media/video1</code></li></ul><span class="small">&lt;u&gt; dan &lt;p&gt; adalah nama pengguna dan kata sandi kamera; &lt;ip&gt; adalah alamatnya di jaringan Anda.</span></dd>
+    <dt>Port</dt><dd>ONVIF 80 · RTSP 554</dd>
+    <dt>Model di database kami</dt><dd>1.841 — <a href="https://thebestjason.github.io/camera-lookup/">cari model Anda yang tepat</a></dd>
+  </dl>
+</section>
+
+<h2>Siapkan kamera, langkah demi langkah</h2>
+<ol class="steps">
+  <li>Temukan kamera. DHCP aktif secara default; kamera hanya kembali ke 192.168.1.13 jika tidak ada server DHCP yang menjawab. NVR default-nya 192.168.1.30, dan NIC PoE pada NVR menjalankan cakupan DHCP sendiri di 172.16.0.x.</li>
+  <li>Login sebagai admin / 123456 dan selesaikan penggantian kata sandi yang diwajibkan — 9 hingga 32 karakter dengan angka, huruf, dan karakter khusus.</li>
+  <li>Tidak ada yang perlu diaktifkan. ONVIF MENYALA secara default dan tidak ada sakelar ONVIF di UI web kamera standar. Tidak perlu mencari menunya.</li>
+  <li>Gunakan akun admin biasa untuk ONVIF. Uniview TIDAK menyimpan daftar akun ONVIF terpisah, tidak seperti Hikvision dan Dahua.</li>
+  <li>Atur NTP di Setup → Common → Time.</li>
+  <li>Periksa port RTSP di Setup → Network → Port jika Anda perlu mengubahnya dari 554.</li>
+  <li>Untuk kamera, path stream dimulai dari 1: <code>/media/video1</code> utama, <code>/media/video2</code> sub, <code>/media/video3</code> ketiga. Pada model lensa ganda, lensa kedua ada di <code>/media2/video1</code>.</li>
+  <li>Untuk NVR, indeks stream dimulai dari 0: /unicast/c1/s0/live adalah channel 1 utama, /unicast/c1/s1/live adalah channel 1 sub. Kedua konvensi ini berlawanan dalam keluarga produk yang sama — ini sering menjebak orang.</li>
+  <li>Uji: <code>ffprobe -rtsp_transport tcp &quot;rtsp://admin:PASS@IP:554/media/video1&quot;</code></li>
+  <li>Uniview menggunakan LAPI, REST API miliknya sendiri — path Hikvision ISAPI dan Dahua CGI tidak akan berfungsi di sini.</li>
+</ol>
+<p class="small">Periksa dari komputer (opsional): <code>ffprobe -v warning -rtsp_transport tcp &quot;rtsp://&lt;user&gt;:&lt;pass&gt;@&lt;ip&gt;:554/media/video1&quot;</code></p>
+
+<h2>Tambahkan ke ProSight</h2>
+<ol class="steps">
+  <li>Pastikan ponsel Anda terhubung ke jaringan Wi-Fi yang sama dengan kamera.</li>
+  <li>Buka ProSight dan masuk ke <strong>Settings → Camera Pairing</strong> (Pengaturan → Pemasangan Kamera). ProSight akan mencari kamera di jaringan Anda.</li>
+  <li>Ketuk <strong>Pair</strong> (Pasangkan) di samping kamera Anda dan masuk dengan nama pengguna dan kata sandi kamera.</li>
+  <li>Jika kamera tidak ditemukan, ketuk <strong>Add by RTSP URL</strong> (Tambah lewat URL RTSP) dan masukkan alamat stream di atas dengan alamat IP, nama pengguna, dan kata sandi kamera Anda. <strong>Manual setup (advanced)</strong> (Penyiapan manual, lanjutan) memungkinkan Anda mengatur port dan path sendiri.</li>
+</ol>
+
+<p class="small">Bicara dua arah dan pan/tilt/zoom memerlukan ONVIF yang dinyalakan, selain RTSP.</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> adalah aplikasi Android gratis tanpa iklan yang menampilkan hingga delapan kamera RTSP/ONVIF di jaringan rumah Anda, lengkap dengan suara, bicara dua arah, PTZ, dan peringatan gerakan. Video mengalir langsung dari kamera ke ponsel.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=id&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Duniview-id">Dapatkan di Google Play</a></p>
+  <p class="small">Hanya berfungsi di jaringan yang sama dengan kamera (tidak bisa dilihat dari jarak jauh). Android 8.0 atau lebih baru. Langganan opsional, ProSight Plus, menambahkan tampilan terbagi dan empat layar, snapshot, perekaman, serta deteksi orang langsung di perangkat. Menu aplikasi menggunakan bahasa Inggris.</p>
+</aside>
+
+
+<p class="small">Terakhir diperiksa 2026-12-20.</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">Bahasa: <a href="/uniview/" hreflang="en" lang="en">English</a> · <a href="/de/uniview/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/uniview/" hreflang="fr" lang="fr">Français</a> · <a href="/es/uniview/" hreflang="es" lang="es">Español</a> · <a href="/it/uniview/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/uniview/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/uniview/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/uniview/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/uniview/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/uniview/" hreflang="ko" lang="ko">한국어</a> · <strong lang="id">Bahasa Indonesia</strong> · <a href="/pt-br/uniview/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Pers</a> · <a href="https://prosight.dimitec.ca/privacy.html">Privasi ProSight</a></div>
+  <div class="small">Langkah-langkah ini berasal dari referensi <a href="https://thebestjason.github.io/camera-lookup/">Camera Model Lookup</a> kami. Firmware dapat mengubah menu dan mematikan protokol di antara rilis, jadi cocokkan dengan kamera yang ada di depan Anda. Nama merek adalah milik pemiliknya masing-masing; situs ini tidak berafiliasi dengan mereka.</div>
+</div></footer>
+</body>
+</html>

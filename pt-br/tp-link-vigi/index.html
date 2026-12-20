@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP-Link VIGI: URL RTSP e configuração no Android, sem nuvem | Guias ProSight</title>
+<meta name="description" content="Como ativar RTSP e ONVIF em câmeras TP-Link VIGI, o endereço exato do stream e as portas, e como assistir a elas no Android na sua rede doméstica.">
+<link rel="canonical" href="https://guides.dimitec.ca/pt-br/tp-link-vigi/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/tp-link-vigi/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/tp-link-vigi/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/tp-link-vigi/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/tp-link-vigi/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/tp-link-vigi/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/tp-link-vigi/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/tp-link-vigi/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/tp-link-vigi/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/tp-link-vigi/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/tp-link-vigi/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/tp-link-vigi/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/tp-link-vigi/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/tp-link-vigi/">
+<meta property="og:title" content="TP-Link VIGI: URL RTSP e configuração no Android, sem nuvem | Guias ProSight">
+<meta property="og:description" content="Como ativar RTSP e ONVIF em câmeras TP-Link VIGI, o endereço exato do stream e as portas, e como assistir a elas no Android na sua rede doméstica.">
+<meta property="og:url" content="https://guides.dimitec.ca/pt-br/tp-link-vigi/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"pt-BR","name":"Como ver câmeras TP-Link VIGI no Android sem a nuvem","description":"Como ativar RTSP e ONVIF em câmeras TP-Link VIGI, o endereço exato do stream e as portas, e como assistir a elas no Android na sua rede doméstica.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Inicialize a câmera pelo app VIGI ou pela interface de gerenciamento web e defina as credenciais de admin. Não há uma 'camera account' separada como na Tapo — as credenciais da inicialização são as que o ONVIF e o RTSP usam."},{"@type":"HowToStep","position":2,"text":"Ative o ONVIF: Web Management Interface da câmera → Settings → Network Settings → Advanced → ONVIF (Configurações → Configurações de rede → Avançado → ONVIF)."},{"@type":"HowToStep","position":3,"text":"Se o seu VMS rejeitar o login ONVIF, verifique a configuração do algoritmo de digest. Alguns modelos oferecem MD5, MD5/SHA-256 e SHA-256; a compatibilidade com terceiros varia, e MD5 é a opção padrão segura."},{"@type":"HowToStep","position":4,"text":"Teste: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/stream1\" — /stream1 é alta qualidade, /stream2 é baixa."},{"@type":"HowToStep","position":5,"text":"A VIGI suporta os Profiles S, T E G do ONVIF — a cobertura mais ampla nas linhas de consumo e prosumer. O Profile G significa que um NVR ou VMS pode consultar e controlar as gravações da própria câmera."},{"@type":"HowToStep","position":6,"text":"Só pelo RTSP, sem ONVIF, não é possível alterar as configurações da câmera — use ONVIF se precisar controlar a configuração."},{"@type":"HowToStep","position":7,"text":"Alguns firmwares VIGI derivados da Dahua não têm nenhum menu ONVIF User. Nesses, a conta de admin da web é usada diretamente."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/pt-br/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> Guias de câmeras ProSight</a>
+  <nav aria-label="Site"><a href="/pt-br/">Todas as marcas</a><a href="https://thebestjason.github.io/camera-lookup/">Consulta de modelos</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">TP-Link VIGI</p>
+<h1>Como ver câmeras TP-Link VIGI no Android sem a nuvem</h1>
+<p class="lede">As câmeras TP-Link VIGI usam a plataforma <strong>TP-Link VIGI</strong>. Este guia abrange toda a linha de câmeras e NVRs VIGI. Siga os passos para ativar o stream de vídeo local da câmera e depois adicione-a a um visualizador como o ProSight.</p>
+
+<section class="facts">
+  <h2>Referência rápida</h2>
+  <dl>
+    <dt>Endereço do stream</dt><dd><ul class="plain"><li><code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/stream1</code></li></ul><span class="small">&lt;u&gt; e &lt;p&gt; são o usuário e a senha da câmera; &lt;ip&gt; é o endereço dela na sua rede.</span></dd>
+    <dt>Portas</dt><dd>ONVIF 80 no firmware atual (2020 também funciona em unidades atualizadas a partir de firmware antigo) · RTSP 554</dd>
+    <dt>Modelos na nossa consulta</dt><dd>144 — <a href="https://thebestjason.github.io/camera-lookup/">encontre o seu modelo exato</a></dd>
+  </dl>
+</section>
+
+<h2>Configure a câmera, passo a passo</h2>
+<ol class="steps">
+  <li>Inicialize a câmera pelo app VIGI ou pela interface de gerenciamento web e defina as credenciais de admin. Não há uma 'camera account' separada como na Tapo — as credenciais da inicialização são as que o ONVIF e o RTSP usam.</li>
+  <li>Ative o ONVIF: Web Management Interface da câmera → Settings → Network Settings → Advanced → ONVIF (Configurações → Configurações de rede → Avançado → ONVIF).</li>
+  <li>Se o seu VMS rejeitar o login ONVIF, verifique a configuração do algoritmo de digest. Alguns modelos oferecem MD5, MD5/SHA-256 e SHA-256; a compatibilidade com terceiros varia, e MD5 é a opção padrão segura.</li>
+  <li>Teste: <code>ffprobe -rtsp_transport tcp &quot;rtsp://admin:PASS@IP:554/stream1&quot;</code> — /stream1 é alta qualidade, /stream2 é baixa.</li>
+  <li>A VIGI suporta os Profiles S, T E G do ONVIF — a cobertura mais ampla nas linhas de consumo e prosumer. O Profile G significa que um NVR ou VMS pode consultar e controlar as gravações da própria câmera.</li>
+  <li>Só pelo RTSP, sem ONVIF, não é possível alterar as configurações da câmera — use ONVIF se precisar controlar a configuração.</li>
+  <li>Alguns firmwares VIGI derivados da Dahua não têm nenhum menu ONVIF User. Nesses, a conta de admin da web é usada diretamente.</li>
+</ol>
+<p class="small">Verifique a partir de um computador (opcional): <code>ffprobe -v warning -rtsp_transport tcp &quot;rtsp://&lt;user&gt;:&lt;pass&gt;@&lt;ip&gt;:554/stream1&quot;</code></p>
+
+<h2>Adicione ao ProSight</h2>
+<ol class="steps">
+  <li>Confira se o celular está na mesma rede Wi-Fi que a câmera.</li>
+  <li>Abra o ProSight e vá em <strong>Settings → Camera Pairing</strong> (Configurações → Pareamento de câmeras). O ProSight procura câmeras na sua rede.</li>
+  <li>Toque em <strong>Pair</strong> (Parear) ao lado da sua câmera e entre com o usuário e a senha da câmera.</li>
+  <li>Se ela não for encontrada, toque em <strong>Add by RTSP URL</strong> (Adicionar por URL RTSP) e digite o endereço do stream acima com o IP, o usuário e a senha da sua câmera. <strong>Manual setup (advanced)</strong> (Configuração manual, avançada) permite que você mesmo defina a porta e o caminho.</li>
+</ol>
+
+<p class="small">A conversa bidirecional e o pan/tilt/zoom exigem o ONVIF ativado, além do RTSP.</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> é um app Android gratuito e sem anúncios que mostra até oito câmeras RTSP/ONVIF da sua rede doméstica, com som, conversa bidirecional, PTZ e alertas de movimento. O vídeo vai direto da câmera para o celular.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=pt-BR&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Dtp-link-vigi-pt-br">Disponível no Google Play</a></p>
+  <p class="small">Funciona apenas na mesma rede das câmeras (sem visualização remota). Android 8.0 ou mais recente. Uma assinatura opcional, o ProSight Plus, adiciona visualização dividida e em quatro telas, snapshots, gravação e detecção de pessoas no próprio aparelho. Os menus do app estão em inglês.</p>
+</aside>
+
+
+<p class="small">Verificado pela última vez em 2026-12-20.</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">Idioma: <a href="/tp-link-vigi/" hreflang="en" lang="en">English</a> · <a href="/de/tp-link-vigi/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/tp-link-vigi/" hreflang="fr" lang="fr">Français</a> · <a href="/es/tp-link-vigi/" hreflang="es" lang="es">Español</a> · <a href="/it/tp-link-vigi/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/tp-link-vigi/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/tp-link-vigi/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/tp-link-vigi/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/tp-link-vigi/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/tp-link-vigi/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/tp-link-vigi/" hreflang="id" lang="id">Bahasa Indonesia</a> · <strong lang="pt-BR">Português (Brasil)</strong></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Imprensa</a> · <a href="https://prosight.dimitec.ca/privacy.html">Privacidade do ProSight</a></div>
+  <div class="small">Os passos vêm da nossa referência <a href="https://thebestjason.github.io/camera-lookup/">Consulta de modelos de câmera</a>. Atualizações de firmware mudam os menus e podem desativar protocolos de uma versão para outra, então confira com a câmera que você tem em mãos. As marcas pertencem aos seus respectivos donos; este site não tem vínculo com elas.</div>
+</div></footer>
+</body>
+</html>

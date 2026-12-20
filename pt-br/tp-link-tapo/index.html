@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TP-Link Tapo: URL RTSP e configuração no Android, sem nuvem | Guias ProSight</title>
+<meta name="description" content="Como ativar RTSP e ONVIF em câmeras TP-Link Tapo, o endereço exato do stream e as portas, e como assistir a elas no Android na sua rede doméstica.">
+<link rel="canonical" href="https://guides.dimitec.ca/pt-br/tp-link-tapo/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/tp-link-tapo/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/tp-link-tapo/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/tp-link-tapo/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/tp-link-tapo/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/tp-link-tapo/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/tp-link-tapo/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/tp-link-tapo/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/tp-link-tapo/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/tp-link-tapo/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/tp-link-tapo/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/tp-link-tapo/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/tp-link-tapo/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/tp-link-tapo/">
+<meta property="og:title" content="TP-Link Tapo: URL RTSP e configuração no Android, sem nuvem | Guias ProSight">
+<meta property="og:description" content="Como ativar RTSP e ONVIF em câmeras TP-Link Tapo, o endereço exato do stream e as portas, e como assistir a elas no Android na sua rede doméstica.">
+<meta property="og:url" content="https://guides.dimitec.ca/pt-br/tp-link-tapo/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"pt-BR","name":"Como ver câmeras TP-Link Tapo no Android sem a nuvem","description":"Como ativar RTSP e ONVIF em câmeras TP-Link Tapo, o endereço exato do stream e as portas, e como assistir a elas no Android na sua rede doméstica.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Confirme se o modelo é compatível. Modelos a bateria e solares estão excluídos. D235, D225 e TD25 só suportam RTSP quando alimentados por fio, com um cabo jumper instalado E o Always-On Mode ativado."},{"@type":"HowToStep","position":2,"text":"Pareie a câmera no app Tapo e faça uma reserva de DHCP para ela no roteador, para que o endereço não mude."},{"@type":"HowToStep","position":3,"text":"Crie a Camera Account (conta da câmera): app Tapo → Home → selecione a câmera → Device Settings (o ícone de engrenagem) → Advanced Settings → Camera Account. Defina um nome de usuário e uma senha de 6 a 32 caracteres."},{"@type":"HowToStep","position":4,"text":"Essa Camera Account é uma credencial SEPARADA do seu login na nuvem TP-Link e é a única que o RTSP e o ONVIF aceitam. A senha da sua conta Tapo não vai funcionar."},{"@type":"HowToStep","position":5,"text":"Aponte os clientes ONVIF para a porta 2020, não 80. A Tapo suporta apenas o Profile S, sem áudio bidirecional via ONVIF."},{"@type":"HowToStep","position":6,"text":"Teste: ffprobe -rtsp_transport tcp \"rtsp://camuser:campass@IP:554/stream1\" — /stream1 é o stream de alta qualidade, /stream2 é o padrão."},{"@type":"HowToStep","position":7,"text":"Nos modelos com duas lentes, a lente teleobjetiva é /stream6 (alta) e /stream7 (padrão). Clientes ONVIF só alcançam a lente grande-angular."},{"@type":"HowToStep","position":8,"text":"Fixe a versão do firmware. Várias versões do Tapo quebraram a autenticação RTSP e ONVIF na C200 e na C210; a solução da comunidade tem sido fazer downgrade."},{"@type":"HowToStep","position":9,"text":"Observe que o armazenamento em nuvem Tapo Care não pode funcionar ao mesmo tempo que a gravação em NVR ou microSD."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/pt-br/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> Guias de câmeras ProSight</a>
+  <nav aria-label="Site"><a href="/pt-br/">Todas as marcas</a><a href="https://thebestjason.github.io/camera-lookup/">Consulta de modelos</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">TP-Link Tapo</p>
+<h1>Como ver câmeras TP-Link Tapo no Android sem a nuvem</h1>
+<p class="lede">As câmeras TP-Link Tapo usam a plataforma <strong>TP-Link Tapo</strong>. Este guia abrange Câmeras Tapo ligadas na tomada. Os modelos a bateria (C410, C420, C425, C460, C645D, C660, D230) não têm RTSP. Siga os passos para ativar o stream de vídeo local da câmera e depois adicione-a a um visualizador como o ProSight.</p>
+
+<section class="facts">
+  <h2>Referência rápida</h2>
+  <dl>
+    <dt>Endereço do stream</dt><dd><ul class="plain"><li><code>rtsp://&lt;camera-account&gt;:&lt;p&gt;@&lt;ip&gt;:554/stream1</code></li></ul><span class="small">&lt;u&gt; e &lt;p&gt; são o usuário e a senha da câmera; &lt;ip&gt; é o endereço dela na sua rede.</span></dd>
+    <dt>Portas</dt><dd>ONVIF 2020 (não 80) · RTSP 554</dd>
+    <dt>Modelos na nossa consulta</dt><dd>9 — <a href="https://thebestjason.github.io/camera-lookup/">encontre o seu modelo exato</a></dd>
+  </dl>
+</section>
+
+<h2>Configure a câmera, passo a passo</h2>
+<ol class="steps">
+  <li>Confirme se o modelo é compatível. Modelos a bateria e solares estão excluídos. D235, D225 e TD25 só suportam RTSP quando alimentados por fio, com um cabo jumper instalado E o Always-On Mode ativado.</li>
+  <li>Pareie a câmera no app Tapo e faça uma reserva de DHCP para ela no roteador, para que o endereço não mude.</li>
+  <li>Crie a Camera Account (conta da câmera): app Tapo → Home → selecione a câmera → Device Settings (o ícone de engrenagem) → Advanced Settings → Camera Account. Defina um nome de usuário e uma senha de 6 a 32 caracteres.</li>
+  <li>Essa Camera Account é uma credencial SEPARADA do seu login na nuvem TP-Link e é a única que o RTSP e o ONVIF aceitam. A senha da sua conta Tapo não vai funcionar.</li>
+  <li>Aponte os clientes ONVIF para a porta 2020, não 80. A Tapo suporta apenas o Profile S, sem áudio bidirecional via ONVIF.</li>
+  <li>Teste: <code>ffprobe -rtsp_transport tcp &quot;rtsp://camuser:campass@IP:554/stream1&quot;</code> — /stream1 é o stream de alta qualidade, /stream2 é o padrão.</li>
+  <li>Nos modelos com duas lentes, a lente teleobjetiva é /stream6 (alta) e /stream7 (padrão). Clientes ONVIF só alcançam a lente grande-angular.</li>
+  <li>Fixe a versão do firmware. Várias versões do Tapo quebraram a autenticação RTSP e ONVIF na C200 e na C210; a solução da comunidade tem sido fazer downgrade.</li>
+  <li>Observe que o armazenamento em nuvem Tapo Care não pode funcionar ao mesmo tempo que a gravação em NVR ou microSD.</li>
+</ol>
+<p class="small">Verifique a partir de um computador (opcional): <code>ffprobe -v warning -rtsp_transport tcp &quot;rtsp://&lt;camera-account&gt;:&lt;pass&gt;@&lt;ip&gt;:554/stream1&quot;</code></p>
+
+<h2>Adicione ao ProSight</h2>
+<ol class="steps">
+  <li>Confira se o celular está na mesma rede Wi-Fi que a câmera.</li>
+  <li>Abra o ProSight e vá em <strong>Settings → Camera Pairing</strong> (Configurações → Pareamento de câmeras). O ProSight procura câmeras na sua rede.</li>
+  <li>Toque em <strong>Pair</strong> (Parear) ao lado da sua câmera e entre com o usuário e a senha da câmera.</li>
+  <li>Se ela não for encontrada, toque em <strong>Add by RTSP URL</strong> (Adicionar por URL RTSP) e digite o endereço do stream acima com o IP, o usuário e a senha da sua câmera. <strong>Manual setup (advanced)</strong> (Configuração manual, avançada) permite que você mesmo defina a porta e o caminho.</li>
+</ol>
+<p class="note"><strong>Dica do app para TP-Link Tapo:</strong> As câmeras Tapo precisam de uma conta de câmera separada, criada no app Tapo; o seu login Tapo não vai funcionar.</p>
+<p class="small">A conversa bidirecional e o pan/tilt/zoom exigem o ONVIF ativado, além do RTSP.</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> é um app Android gratuito e sem anúncios que mostra até oito câmeras RTSP/ONVIF da sua rede doméstica, com som, conversa bidirecional, PTZ e alertas de movimento. O vídeo vai direto da câmera para o celular.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=pt-BR&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Dtp-link-tapo-pt-br">Disponível no Google Play</a></p>
+  <p class="small">Funciona apenas na mesma rede das câmeras (sem visualização remota). Android 8.0 ou mais recente. Uma assinatura opcional, o ProSight Plus, adiciona visualização dividida e em quatro telas, snapshots, gravação e detecção de pessoas no próprio aparelho. Os menus do app estão em inglês.</p>
+</aside>
+
+
+<p class="small">Verificado pela última vez em 2026-12-20.</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">Idioma: <a href="/tp-link-tapo/" hreflang="en" lang="en">English</a> · <a href="/de/tp-link-tapo/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/tp-link-tapo/" hreflang="fr" lang="fr">Français</a> · <a href="/es/tp-link-tapo/" hreflang="es" lang="es">Español</a> · <a href="/it/tp-link-tapo/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/tp-link-tapo/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/tp-link-tapo/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/tp-link-tapo/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/tp-link-tapo/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/tp-link-tapo/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/tp-link-tapo/" hreflang="id" lang="id">Bahasa Indonesia</a> · <strong lang="pt-BR">Português (Brasil)</strong></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Imprensa</a> · <a href="https://prosight.dimitec.ca/privacy.html">Privacidade do ProSight</a></div>
+  <div class="small">Os passos vêm da nossa referência <a href="https://thebestjason.github.io/camera-lookup/">Consulta de modelos de câmera</a>. Atualizações de firmware mudam os menus e podem desativar protocolos de uma versão para outra, então confira com a câmera que você tem em mãos. As marcas pertencem aos seus respectivos donos; este site não tem vínculo com elas.</div>
+</div></footer>
+</body>
+</html>

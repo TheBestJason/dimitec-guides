@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defender の RTSP URL と Android での設定（クラウド不要） | ProSight ガイド</title>
+<meta name="description" content="Defender カメラで RTSP と ONVIF を有効にする方法、正確なストリームアドレスとポート、自宅ネットワーク内の Android で視聴する方法を解説します。">
+<link rel="canonical" href="https://guides.dimitec.ca/ja/defender/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/defender/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/defender/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/defender/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/defender/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/defender/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/defender/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/defender/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/defender/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/defender/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/defender/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/defender/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/defender/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/defender/">
+<meta property="og:title" content="Defender の RTSP URL と Android での設定（クラウド不要） | ProSight ガイド">
+<meta property="og:description" content="Defender カメラで RTSP と ONVIF を有効にする方法、正確なストリームアドレスとポート、自宅ネットワーク内の Android で視聴する方法を解説します。">
+<meta property="og:url" content="https://guides.dimitec.ca/ja/defender/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"ja","name":"Defender カメラをクラウドなしで Android で見る方法","description":"Defender カメラで RTSP と ONVIF を有効にする方法、正確なストリームアドレスとポート、自宅ネットワーク内の Android で視聴する方法を解説します。","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"URL を推測しないでください。代わりにストリーム URI を検出します。そのほうが速く、仕組み上必ず正しくなります。"},{"@type":"HowToStep","position":2,"text":"まずポートをスキャンします: nmap -sV -p 80,443,554,558,88,888,2020,3702,7070,7441,8000,8080,8554,8899,9008,10554,34567 <IP>。ポート 34567 が開いていれば Xiongmai。ポート 8899 が開いていれば Xiongmai か、V380/YOOSEE の系列。ポート 7070 なら ACTi の可能性があります。"},{"@type":"HowToStep","position":3,"text":"ONVIF が認証なしで応答するか確認します: curl -s -X POST http://IP/onvif/device_service -H 'Content-Type: application/soap+xml; charset=utf-8' --data '<?xml version=\"1.0\"?><s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><GetSystemDateAndTime xmlns=\"http://www.onvif.org/ver10/device/wsdl\"/></s:Body></s:Envelope>'"},{"@type":"HowToStep","position":4,"text":"この呼び出しでカメラの時計もわかります。お使いの機器の時計と比べてください。約 2 分以上ずれていると、WS-UsernameToken 認証が紛らわしいエラーで失敗します。"},{"@type":"HowToStep","position":5,"text":"メディアプロファイルを列挙します: onvif-cli media GetProfiles --user admin --password 'PASS' --host IP --port 80"},{"@type":"HowToStep","position":6,"text":"次に、プロファイルトークンから GetStreamUri で実際のストリーム URI を取得します。自分で組み立てたり、いつまでもキャッシュしたりしないでください。再起動、IP の変更、設定変更の後に変わることがあります。"},{"@type":"HowToStep","position":7,"text":"ONVIF は応答するのに、正しいはずの認証情報で 401 が返る場合、そのカメラはほぼ確実に ONVIF 専用のアカウント一覧を持っています。Web UI で ONVIF User メニューを探してください。"},{"@type":"HowToStep","position":8,"text":"TCP で検証します: ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height \"<uri>\""},{"@type":"HowToStep","position":9,"text":"ネゴシエーションはできても映像が出ない場合は、独自コーデックです。通常の H.264 に設定し、Smart Codec や「+」付きの方式をオフにします。音声が出ない場合は、カメラ側でメディアプロファイルに AudioEncoderConfiguration が割り当てられているか確認します。"},{"@type":"HowToStep","position":10,"text":"それでもだめなら、よくあるパスを順に試します: /Streaming/Channels/101（Hikvision 系）、/cam/realmonitor?channel=1&subtype=0（Dahua 系）、/live/ch0、/live0.264、/11、/onvif1、/stream1、/profile1、/h264、/media/video1。"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/ja/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight カメラガイド</a>
+  <nav aria-label="Site"><a href="/ja/">すべてのブランド</a><a href="https://thebestjason.github.io/camera-lookup/">型番検索</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">不明なプラットフォーム：まず検出から</p>
+<h1>Defender カメラをクラウドなしで Android で見る方法</h1>
+<p class="lede">Defender カメラは <strong>Unknown platform — discovery-first</strong> プラットフォームで動作しています。このガイドの対象は プラットフォームを特定できないカメラ、およびこの資料で情報が少ないとされているすべてのブランド です。手順に従ってカメラのローカル映像ストリームを有効にし、ProSight などのビューアに追加してください。</p>
+
+<section class="facts">
+  <h2>早見表</h2>
+  <dl>
+    <dt>ストリームアドレス</dt><dd><ul class="plain"><li><code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/cam/realmonitor?channel=1&amp;subtype=00</code></li></ul><span class="small">&lt;u&gt; と &lt;p&gt; はカメラのユーザー名とパスワード、&lt;ip&gt; はネットワーク上のカメラのアドレスです。</span></dd>
+    
+    <dt>型番検索に掲載のモデル</dt><dd>7 — <a href="https://thebestjason.github.io/camera-lookup/">お使いの型番を探す</a></dd>
+  </dl>
+</section>
+
+<h2>カメラの設定手順</h2>
+<ol class="steps">
+  <li>URL を推測しないでください。代わりにストリーム URI を検出します。そのほうが速く、仕組み上必ず正しくなります。</li>
+  <li>まずポートをスキャンします: nmap -sV -p 80,443,554,558,88,888,2020,3702,7070,7441,8000,8080,8554,8899,9008,10554,34567 &lt;IP&gt;。ポート 34567 が開いていれば Xiongmai。ポート 8899 が開いていれば Xiongmai か、V380/YOOSEE の系列。ポート 7070 なら ACTi の可能性があります。</li>
+  <li>ONVIF が認証なしで応答するか確認します: curl -s -X POST <code>http://IP/onvif/device_service</code> -H 'Content-Type: application/soap+xml; charset=utf-8' --data '&lt;?xml version=&quot;1.0&quot;?&gt;&lt;s:Envelope xmlns:s=&quot;<code>http://www.w3.org/2003/05/soap-envelope</code>&quot;&gt;&lt;s:Body&gt;&lt;GetSystemDateAndTime xmlns=&quot;<code>http://www.onvif.org/ver10/device/wsdl</code>&quot;/&gt;&lt;/s:Body&gt;&lt;/s:Envelope&gt;'</li>
+  <li>この呼び出しでカメラの時計もわかります。お使いの機器の時計と比べてください。約 2 分以上ずれていると、WS-UsernameToken 認証が紛らわしいエラーで失敗します。</li>
+  <li>メディアプロファイルを列挙します: onvif-cli media GetProfiles --user admin --password 'PASS' --host IP --port 80</li>
+  <li>次に、プロファイルトークンから GetStreamUri で実際のストリーム URI を取得します。自分で組み立てたり、いつまでもキャッシュしたりしないでください。再起動、IP の変更、設定変更の後に変わることがあります。</li>
+  <li>ONVIF は応答するのに、正しいはずの認証情報で 401 が返る場合、そのカメラはほぼ確実に ONVIF 専用のアカウント一覧を持っています。Web UI で ONVIF User メニューを探してください。</li>
+  <li>TCP で検証します: <code>ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height &quot;&lt;uri&gt;&quot;</code></li>
+  <li>ネゴシエーションはできても映像が出ない場合は、独自コーデックです。通常の H.264 に設定し、Smart Codec や「+」付きの方式をオフにします。音声が出ない場合は、カメラ側でメディアプロファイルに AudioEncoderConfiguration が割り当てられているか確認します。</li>
+  <li>それでもだめなら、よくあるパスを順に試します: <code>/Streaming/Channels/101</code>（Hikvision 系）、/cam/realmonitor?channel=1&amp;subtype=0（Dahua 系）、/live/ch0、/live0.264、/11、/onvif1、/stream1、/profile1、/h264、<code>/media/video1</code>。</li>
+</ol>
+<p class="small">パソコンで確認する（任意）: <code>onvif-cli media GetProfiles --user admin --password '&lt;pw&gt;' --host &lt;ip&gt; --port 80</code></p>
+
+<h2>ProSight に追加する</h2>
+<ol class="steps">
+  <li>スマートフォンがカメラと同じ Wi-Fi ネットワークに接続されていることを確認します。</li>
+  <li>ProSight を開き、<strong>Settings → Camera Pairing</strong>（設定 → カメラのペアリング）を開きます。ProSight がネットワーク上のカメラを検索します。</li>
+  <li>カメラの横にある <strong>Pair</strong>（ペアリング）をタップし、カメラのユーザー名とパスワードでサインインします。</li>
+  <li>見つからない場合は <strong>Add by RTSP URL</strong>（RTSP URL で追加）をタップし、上記のストリームアドレスにカメラの IP アドレス、ユーザー名、パスワードを当てはめて入力します。<strong>Manual setup (advanced)</strong>（手動設定・上級者向け）では、ポートとパスを自分で指定できます。</li>
+</ol>
+<p class="note"><strong>アプリからの Defender のヒント:</strong> Dahua プラットフォームです。ONVIF ユーザーは Web ログインとは別のアカウントです。</p>
+<p class="small">双方向通話とパン・チルト・ズームには、RTSP に加えて ONVIF も有効にする必要があります。</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> は、自宅ネットワーク上の RTSP/ONVIF カメラを最大 8 台表示できる、無料・広告なしの Android アプリです。音声、双方向通話、PTZ、動体検知アラートに対応しています。映像はカメラからスマートフォンへ直接届きます。</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=ja&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Ddefender-ja">Google Play で手に入れよう</a></p>
+  <p class="small">カメラと同じネットワーク上でのみ動作します（リモート視聴は不可）。Android 8.0 以降。オプションのサブスクリプション ProSight Plus では、分割表示と 4 分割表示、スナップショット、録画、端末上での人物検知が使えます。 アプリのメニューは英語表記です。</p>
+</aside>
+
+
+<p class="small">最終確認日: 2026-12-20</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">言語: <a href="/defender/" hreflang="en" lang="en">English</a> · <a href="/de/defender/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/defender/" hreflang="fr" lang="fr">Français</a> · <a href="/es/defender/" hreflang="es" lang="es">Español</a> · <a href="/it/defender/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/defender/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/defender/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/defender/" hreflang="tr" lang="tr">Türkçe</a> · <strong lang="ja">日本語</strong> · <a href="/ko/defender/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/defender/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/defender/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">プレス</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight プライバシー</a></div>
+  <div class="small">手順は当社の<a href="https://thebestjason.github.io/camera-lookup/">カメラ型番検索（Camera Model Lookup）</a>の資料に基づいています。ファームウェアによってメニューは変わり、リリースの間にプロトコルが無効化されることもあるため、お手元のカメラで確認してください。ブランド名は各所有者に帰属します。本サイトはそれらの企業と提携していません。</div>
+</div></footer>
+</body>
+</html>

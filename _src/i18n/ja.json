@@ -1,0 +1,376 @@
+{
+  "ui": {
+    "siteName": "ProSight カメラガイド",
+    "navAll": "すべてのブランド",
+    "navLookup": "型番検索",
+    "footPress": "プレス",
+    "footPrivacy": "ProSight プライバシー",
+    "footSource": "手順は当社の<a href=\"{lookup}\">カメラ型番検索（Camera Model Lookup）</a>の資料に基づいています。ファームウェアによってメニューは変わり、リリースの間にプロトコルが無効化されることもあるため、お手元のカメラで確認してください。ブランド名は各所有者に帰属します。本サイトはそれらの企業と提携していません。",
+    "langLabel": "言語",
+    "ctaBody": "<strong>ProSight: IP Camera Viewer</strong> は、自宅ネットワーク上の RTSP/ONVIF カメラを最大 8 台表示できる、無料・広告なしの Android アプリです。音声、双方向通話、PTZ、動体検知アラートに対応しています。映像はカメラからスマートフォンへ直接届きます。",
+    "ctaButton": "Google Play で手に入れよう",
+    "ctaSmall": "カメラと同じネットワーク上でのみ動作します（リモート視聴は不可）。Android 8.0 以降。オプションのサブスクリプション ProSight Plus では、分割表示と 4 分割表示、スナップショット、録画、端末上での人物検知が使えます。",
+    "appEnglish": "アプリのメニューは英語表記です。",
+    "pageTitle": "{brand} の RTSP URL と Android での設定（クラウド不要） | ProSight ガイド",
+    "pageDesc": "{brand} カメラで RTSP と ONVIF を有効にする方法、正確なストリームアドレスとポート、自宅ネットワーク内の Android で視聴する方法を解説します。",
+    "h1": "{brand} カメラをクラウドなしで Android で見る方法",
+    "lede": "{brand} カメラは <strong>{platform}</strong> プラットフォームで動作しています。このガイドの対象は {applies} です。手順に従ってカメラのローカル映像ストリームを有効にし、ProSight などのビューアに追加してください。",
+    "quickRef": "早見表",
+    "streamAddress": "ストリームアドレス",
+    "streamLegend": "&lt;u&gt; と &lt;p&gt; はカメラのユーザー名とパスワード、&lt;ip&gt; はネットワーク上のカメラのアドレスです。",
+    "ports": "ポート",
+    "modelsInLookup": "型番検索に掲載のモデル",
+    "findModel": "お使いの型番を探す",
+    "stepsHeading": "カメラの設定手順",
+    "verify": "パソコンで確認する（任意）:",
+    "addHeading": "ProSight に追加する",
+    "add1": "スマートフォンがカメラと同じ Wi-Fi ネットワークに接続されていることを確認します。",
+    "add2": "ProSight を開き、<strong>Settings → Camera Pairing</strong>（設定 → カメラのペアリング）を開きます。ProSight がネットワーク上のカメラを検索します。",
+    "add3": "カメラの横にある <strong>Pair</strong>（ペアリング）をタップし、カメラのユーザー名とパスワードでサインインします。",
+    "add4": "見つからない場合は <strong>Add by RTSP URL</strong>（RTSP URL で追加）をタップし、上記のストリームアドレスにカメラの IP アドレス、ユーザー名、パスワードを当てはめて入力します。<strong>Manual setup (advanced)</strong>（手動設定・上級者向け）では、ポートとパスを自分で指定できます。",
+    "appTip": "アプリからの {brand} のヒント:",
+    "onvifNote": "双方向通話とパン・チルト・ズームには、RTSP に加えて ONVIF も有効にする必要があります。",
+    "samePlatform": "同じプラットフォーム、同じ手順",
+    "lastChecked": "最終確認日: {date}",
+    "cloudTitle": "Ring、Arlo、Nest、Blink は RTSP で見られる？ | ProSight ガイド",
+    "cloudDesc": "ローカルの RTSP や ONVIF ストリームを持たないクラウドカメラ、存在するコミュニティ製ブリッジ、そしてローカルビューアで直接開けない理由を解説します。",
+    "cloudEyebrow": "クラウド専用カメラ",
+    "cloudH1": "Ring、Arlo、Nest、Blink などのクラウドカメラはローカルで見られる？",
+    "cloudLede": "結論から言うと、直接は見られません。これらのカメラは映像をメーカーのクラウドに送信し、自宅ネットワーク上には RTSP や ONVIF のストリームがないため、ProSight などのローカルビューアは単独では開けません。一部には、クラウドのストリームをローカルで再配信するコミュニティ製ブリッジがあります。これらは非公式で、メーカーが何かを変更すればいつでも動かなくなる可能性があります。",
+    "cloudByBrand": "ブランド別",
+    "cloudNote": "これらのブリッジを運用していて、通常の <code>rtsp://</code> アドレスが得られる場合は、ProSight の <strong>Add by RTSP URL</strong>（RTSP URL で追加）で試せます。当社はブリッジのテストやサポートを行っていません。ローカル視聴用にカメラを選ぶなら、RTSP/ONVIF を内蔵したものを選んでください。<a href=\"{home}\">ブランド別ガイド</a>をご覧ください。",
+    "indexTitle": "IP カメラをクラウドなしで Android で見る方法：ブランド別設定ガイド",
+    "indexDesc": "Reolink、Hikvision、Dahua、Amcrest、Swann、EZVIZ、Tapo、Lorex などの RTSP・ONVIF 設定を手順ごとに解説。ブランドごとの正確なストリームアドレスも掲載しています。",
+    "indexEyebrow": "カメラ設定ガイド",
+    "indexH1": "IP カメラを Android で見る。クラウドなしで",
+    "indexLede": "多くの家庭用防犯カメラは、RTSP と ONVIF を使って自宅ネットワーク経由でスマートフォンに直接映像を送れますが、その設定は隠れていたり無効になっていたりすることがよくあります。ブランドを選ぶと、正確な手順、ポート、ストリームアドレスを確認できます。",
+    "indexSmall": "多くのブランドは少数のプラットフォームのリブランド品なので、動作しているプラットフォームごとにまとめています。わからない場合は、<a href=\"{lookup}\">カメラ型番検索</a>（{count} モデル）で型番を調べてください。",
+    "indexCloudGroup": "クラウド専用カメラ",
+    "indexCloudLink": "Ring、Arlo、Nest、Blink など"
+  },
+  "titles": {
+    "hilook-hiwatch": "HiLook と HiWatch",
+    "xmeye-icsee": "XMEye / iCSee",
+    "vstarcam-sricam": "VStarcam と Sricam",
+    "uniview": "Uniview (UNV)",
+    "tp-link-vigi": "TP-Link VIGI"
+  },
+  "app": {
+    "annke": "Annke は Hikvision のハードウェアをリブランドしたものなので、通常は Hikvision のストリームパスが使えます。",
+    "imou": "パスワードはカメラに印字されたセーフティコードで、Imou アカウントのパスワードではありません。",
+    "tp-link-tapo": "Tapo カメラには、Tapo アプリで作成する別のカメラアカウントが必要です。Tapo のログイン情報は使えません。",
+    "wyze": "Wyze ではオプションの RTSP ファームウェアを書き込む必要があり、認証情報は自分で設定します。",
+    "eufy": "eufy Security アプリで RTSP/NAS をオンにします。アドレスと専用の認証情報はアプリが生成します。推測できるパターンはなく、ONVIF に対応した eufy モデルもありません。",
+    "defender": "Dahua プラットフォームです。ONVIF ユーザーは Web ログインとは別のアカウントです。"
+  },
+  "procs": {
+    "P-REOLINK": {
+      "name": "Reolink",
+      "applies": "Reolink の PoE カメラ、電源式 Wi-Fi カメラ、NVR、Home Hub",
+      "ports": "ONVIF 8000（80 ではない）· RTSP 554 · HTTP 80",
+      "steps": [
+        "まず対応モデルか確認します。バッテリーモデル（Argus、Altas、D340B）は Reolink Home Hub 経由でしかストリーミングできず、4G/LTE シリーズ（Go、TrackMix LTE、Duo 2 LTE）には RTSP も ONVIF もまったくありません。",
+        "Reolink Client の「Scan Device in LAN」でカメラを探します。固定のデフォルト IP はありません。",
+        "プロトコルを有効にします。最近の多くのファームウェアでは初期状態で OFF です。アプリでは Device Settings → Network → Advanced。Client または Web UI では Device Settings → Network → Advanced → Server Settings（デバイス設定 → ネットワーク → 詳細 → サーバー設定）。RTSP と ONVIF をオンにします。",
+        "ONVIF ポートは 80 ではなく 8000 です。ONVIF クライアントをポート 80 に向けるのは、Reolink で最もよくある設定ミスです。",
+        "パスワードは英字と数字だけにしてください。特殊文字があると URL の解析が壊れると、Reolink 自身のドキュメントで注意されています。",
+        "8MP 以上のモデルではメインストリームが H.265 で、多くの VMS やすべての RTMP 経路では処理できません。エンコーダーを H.264 に切り替えるか、サブストリームを使ってください。",
+        "テスト: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/h264Preview_01_main\"",
+        "2 種類の URL 形式が使えます: /h264Preview_01_main（カメラが通知するもの、推奨）と、短い /Preview_01_main。チャンネル番号は 2 桁で 1 始まりですが、スナップショット CGI のチャンネルは 0 始まりです。",
+        "同時ストリーム数は、モバイルアプリを含めておよそ 2〜4 に制限されています。複数のクライアントを接続するのではなく、1 つの取得元だけをカメラに接続し、go2rtc や MediaMTX でローカルに再配信してください。",
+        "Home Hub や NVR に接続したバッテリーカメラは約 5 分で切断され、ストリームを再要求する必要があります。クライアントのタイムアウトは 20 秒以上に設定してください。"
+      ]
+    },
+    "P-HIK": {
+      "name": "Hikvision プラットフォーム",
+      "applies": "Hikvision、Annke、HiLook、HiWatch、Anpviz、および他ブランドの Hikvision OEM 機（/Streaming/Channels/ パス、またはデフォルト IP 192.0.0.64 / 192.168.1.64 で識別できます）",
+      "ports": "ONVIF 80 · RTSP 554 · SDK 8000（ONVIF ではない）",
+      "steps": [
+        "カメラをアクティベートします。出荷時はパスワードが設定されておらず、アクティベートするまで通信できません。ブラウザでカメラの IP にアクセスするか、SADP ツールで探します。パスワードは 8〜16 文字で、2 種類以上の文字種を含める必要があります。",
+        "何よりも先に時計を合わせます。Configuration → System → System Settings → Time Settings（設定 → システム → システム設定 → 時刻設定）。NTP サーバーを指定し、正しいタイムゾーンを設定します。時計がずれていると、ONVIF 認証が紛らわしいエラーで失敗します。",
+        "ONVIF を有効にします。Configuration → Network → Advanced Settings → Integration Protocol（設定 → ネットワーク → 詳細設定 → 統合プロトコル）→ Enable ONVIF にチェックを入れます。ファームウェア V5.5.0 以降では初期状態で OFF です。",
+        "同じページで ONVIF ユーザーを追加します（Add をクリック）。これは Web UI とは別のアカウントデータベースで、admin のログインは ONVIF には存在しません。ユーザー名は onvif、Level は Administrator にし、アクティベーション時のパスワードを再利用します。",
+        "ONVIF の認証方式のドロップダウンを Digest から Digest&WS-UsernameToken に変更し、必ずカメラを再起動します。再起動しないと変更は反映されません。「ONVIF 認証に失敗する」という問い合わせの多くはここで解決します。",
+        "RTSP 認証を設定します。System → Security → Authentication（システム → セキュリティ → 認証）: RTSP Authentication = digest/basic、RTSP Digest Algorithm = MD5、WEB Digest Algorithm = MD5。古いクライアントには Basic が必要で、Network Optix 6.1 以降は Basic を拒否して Digest を要求します。",
+        "スマートコーデックをオフにします。Configuration → Video/Audio → Video（設定 → ビデオ/オーディオ → ビデオ）: Video Encoding を H.264（H.264+ や H.265+ ではない）、プロファイルを High、ビットレートを 4096 kbps 以下に設定します。「+」付きの方式は独自仕様で、他社製デコーダーで再生できなくなります。",
+        "設定作業中はログインロックを無効にします。Maintenance and Security → Security → Login Management（メンテナンスとセキュリティ → セキュリティ → ログイン管理）→ Enable Illegal Login Lock のチェックを外します（古い UI: System → Security → Security Service）。数回失敗すると VMS の IP がブラックリストに登録され、「最初は動いたのに止まった」という障害が起きます。",
+        "ストリームをテストします: ffprobe -rtsp_transport tcp \"rtsp://onvif:PASS@IP:554/Streaming/Channels/101\"",
+        "チャンネル ID の計算式: (チャンネル × 100) + ストリーム。1=メイン、2=サブ、3=サード。チャンネル 1 のメインは 101 です。アナログ入力が 16 系統ある NVR では、デジタルチャンネルは 17 から始まるので 1701 になります。"
+      ]
+    },
+    "P-DAHUA": {
+      "name": "Dahua プラットフォーム",
+      "applies": "Dahua、Amcrest、Lorex（2023 年より前）、Imou、Honeywell と Night Owl の一部の世代、Defender IP4MCB1（/cam/realmonitor パス、またはデフォルト IP 192.168.1.108 で識別できます）",
+      "ports": "ONVIF 80 · RTSP 554 · SDK 37777（ONVIF ではない）",
+      "steps": [
+        "初回ログイン時に初期化ウィザードを完了します。最近のファームウェアではパスワードの作成と復旧用メールアドレスの登録が必須です。デフォルト IP は 192.168.1.108 です。",
+        "ONVIF を設定する前に、Setting → System → General → Date & Time（設定 → システム → 一般 → 日付と時刻）で NTP と正しいタイムゾーンを設定します。",
+        "ポートを確認します。Setting → Network → Port（設定 → ネットワーク → ポート）: HTTP 80、RTSP 554。ONVIF は HTTP ポートを使うため、ONVIF 専用のポート欄はありません。",
+        "ONVIF ユーザーを作成します。Setting → System → Account → ONVIF User → Add（新しい UI と Amcrest では Maintain → Account → ONVIF User → Add）。これは別のアカウント一覧です。Dahua と Amcrest 自身の案内では、ONVIF の認証情報を Web ログインと同じにするよう推奨しています。",
+        "ONVIF で admin の認証情報を拒否する新しい Amcrest ファームウェアでは、ユーザー名をそのまま onvif にしてユーザーを作成します。これが文書化された回避策です。",
+        "コーデックを通常の H.264 にします。Setting → Camera → Video（設定 → カメラ → ビデオ）: Smart Codec を OFF にし、ビットレートを 4096 kbps 以下に保ちます。Dahua 自身の wiki には、RTSP で追加する場合は映像が H.264 でなければならず、H.265 は使えないと書かれています。",
+        "ONVIF が必要なら HTTPS を有効にしないでください。このプラットフォームでは、HTTPS によって ONVIF の検出と接続が壊れることがよくあります。",
+        "テスト: ffprobe -rtsp_transport tcp \"rtsp://onvif:PASS@IP:554/cam/realmonitor?channel=1&subtype=0\"",
+        "番号の付け方に注意: RTSP の channel= は 1 始まりですが、スナップショット CGI の channel= は 0 始まりで、デフォルトは 0 です。subtype は 0=メイン、1=サブ、2=サード。",
+        "URL に認証情報を埋め込む場合は、パスワードの特殊文字をパーセントエンコードします: @ は %40、: は %3A、/ は %2F になります。"
+      ]
+    },
+    "P-SWANN": {
+      "name": "Swann",
+      "applies": "Swann の DVR、NVR、PoE カメラ。アプリ専用の SWIFI-* シリーズは対象外です。",
+      "ports": "",
+      "steps": [
+        "お使いの世代を確認します。Swann の現行のスタンドアロン Wi-Fi シリーズ（SWIFI-* の SKU、Swann Security アプリで管理）には RTSP や ONVIF の記載がなく、Swann はこれらにデスクトップクライアントはないと明言しています。これらは打つ手がありません。",
+        "DVR または NVR の場合は、ローカルでログインします。旧型機の認証情報は admin でパスワードは空欄または 12345、新しい機種ではセットアップウィザードでパスワード設定が必須です。",
+        "レコーダーのネットワーク設定で RTSP を有効にします。ユーザー名とパスワードを任意にする別の「verification（認証）」設定もあるため、その切り替えによっては、認証情報なしでストリームが動く場合も、認証情報をまったく受け付けない場合もあります。",
+        "テスト: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/ch01/0\" — chNN はチャンネル、末尾の 0 はメイン、1 はサブです。",
+        "うまくいかない場合は、レコーダーが他社製品のリブランドかどうか確認します。現行の Swann NVR の多くは Hikvision のファームウェアで動作し /Streaming/Channels/101 を使います。Dahua 系のものは /chNN/0 を使います。Reolink OEM の Swann は /h264Preview_01_main を使います。",
+        "一部の PoE カメラ（SWNHD-865MSB が記録されている例）は独自プロトコルを使っており、ネットワーク上に通常の形ではまったく現れません。"
+      ]
+    },
+    "P-EZVIZ": {
+      "name": "EZVIZ（アプリでの操作が必須）",
+      "applies": "EZVIZ の家庭用カメラ。ほとんどは Web UI がまったくありません",
+      "ports": "ONVIF 80 · RTSP 554",
+      "steps": [
+        "まず EZVIZ アプリでカメラをペアリングします。一部のモデルは、EZVIZ クラウド経由で一度でもプロビジョニングされるまで LAN での RTSP を提供しません。",
+        "スマートフォンを必ずカメラと同じ Wi-Fi ネットワークに接続します。リモートではできません。",
+        "EZVIZ アプリで: Profile / App Settings → LAN Live View → ネットワークをスキャン → カメラを選択 → Local Service Settings → RTSP をオンにします。",
+        "RTSP を有効にすると ONVIF も自動的に有効になります。ONVIF 専用のスイッチはありません。",
+        "認証情報は、ユーザー名が admin、パスワードが本体ラベルに印字された 6 文字の確認コード（VERIFICATION CODE）です。大文字と小文字が区別され、EZVIZ アカウントのパスワードではありません。",
+        "テスト: ffprobe -rtsp_transport tcp \"rtsp://admin:VERIFYCODE@IP:554/Streaming/Channels/101\"",
+        "ファームウェアの自動更新をオフにしてください。EZVIZ はおよそ 2023 年 6 月以降のファームウェアで RTSP を初期状態で無効にしており、更新のたびに再び無効化されます。その結果、他社製の連携がすべて知らないうちに使えなくなります。"
+      ]
+    },
+    "P-TAPO": {
+      "name": "TP-Link Tapo",
+      "applies": "電源式の Tapo カメラ。バッテリーモデル（C410、C420、C425、C460、C645D、C660、D230）には RTSP がありません。",
+      "ports": "ONVIF 2020（80 ではない）· RTSP 554",
+      "steps": [
+        "モデルが対応しているか確認します。バッテリーモデルとソーラーモデルは対象外です。D235、D225、TD25 は、ジャンパーケーブルを取り付けて有線給電し、さらに Always-On Mode を有効にした場合にのみ RTSP に対応します。",
+        "Tapo アプリでカメラをペアリングし、アドレスが変わらないようルーターで DHCP 予約を設定します。",
+        "カメラアカウントを作成します: Tapo アプリ → Home → カメラを選択 → Device Settings（歯車アイコン）→ Advanced Settings → Camera Account。ユーザー名と 6〜32 文字のパスワードを設定します。",
+        "このカメラアカウントは TP-Link クラウドのログインとは別の認証情報で、RTSP と ONVIF が受け付ける唯一のものです。Tapo アカウントのパスワードは使えません。",
+        "ONVIF クライアントは 80 ではなくポート 2020 に向けてください。Tapo は Profile S のみに対応し、ONVIF での双方向音声はありません。",
+        "テスト: ffprobe -rtsp_transport tcp \"rtsp://camuser:campass@IP:554/stream1\" — /stream1 は高画質ストリーム、/stream2 は標準画質です。",
+        "デュアルレンズモデルでは、望遠レンズは /stream6（高画質）と /stream7（標準）です。ONVIF クライアントは広角レンズにしかアクセスできません。",
+        "ファームウェアを固定します。Tapo の複数のリリースで C200 と C210 の RTSP・ONVIF 認証が壊れたことがあり、コミュニティでの対処法はダウングレードでした。",
+        "Tapo Care のクラウドストレージは、NVR や microSD への録画と同時には使えない点に注意してください。"
+      ]
+    },
+    "P-VIGI": {
+      "name": "TP-Link VIGI",
+      "applies": "VIGI のカメラと NVR の全シリーズ",
+      "ports": "ONVIF 80（現行ファームウェア。旧ファームウェアからアップグレードした機種では 2020 も可）· RTSP 554",
+      "steps": [
+        "VIGI アプリまたは Web 管理画面でカメラを初期化し、admin の認証情報を設定します。Tapo のような別の「カメラアカウント」はなく、初期化時の認証情報を ONVIF と RTSP で使います。",
+        "ONVIF を有効にします: カメラの Web Management Interface → Settings → Network Settings → Advanced → ONVIF（Web 管理画面 → 設定 → ネットワーク設定 → 詳細 → ONVIF）。",
+        "VMS が ONVIF ログインを拒否する場合は、ダイジェストアルゴリズムの設定を確認します。モデルによっては MD5、MD5/SHA-256、SHA-256 を選べます。他社製品との互換性はまちまちで、MD5 が無難な既定値です。",
+        "テスト: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/stream1\" — /stream1 は高画質、/stream2 は低画質です。",
+        "VIGI は ONVIF の Profile S、T、G のすべてに対応しており、コンシューマー・プロシューマー向けでは最も幅広い対応です。Profile G により、NVR や VMS からカメラ自身の録画を検索・操作できます。",
+        "ONVIF を使わず RTSP だけではカメラの設定を変更できません。設定を操作する必要があるなら ONVIF を使ってください。",
+        "Dahua 系の VIGI ファームウェアの中には、ONVIF User メニューがまったくないものがあります。その場合は Web の管理者アカウントをそのまま使います。"
+      ]
+    },
+    "P-WYZE": {
+      "name": "Wyze",
+      "applies": "Wyze Cam v2、v3、Pan v1 は提供終了したファームウェアで、それ以外はすべて docker-wyze-bridge で対応",
+      "ports": "",
+      "steps": [
+        "何を選ぶのかを理解しておきましょう。Wyze の RTSP ファームウェアは提供終了したベータ版で、Cam v2、Cam v3、Cam Pan v1 向けにしか存在しません。Wyze はダウンロードを削除しており、継続的なメンテナンスは約束しないと表明しています。書き込むと今後のアプリの新機能もすべて使えなくなり、Cam Plus AI も不安定になります。ONVIF に対応した Wyze モデルは、過去にも現在にもありません。",
+        "ほぼすべての人にとってより良い方法は docker-wyze-bridge（mrlt8/docker-wyze-bridge）です。純正ファームウェアのまま Wyze の TUTK P2P プロトコルで通信し、RTSP、WebRTC、RTMP、LL-HLS として再配信します。v1〜v4、v3 Pro、全 Pan モデル、Outdoor、Doorbell、Floodlight を含む約 20 モデルに対応しています。",
+        "ブリッジを使う場合: Wyze 開発者ポータルで API Key と Key ID を取得します。2024 年 5 月以降、アカウントの認証情報に加えて必須になりました。",
+        "コンテナを起動し、次のアドレスからストリーミングします: rtsp://BRIDGE-HOST:8554/CAMERA-NICKNAME. スナップショットは http://BRIDGE-HOST:5000/snapshot/CAMERA-NICKNAME.jpg で取得でき、Web UI はポート 5000 です。",
+        "ファームウェアを使う方法を選ぶ場合: コミュニティのミラー（Lukejb14/Wyze-RTSP または whotookmylogin/Wyze-RTSP）から RTSP 版をダウンロードし、FAT32 の microSD カード上で demo.bin という名前に変更して挿入します。Setup ボタンを押したまま電源を入れ、ランプが青の点灯状態になるまで押し続けます。",
+        "次に Wyze アプリで: カメラを選択 → Settings → Advanced Settings → RTSP → オンにする → ユーザー名とパスワードを作成（4〜10 文字、英数字のみ）→ Generate URL。RTSP メニューはファームウェアを書き込んだ後にのみ表示されます。",
+        "テスト: ffprobe -rtsp_transport tcp \"rtsp://user:pass@IP:554/live\"",
+        "3 つ目の選択肢は gtxaspec/wz_mini_hacks です。Ingenic ベースの Wyze カメラ向けのカスタムファームウェアで、Wyze が一度も対応しなかったモデルでも RTSP を使えるようにします。"
+      ]
+    },
+    "P-EUFY": {
+      "name": "eufy（Anker）",
+      "applies": "NAS/RTSP 機能を持つ eufy カメラ。ONVIF に対応した eufy モデルはありません。",
+      "ports": "",
+      "steps": [
+        "モデルが対応しているか確認します。eufy は対応表をまとめて公開しておらず、対応状況はあちこちの Q&A 記事でモデルごとに確認されています。動作確認済み: eufyCam S3 Pro、eufyCam 2 / 2C / 2 Pro / 2C Pro、電源式の Indoor Cam シリーズ、Indoor Cam Mini 2K、Indoor Cam S350、Floodlight Cam 2 Pro、E340。このリストにないからといって非対応とは限りません。",
+        "eufyCam モデルでは HomeBase が必要で、NAS と同じルーターに接続されていなければなりません。HomeBase には固定 IP の予約を設定してください。eufy はこれを必須としています。",
+        "アプリで有効にします: eufy Security アプリ → カメラを選択 → Settings → General → Storage → RTSP/NAS。アプリのバージョンによっては Camera Settings → Storage → NAS (RTSP) にあります。",
+        "RTSP アドレスと認証情報はアプリが生成します。その文字列をコピーしてください。eufy は共通の URL パターンを公開しておらず、推測しても当てになりません。",
+        "RTSP アカウントはローカル専用の認証情報で、初期状態ではランダムに生成され、最大 16 バイト、使える文字はアンダースコアと英数字のみです。Basic 認証と Digest 認証の両方に対応し、eufy クラウドのログインとは無関係です。",
+        "アプリが生成した文字列でテストします: ffprobe -rtsp_transport tcp \"<address from the app>\"",
+        "HomeBase 3（S380）は HomeBase 2 に比べてストリーミングが劣化しており、P2P と BLE のスタックも変更されました。HB3 の RTSP は、動作はするものの不安定なものと考えてください。",
+        "ネイティブ RTSP のないモデルでは、ブリッジ経路として bropat/eufy-security-client から eufy-security-ws、さらに Home Assistant 用の fuatakgun/eufy_security へとつなぎます。Streaming Quality と Codec をすべての箇所で LOW に設定する必要があり、管理者権限を共有した別の（セカンダリ）eufy アカウントも必要です。アドオンを起動すると、他のすべてのセッションが強制的にログアウトされます。"
+      ]
+    },
+    "P-FOSCAM": {
+      "name": "Foscam",
+      "applies": "Foscam の HD カメラ（FI9xxx、C シリーズ、R シリーズ以降）",
+      "ports": "RTSP は初期設定で 88（HTTP ポートと共用）。指定の 16 モデルは代わりに 554 を使います。",
+      "steps": [
+        "初期設定を完了してパスワードを設定します。英字と数字のみを使い、5 文字より長くしてください。特殊文字があると NVR や NAS へのログインが壊れると Foscam が記載しています。",
+        "お使いのモデルの RTSP ポートを確認します。Foscam の HD モデルの多くは RTSP をポート 88 に置き、HTTP ポートと共用しています。次のモデルは代わりに 554 を使います: C1、C1 Lite、C1 Lite V3、C1 V3、FI9816P、FI9816P V3、FI9800P、FI9800P V3、FI9803P V2、FI9803P V4、FI9821EP V2、FI9821P V3、FI9826P V3、FI9831P V3、FI9851P V3、FI9853EP V2。",
+        "必要に応じて ONVIF を有効にします。C1、FI9816P、FI9803P V2、C1 Lite、FI9800P では、カメラの設定で手動でオンにする必要があります。それ以外のモデルではオンになっています。",
+        "ONVIF クライアントは ONVIF 2.1 以降に対応している必要があります。",
+        "まずポート 88 でテストします: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:88/videoMain\" — 拒否された場合は 554 を試します。",
+        "パスは番号ではなく名前で指定します: /videoMain、/videoSub、音声のみは /audio。",
+        "旧 SD 世代の Foscam（FI8xxx シリーズ）には RTSP も ONVIF もありません。HTTP の /videostream.cgi で MJPEG を配信しており、Foscam 独自のプロトコルが必要です。"
+      ]
+    },
+    "P-UNV": {
+      "name": "Uniview（UNV）/ Uniarch",
+      "applies": "Uniview のカメラと NVR、Uniarch の普及価格帯シリーズ",
+      "ports": "ONVIF 80 · RTSP 554",
+      "steps": [
+        "カメラを探します。初期状態で DHCP が有効になっており、DHCP サーバーが応答しない場合にのみ 192.168.1.13 になります。NVR のデフォルトは 192.168.1.30 で、NVR の PoE 用 NIC は 172.16.0.x で独自の DHCP 範囲を運用しています。",
+        "admin / 123456 でログインし、強制されるパスワード変更を完了します。9〜32 文字で、数字、英字、特殊文字を含める必要があります。",
+        "有効にするものはありません。ONVIF は初期状態でオンで、標準のカメラ Web UI には ONVIF の切り替えがありません。メニューを探す必要はありません。",
+        "ONVIF には通常の admin アカウントを使います。Hikvision や Dahua と異なり、Uniview は ONVIF 専用のアカウント一覧を持ちません。",
+        "Setup → Common → Time（設定 → 共通 → 時刻）で NTP を設定します。",
+        "RTSP ポートを 554 から変更する必要がある場合は、Setup → Network → Port（設定 → ネットワーク → ポート）で確認します。",
+        "カメラの場合、ストリームパスは 1 始まりです: /media/video1 がメイン、/media/video2 がサブ、/media/video3 がサード。デュアルレンズモデルでは、2 つ目のレンズは /media2/video1 です。",
+        "NVR の場合、ストリーム番号は 0 始まりです: /unicast/c1/s0/live がチャンネル 1 のメイン、/unicast/c1/s1/live がチャンネル 1 のサブ。同じ製品ファミリー内で 2 つの規則が逆になっているため、よく間違えられます。",
+        "テスト: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/media/video1\"",
+        "Uniview は独自の REST API である LAPI を使います。Hikvision の ISAPI や Dahua の CGI のパスはここでは使えません。"
+      ]
+    },
+    "P-XM": {
+      "name": "Xiongmai / XMEye プラットフォーム",
+      "applies": "Hiseeu、ANRAN（旧 AR-* モデル）、Techage、Escam、多くの Zosi、一部の Night Owl と Defender 機。XMEye または iCSee アプリ、あるいはポート 34567 が開いていることで識別できます。",
+      "ports": "ONVIF 8899 · RTSP 554 · HTTP 80 · 独自制御 34567",
+      "steps": [
+        "何よりも先にプラットフォームを特定します。カメラが XMEye または iCSee アプリとペアリングできるなら Xiongmai で、この手順が当てはまります。Eseecloud とペアリングする場合、メーカーは RTSP がないと明言しているので、ここで終了です。",
+        "ポート 34567 または 8899 をスキャンするか、XMEye のデスクトップツールでデバイスを探します。信頼できるデフォルト IP はありません。",
+        "admin、パスワード空欄でログインします。これがこのプラットフォームの工場出荷状態です。すぐに本当のパスワードを設定してください。このプラットフォームには、デフォルト認証情報や認証回避に関する CVE が長年にわたって数多くあります。",
+        "カメラを、外部インターネットへの通信ができない隔離された VLAN に置きます。この手順は省略しないでください。XM プラットフォームのファームウェアは信頼できないものとして扱います。",
+        "ONVIF クライアントは 80 ではなくポート 8899 に向けます。これがこのプラットフォームの特徴です。",
+        "RTSP の形式が特殊です。認証情報は user:pass@ ではなく、パスの中に入れます。多くの XM ファームウェアでは末尾の疑問符が必須で、付け忘れはよくある失敗原因です。",
+        "テスト: ffprobe -rtsp_transport tcp \"rtsp://IP:554/user=admin&password=&channel=1&stream=0.sdp?\"",
+        "stream=0 がメイン、stream=1 がサブです。そのパスが拒否されたら、短い形式の /11 と /12 を試します。",
+        "同時に接続できる RTSP クライアントは 1〜2 台程度と考えてください。VMS とスマートフォンアプリを同時に動かすと、たいていどちらかが動かなくなります。",
+        "これらの多くはサブストリームが 640×480 または 352×288 に制限されています。このプラットフォームのファームウェア更新では、RTSP が知らないうちに変更・削除されてきた経緯があるので、ファームウェアを固定してください。"
+      ]
+    },
+    "P-ZOSI": {
+      "name": "Zosi",
+      "applies": "Zosi の C シリーズ、ZG/ZND シリーズのカメラとキット",
+      "ports": "RTSP 554 · XM プラットフォーム機では ONVIF 8899",
+      "steps": [
+        "Zosi Tool V2 ユーティリティでカメラを探します。これらは DHCP で出荷され、固定のデフォルト IP はありません。",
+        "ログインしてパスワードを設定します。工場出荷時の認証情報は、世代によって admin でパスワード空欄、または admin/123456 です。",
+        "お使いの機種が Wi-Fi 版か PoE 版かを確認します。Zosi で肝心なのはこの一点です。両者はまったく異なる RTSP パスを使い、同じ型番が両方の形で販売されています。",
+        "Wi-Fi のスタンドアロンカメラ: メインは /video1、サブは /video2。",
+        "PoE カメラ: メインは /ucast/11、サブは /ucast/12。",
+        "両方テストします: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/video1\" 次に \"rtsp://admin:PASS@IP:554/ucast/11\"",
+        "どちらも動かない場合は、Xiongmai のファームウェアの可能性が高いです。ポート 8899 の ONVIF と /user=...stream=0.sdp? パスを使う XM プラットフォームの手順を試してください。",
+        "Zosi が公開しているモデル一覧は有線接続を前提にしています。同じ型番のバッテリー版や Wi-Fi 専用版はその対象外です。"
+      ]
+    },
+    "P-VSTAR": {
+      "name": "VStarcam / Sricam の ODM ファミリー",
+      "applies": "VStarcam の C シリーズ、Sricam の SP/AP シリーズ、およびそれらとファームウェアを共有する深圳の ODM カメラ",
+      "ports": "VStarcam RTSP 10554 · Sricam RTSP 554 と 8554 · ONVIF はファームウェアにより 80、81、888、8080 のいずれか",
+      "steps": [
+        "LAN 上でカメラを探します。これらは DHCP で出荷されます。",
+        "工場出荷時の認証情報でログインします: VStarcam は admin/888888、Sricam は admin/admin または admin でパスワード空欄です。すぐにパスワードを変更してください。",
+        "VStarcam の場合、RTSP ポートは 554 ではなく 10554 です。テスト: ffprobe -rtsp_transport tcp \"rtsp://admin:888888@IP:10554/udp/av0_0\" — av0_0 がメイン、av0_1 がサブです。一部のファームウェアでは /udp/ の代わりに /tcp/av0_0 を使います。",
+        "Sricam の場合は、まずポート 554 で /onvif1（メイン）と /onvif2（サブ）を試し、次にメーカー公開の /1/h264major（554）と /profile0（8554）を試します。",
+        "ONVIF ポートを推測するのではなく、ONVIF 検出スキャンを実行してください。同じブランド内でも 80、81、888、8080 とまちまちです。",
+        "ONVIF への準拠は部分的だと考えてください。映像はおおむね動作しますが、このプラットフォームでは PTZ やイベント・動体検知のトピックがよく失敗します。映像のみの連携を前提に計画してください。"
+      ]
+    },
+    "P-WANSVIEW": {
+      "name": "Wansview",
+      "applies": "Wansview の NCM シリーズ（安定）と W/Q シリーズ（不確実）",
+      "ports": "",
+      "steps": [
+        "シリーズを確認します。NCM シリーズの有線カメラには、RTSP と ONVIF の設定ページを備えたまともな Web UI があります。Wansview Cloud アプリで扱われる家庭用の W・Q シリーズは、RTSP がオフまたは存在しない状態で出荷されることが多く、それを有効にするための Web UI も特定のファームウェアでしか開けません。",
+        "DHCP で割り当てられたアドレスでカメラの Web UI を開き、admin でログインします（工場出荷時のパスワードは admin または空欄）。",
+        "RTSP Setting と ONVIF Setting のページを開き、両方を有効にします。",
+        "次の順にテストします。Wansview は同じ型番を異なるチップセットで出荷してきたため、パスが異なります: /live/ch0（メイン）と /live/ch1（サブ）、次に /11 と /12、次に /ucast/11。",
+        "テスト: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/live/ch0\""
+      ]
+    },
+    "P-REVOTECH": {
+      "name": "Revotech",
+      "applies": "Revotech I706、I712、I6032、I3012、IF02/IF04、H シリーズ",
+      "ports": "RTSP 8554（554 ではない）",
+      "steps": [
+        "カメラを探します。DHCP サーバーが応答しない場合は、通常 192.168.1.168 になります。",
+        "admin、パスワード admin または空欄でログインし、パスワードを変更します。",
+        "カメラに RTSP がないと結論づける前に、ポート 8554 を試してください。これが Revotech 特有のクセで、多くの人がこれらのカメラをあきらめる原因です。",
+        "テスト: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:8554/stream1\" — 次に /live0.264、/live1.264、/profile0 を試します。",
+        "初期設定は H.265 です。クライアントが古い場合は、Web UI でエンコーダーを H.264 に切り替えてください。",
+        "ONVIF はほとんどのモデルにありますが、一部では標準に沿わない動作をします。ストリーム URI はハードコードせず、ONVIF 検出で読み取ってください。"
+      ]
+    },
+    "P-AQARA": {
+      "name": "Aqara",
+      "applies": "Camera Hub G5 Pro（CH-C03E、CH-C03D、CH-C07E、CH-C07D）以降。G3、G2H Pro、Camera E1 には RTSP がありません。",
+      "ports": "RTSP 8554（554 ではない）· ONVIF 5000",
+      "steps": [
+        "モデルを確認します。Aqara の公式見解は、新しく発売されるカメラでは RTSP が標準だが、古いハードウェアでは安定して動作させられない、というものです。使うべきモデルは G5 Pro で、G3、G2H Pro、E1 は非対応で、今後も対応しません。",
+        "Aqara Home アプリのカメラ設定から RTSP を有効にします。アプリが短いユーザー名とパスワードの組を生成します。",
+        "標準外のポートに注意: RTSP は 554 ではなく 8554 です。",
+        "テスト: ffprobe -rtsp_transport tcp \"rtsp://user:pass@IP:8554/1080p\" — エンドポイントは解像度で名前が付いています: /1520p、/1080p、/360p。",
+        "ONVIF は後のファームウェアで G5 Pro に追加され、同じ認証情報でポート 5000 を使うと報告されています。Aqara は文書化しておらずプロファイルも明記されていないので、頼る前に確認してください。",
+        "G5 Pro には PTZ がないため、24/7 の NVR 録画に適した唯一の Aqara モデルで、固定カメラとして映像を送ります。"
+      ]
+    },
+    "P-GENERIC": {
+      "name": "不明なプラットフォーム：まず検出から",
+      "applies": "プラットフォームを特定できないカメラ、およびこの資料で情報が少ないとされているすべてのブランド",
+      "ports": "",
+      "steps": [
+        "URL を推測しないでください。代わりにストリーム URI を検出します。そのほうが速く、仕組み上必ず正しくなります。",
+        "まずポートをスキャンします: nmap -sV -p 80,443,554,558,88,888,2020,3702,7070,7441,8000,8080,8554,8899,9008,10554,34567 <IP>。ポート 34567 が開いていれば Xiongmai。ポート 8899 が開いていれば Xiongmai か、V380/YOOSEE の系列。ポート 7070 なら ACTi の可能性があります。",
+        "ONVIF が認証なしで応答するか確認します: curl -s -X POST http://IP/onvif/device_service -H 'Content-Type: application/soap+xml; charset=utf-8' --data '<?xml version=\"1.0\"?><s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><GetSystemDateAndTime xmlns=\"http://www.onvif.org/ver10/device/wsdl\"/></s:Body></s:Envelope>'",
+        "この呼び出しでカメラの時計もわかります。お使いの機器の時計と比べてください。約 2 分以上ずれていると、WS-UsernameToken 認証が紛らわしいエラーで失敗します。",
+        "メディアプロファイルを列挙します: onvif-cli media GetProfiles --user admin --password 'PASS' --host IP --port 80",
+        "次に、プロファイルトークンから GetStreamUri で実際のストリーム URI を取得します。自分で組み立てたり、いつまでもキャッシュしたりしないでください。再起動、IP の変更、設定変更の後に変わることがあります。",
+        "ONVIF は応答するのに、正しいはずの認証情報で 401 が返る場合、そのカメラはほぼ確実に ONVIF 専用のアカウント一覧を持っています。Web UI で ONVIF User メニューを探してください。",
+        "TCP で検証します: ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height \"<uri>\"",
+        "ネゴシエーションはできても映像が出ない場合は、独自コーデックです。通常の H.264 に設定し、Smart Codec や「+」付きの方式をオフにします。音声が出ない場合は、カメラ側でメディアプロファイルに AudioEncoderConfiguration が割り当てられているか確認します。",
+        "それでもだめなら、よくあるパスを順に試します: /Streaming/Channels/101（Hikvision 系）、/cam/realmonitor?channel=1&subtype=0（Dahua 系）、/live/ch0、/live0.264、/11、/onvif1、/stream1、/profile1、/h264、/media/video1。"
+      ]
+    },
+    "P-BRIDGE": {
+      "name": "クラウド専用：ブリッジが必要",
+      "applies": "Ring、Arlo の Wi-Fi 直結モデル、Google Nest（2021 年以降）、Blink、Tuya/Smart Life、Xiaomi Mi Home の純正ファームウェア",
+      "ports": "",
+      "steps": [
+        "カメラ側で有効にできる RTSP や ONVIF はありません。得られるものはすべて、あなたの代わりにメーカーのクラウドに認証し、ストリームをローカルで再配信するブリッジによるものです。どれもメーカーの一存でいつでも使えなくなる可能性があります。あくまで便利な手段として扱い、可用性の保証とは決して考えないでください。",
+        "RING — tsightler/ring-mqtt を使います。go2rtc を内蔵し、オンデマンドの RTSP サーバーを動かします。クライアントが接続すると FFmpeg が起動して Ring クラウドのストリームを取得し、リマックスします（映像はトランスコードされずコピーされます）。ストリームのアドレス: rtsp://HOST/CAMERAID_live と rtsp://HOST/CAMERAID_event. ライブストリームの再生中は Ring が動体検知の通知を抑制する点、また連続ストリーミングはバッテリーモデルの電池を著しく消耗させる点に注意してください。イベントの再生には Ring Protect プランが必要です。",
+        "ARLO — ベースステーション接続型のモデルのみ（VMB4000/VMB4500 上の Pro、Pro 2、Audio Doorbell）。Meatballs1/arlo-cam-api は、USB Wi-Fi アダプターを付けた Raspberry Pi 上で VMB4000r3 ベースステーションをエミュレートします。本物のベースの SSID と WPA-PSK を複製するか、WPS でカメラを偽のベースにペアリングさせる方式です。TCP 5000 で REST API を公開します。Wi-Fi 直結モデル（Pro 3/4/5、Essential、Ultra）はベースの無線 LAN に参加しないため対象外です。FFmpeg で受信すると、RTCP タイムアウトの扱いが原因で約 6 秒後にカメラが切断されます。libVLC や Live555 のほうが安定しています。カメラを偽のベースに接続すると、Arlo のモバイルアプリはまったく使えなくなります。",
+        "GOOGLE NEST — ローカルで使える方法はありません。旧モデル（Nest Cam Indoor/Outdoor、Cam IQ、Nest Hub Max、旧 Doorbell）は Smart Device Management API から短時間だけ有効な rtsps:// URL を取得できます。有効期間は 5 分で、維持するには ExtendRtspStream が必要です。Device Access には Google アカウントごとに 1 回限りの登録料 US$5 と GCP プロジェクトが必要です。さらに落とし穴があります。RTSP が使えるのはカメラが NEST アプリで管理されている間だけで、Google Home に移行すると WebRTC に切り替わり、RTSP はなくなります。2021 年以降のデバイスはすべて WebRTC 専用です。それらは Home Assistant の nest 統合を経由して go2rtc に流してください。",
+        "BLINK — roger-/blinkbridge が何をするのかを正直に説明します。これはライブストリームではありません。blinkpy を通じて Blink のクラウドをポーリングし、最新の動体検知クリップをダウンロードし、FFmpeg で最後のフレームを抜き出して 0.5 秒の静止画動画を作り、MediaMTX でループ再生します。遅延は最大 30 秒です。Blink アプリで Photo Capture を無効にしてください。そうしないと blinkpy が混乱します。疑似的な動画ではなくイベントとスナップショットが欲しいなら、fronzbot/blinkpy を直接使ってください。Frigate や NVR での利用は現実的ではありません。",
+        "TUYA / SMART LIFE — このプラットフォームはクラウド経由の WebRTC です。tuya-local はスイッチ、センサー、PTZ コマンド用のローカル制御の統合で、映像は扱えません。seydx/tuya-ipc-terminal を使ってください。Tuya Cloud に認証し、MQTT でカメラを検出し、Web クライアントと同じ WebRTC セッションを開いて、次のアドレスで再配信します: rtsp://localhost:PORT/CAMERA-NAME. デバイスカテゴリ sp と dghsxj で動作します。それでも完全にクラウド依存です。一部の Tuya ODM カメラはポート 554 でネイティブに RTSP を公開しています。Smart Life アプリではなく、http://IP にあるカメラ自身の Web UI を確認してください。",
+        "XIAOMI / MI HOME — 純正ファームウェアにはどちらもありません。現実的な唯一の方法は EliasKotlyar/Xiaomi-Dafang-Hacks です。Ingenic T10/T20 ベースの Xiaofang 1S と Dafang 向けに SD カードから起動する代替ファームウェアで、クラウドなしで RTSP、MJPEG、ONVIF、MQTT を提供します。2020 年以降の新しい Xiaomi カメラは別の SoC を使っており対象外です。ハック済みの機器に最新の純正ファームウェアを入れないでください。ハックが無効になります。"
+      ]
+    },
+    "P-NONE": {
+      "name": "ローカルでストリーミングする方法がない製品",
+      "applies": "TP-Link Kasa、SimpliSafe、Rhombus、Apple HomeKit Secure Video、Defender PhoenixM2、Swann と Night Owl のアプリ専用シリーズ",
+      "ports": "",
+      "steps": [
+        "設定するものは何もありません。これらの製品には RTSP も ONVIF もなく、推奨できるブリッジもありません。時間をかける前に、この点を確認してください。",
+        "TP-LINK KASA — TP-Link ははっきりと、Kasa カメラは RTSP にも ONVIF にも対応しておらず、パソコンでストリームを見ることはできないと述べています。長年のコミュニティからの要望も却下されています。TP-Link の回答は、代わりに Tapo を買うことです。",
+        "SIMPLISAFE — 公式の立場は、カメラは SimpliSafe システム専用に設計されているというものです。bachya/simplisafe-python は警報状態、センサー、イベントに対応していますが、映像は明確に未実装です。",
+        "RHOMBUS — RTSP も ONVIF も出力しません。連携手段は独自の Secure Raw Stream（HTTPS 経由の H.264）で、コンソールの Devices → camera → More Details → Secure Raw Streams → Create にある Copy Link で取得します。LAN 内専用で、AI 分析、タイムスタンプ、イベントマーカーは含まれず、ライセンスが切れると使えなくなります。RTSP のロック解除は製品寿命終了時の譲歩としてのみ提供され、保証に影響します。Rhombus は Rhombus Relay を介して他社製 ONVIF カメラを受け入れることはできますが、それは取り込みであって出力ではありません。",
+        "APPLE HOMEKIT SECURE VIDEO — はっきりさせておくべきカテゴリーの誤解です。HKSV はカメラのストリームを受け取る側であり、提供する側ではありません。HomeKit カメラは SRTP でホームハブに映像を送り、暗号化したクリップを iCloud に送ります。API もローカルのエンドポイントもありません。Scrypted や Homebridge は、すでに持っている RTSP カメラを HomeKit に見せるもので、矢印は内向きにしか向きません。正しい構成は、RTSP にネイティブ対応したカメラを買い、それを HomeKit にブリッジすることです。",
+        "DEFENDER PHOENIXM2 — 独自の液晶モニター本体とペアリングするアナログ無線カメラで、IP スタックは一切ありません。設計上、取得できるネットワークストリームは存在しません。",
+        "SWANN と NIGHT OWL のアプリ専用シリーズ — クラウド型の SWIFI-* シリーズと Night Owl の Wi-Fi カメラ・ドアベルには RTSP や ONVIF の記載がなく、デスクトップクライアントもないことをメーカーが認めています。Night Owl のスタンドアロンカメラは、自社 NVR に固定されているという報告が多数あります。"
+      ]
+    }
+  },
+  "cloud": {
+    "Ring": "rtsp://<ring-mqtt-host>/<camera_id>_live",
+    "Arlo": "arlo-cam-api 経由（偽のベースステーション）",
+    "Google Nest": "SDM API からのクラウド rtsps://、5 分間のセッション",
+    "Blink": "なし。blinkbridge が生成するのは静止フレームで、動画ではありません",
+    "SimpliSafe": "なし",
+    "TP-Link Kasa": "なし",
+    "Tuya / Smart Life": "tuya-ipc-terminal 経由で rtsp://localhost:<port>/<camera-name>",
+    "Xiaomi / Mi Home": "Dafang-Hacks カスタムファームウェア経由のみ",
+    "Apple HomeKit Secure Video": "なし。HKSV はストリームを受け取る側で、提供する側ではありません"
+  }
+}
