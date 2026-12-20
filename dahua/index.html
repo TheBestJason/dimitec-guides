@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dahua RTSP URL and Android setup, no cloud | ProSight guides</title>
+<meta name="description" content="How to switch on RTSP and ONVIF on Dahua cameras, the exact stream address and ports, and how to watch them on Android on your home network.">
+<link rel="canonical" href="https://guides.dimitec.ca/dahua/">
+<meta property="og:title" content="Dahua RTSP URL and Android setup, no cloud | ProSight guides">
+<meta property="og:description" content="How to switch on RTSP and ONVIF on Dahua cameras, the exact stream address and ports, and how to watch them on Android on your home network.">
+<meta property="og:url" content="https://guides.dimitec.ca/dahua/">
+<meta property="og:type" content="article">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to view Dahua cameras on Android without the cloud","description":"How to switch on RTSP and ONVIF on Dahua cameras, the exact stream address and ports, and how to watch them on Android on your home network.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Complete the initialization wizard on first login — modern firmware forces password creation and a recovery email. Default IP is 192.168.1.108."},{"@type":"HowToStep","position":2,"text":"Set NTP and the correct timezone under Setting → System → General → Date & Time before configuring ONVIF."},{"@type":"HowToStep","position":3,"text":"Confirm the ports. Setting → Network → Port: HTTP 80, RTSP 554. ONVIF rides the HTTP port; there is no separate ONVIF port field."},{"@type":"HowToStep","position":4,"text":"Create an ONVIF user. Setting → System → Account → ONVIF User → Add (newer UI and Amcrest: Maintain → Account → ONVIF User → Add). This is a separate account list. Dahua's and Amcrest's own guidance is to make the ONVIF credentials identical to the web login."},{"@type":"HowToStep","position":5,"text":"On newer Amcrest firmware that rejects admin credentials over ONVIF, create the user with the literal username onvif — that is the documented workaround."},{"@type":"HowToStep","position":6,"text":"Set the codec to plain H.264. Setting → Camera → Video: turn Smart Codec OFF and keep the bitrate at or below 4096 kbps. Dahua's own wiki states that for RTSP-add scenarios the feed must be H.264 and cannot be H.265."},{"@type":"HowToStep","position":7,"text":"Do not enable HTTPS if you need ONVIF — it commonly breaks ONVIF discovery and connection on this platform."},{"@type":"HowToStep","position":8,"text":"Test: ffprobe -rtsp_transport tcp \"rtsp://onvif:PASS@IP:554/cam/realmonitor?channel=1&subtype=0\""},{"@type":"HowToStep","position":9,"text":"Watch the numbering: RTSP channel= is 1-based, but the snapshot CGI channel= is 0-based and defaults to 0. subtype 0=main, 1=sub, 2=third."},{"@type":"HowToStep","position":10,"text":"Percent-encode special characters in the password when embedding credentials in the URL: @ becomes %40, : becomes %3A, / becomes %2F."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight camera guides</a>
+  <nav aria-label="Site"><a href="/">All brands</a><a href="https://thebestjason.github.io/camera-lookup/">Model lookup</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">Dahua platform</p>
+<h1>How to view Dahua cameras on Android without the cloud</h1>
+<p class="lede">Dahua cameras run on the <strong>Dahua</strong> platform. This guide covers Dahua, Amcrest, Lorex (pre-2023), Imou, several Honeywell and Night Owl generations, Defender IP4MCB1 (identify by the /cam/realmonitor path or a 192.168.1.108 default IP). Follow the steps to turn on the camera's local video stream, then add it to a viewer such as ProSight.</p>
+
+<section class="facts">
+  <h2>Quick reference</h2>
+  <dl>
+    <dt>Stream address</dt><dd><ul class="plain"><li><code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/cam/realmonitor?channel=1&amp;subtype=0</code></li></ul><span class="small">&lt;u&gt; and &lt;p&gt; are the camera's username and password; &lt;ip&gt; is its address on your network.</span></dd>
+    <dt>Ports</dt><dd>ONVIF 80 · RTSP 554 · SDK 37777 (not ONVIF)</dd>
+    <dt>Models in our lookup</dt><dd>3,607 — <a href="https://thebestjason.github.io/camera-lookup/">find your exact model</a></dd>
+  </dl>
+</section>
+
+<h2>Set up the camera, step by step</h2>
+<ol class="steps">
+  <li>Complete the initialization wizard on first login — modern firmware forces password creation and a recovery email. Default IP is 192.168.1.108.</li>
+  <li>Set NTP and the correct timezone under Setting → System → General → Date &amp; Time before configuring ONVIF.</li>
+  <li>Confirm the ports. Setting → Network → Port: HTTP 80, RTSP 554. ONVIF rides the HTTP port; there is no separate ONVIF port field.</li>
+  <li>Create an ONVIF user. Setting → System → Account → ONVIF User → Add (newer UI and Amcrest: Maintain → Account → ONVIF User → Add). This is a separate account list. Dahua's and Amcrest's own guidance is to make the ONVIF credentials identical to the web login.</li>
+  <li>On newer Amcrest firmware that rejects admin credentials over ONVIF, create the user with the literal username onvif — that is the documented workaround.</li>
+  <li>Set the codec to plain H.264. Setting → Camera → Video: turn Smart Codec OFF and keep the bitrate at or below 4096 kbps. Dahua's own wiki states that for RTSP-add scenarios the feed must be H.264 and cannot be H.265.</li>
+  <li>Do not enable HTTPS if you need ONVIF — it commonly breaks ONVIF discovery and connection on this platform.</li>
+  <li>Test: <code>ffprobe -rtsp_transport tcp &quot;rtsp://onvif:PASS@IP:554/cam/realmonitor?channel=1&amp;subtype=0&quot;</code></li>
+  <li>Watch the numbering: RTSP channel= is 1-based, but the snapshot CGI channel= is 0-based and defaults to 0. subtype 0=main, 1=sub, 2=third.</li>
+  <li>Percent-encode special characters in the password when embedding credentials in the URL: @ becomes %40, : becomes %3A, / becomes %2F.</li>
+</ol>
+<p class="small">Check from a computer (optional): <code>ffprobe -v warning -rtsp_transport tcp &quot;rtsp://&lt;user&gt;:&lt;pass&gt;@&lt;ip&gt;:554/cam/realmonitor?channel=1&amp;subtype=0&quot;</code></p>
+
+<h2>Add it to ProSight</h2>
+<ol class="steps">
+  <li>Make sure your phone is on the same Wi-Fi network as the camera.</li>
+  <li>Open ProSight and go to <strong>Settings → Camera Pairing</strong>. ProSight searches your network for cameras.</li>
+  <li>Tap <strong>Pair</strong> next to your camera and sign in with the camera's username and password.</li>
+  <li>If it isn't found, tap <strong>Add by RTSP URL</strong> and enter the stream address above with your camera's IP address, username and password. <strong>Manual setup (advanced)</strong> lets you set the port and path yourself.</li>
+</ol>
+
+<p class="small">Two-way talk and pan/tilt/zoom need ONVIF switched on as well as RTSP.</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> is a free, ad-free Android app that shows up to eight RTSP/ONVIF cameras on your home network, with sound, two-way talk, PTZ and motion alerts. Video goes straight from camera to phone.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Ddahua">Get it on Google Play</a></p>
+  <p class="small">Works on the same network as the cameras only (no remote viewing). Android 8.0 or later. An optional subscription, ProSight Plus, adds split and quad view, snapshots, recording and on-device person detection.</p>
+</aside>
+
+<h2>Same platform, same steps</h2><ul><li><a href="/amcrest/">Amcrest</a></li><li><a href="/lorex/">Lorex</a></li><li><a href="/imou/">Imou</a></li></ul>
+<p class="small">Last checked 2026-12-20.</p>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Press</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight privacy</a></div>
+  <div class="small">Steps come from our <a href="https://thebestjason.github.io/camera-lookup/">Camera Model Lookup</a> reference. Firmware changes menus and can switch protocols off between releases, so check against the camera in front of you. Brand names belong to their owners; this site is not affiliated with them.</div>
+</div></footer>
+</body>
+</html>

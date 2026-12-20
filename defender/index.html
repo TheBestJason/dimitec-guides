@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defender RTSP URL and Android setup, no cloud | ProSight guides</title>
+<meta name="description" content="How to switch on RTSP and ONVIF on Defender cameras, the exact stream address and ports, and how to watch them on Android on your home network.">
+<link rel="canonical" href="https://guides.dimitec.ca/defender/">
+<meta property="og:title" content="Defender RTSP URL and Android setup, no cloud | ProSight guides">
+<meta property="og:description" content="How to switch on RTSP and ONVIF on Defender cameras, the exact stream address and ports, and how to watch them on Android on your home network.">
+<meta property="og:url" content="https://guides.dimitec.ca/defender/">
+<meta property="og:type" content="article">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","name":"How to view Defender cameras on Android without the cloud","description":"How to switch on RTSP and ONVIF on Defender cameras, the exact stream address and ports, and how to watch them on Android on your home network.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Do not guess URLs. Discover the stream URI instead — it is faster and it is correct by construction."},{"@type":"HowToStep","position":2,"text":"Sweep the ports first: nmap -sV -p 80,443,554,558,88,888,2020,3702,7070,7441,8000,8080,8554,8899,9008,10554,34567 <IP>. Port 34567 open means Xiongmai. Port 8899 open means Xiongmai or a V380/YOOSEE relative. Port 7070 suggests ACTi."},{"@type":"HowToStep","position":3,"text":"Confirm ONVIF answers, unauthenticated: curl -s -X POST http://IP/onvif/device_service -H 'Content-Type: application/soap+xml; charset=utf-8' --data '<?xml version=\"1.0\"?><s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><GetSystemDateAndTime xmlns=\"http://www.onvif.org/ver10/device/wsdl\"/></s:Body></s:Envelope>'"},{"@type":"HowToStep","position":4,"text":"That call also gives you the camera's clock. Compare it to yours — more than about two minutes of drift will make WS-UsernameToken authentication fail with a misleading error."},{"@type":"HowToStep","position":5,"text":"Enumerate the media profiles: onvif-cli media GetProfiles --user admin --password 'PASS' --host IP --port 80"},{"@type":"HowToStep","position":6,"text":"Then resolve the actual stream URI from a profile token via GetStreamUri. Do not construct it and do not cache it forever — it can change after a reboot, an IP change or a reconfiguration."},{"@type":"HowToStep","position":7,"text":"If ONVIF answers but returns 401 with credentials you know are right, the camera almost certainly keeps a separate ONVIF account list. Look for an ONVIF User menu in the web UI."},{"@type":"HowToStep","position":8,"text":"Validate over TCP: ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height \"<uri>\""},{"@type":"HowToStep","position":9,"text":"If it negotiates but shows no video, you have a proprietary codec — set plain H.264 and turn off any Smart Codec or '+' variant. If audio is missing, check that an AudioEncoderConfiguration is bound to the media profile at the camera."},{"@type":"HowToStep","position":10,"text":"Failing all of that, try the common paths in order: /Streaming/Channels/101 (Hikvision family), /cam/realmonitor?channel=1&subtype=0 (Dahua family), /live/ch0, /live0.264, /11, /onvif1, /stream1, /profile1, /h264, /media/video1."}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight camera guides</a>
+  <nav aria-label="Site"><a href="/">All brands</a><a href="https://thebestjason.github.io/camera-lookup/">Model lookup</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">Unknown platform — discovery-first</p>
+<h1>How to view Defender cameras on Android without the cloud</h1>
+<p class="lede">Defender cameras run on the <strong>Unknown platform — discovery-first</strong> platform. This guide covers Any camera whose platform you cannot identify, and every brand in this document marked as thinly documented. Follow the steps to turn on the camera's local video stream, then add it to a viewer such as ProSight.</p>
+
+<section class="facts">
+  <h2>Quick reference</h2>
+  <dl>
+    <dt>Stream address</dt><dd><ul class="plain"><li><code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/cam/realmonitor?channel=1&amp;subtype=00</code></li></ul><span class="small">&lt;u&gt; and &lt;p&gt; are the camera's username and password; &lt;ip&gt; is its address on your network.</span></dd>
+    
+    <dt>Models in our lookup</dt><dd>7 — <a href="https://thebestjason.github.io/camera-lookup/">find your exact model</a></dd>
+  </dl>
+</section>
+
+<h2>Set up the camera, step by step</h2>
+<ol class="steps">
+  <li>Do not guess URLs. Discover the stream URI instead — it is faster and it is correct by construction.</li>
+  <li>Sweep the ports first: nmap -sV -p 80,443,554,558,88,888,2020,3702,7070,7441,8000,8080,8554,8899,9008,10554,34567 &lt;IP&gt;. Port 34567 open means Xiongmai. Port 8899 open means Xiongmai or a V380/YOOSEE relative. Port 7070 suggests ACTi.</li>
+  <li>Confirm ONVIF answers, unauthenticated: curl -s -X POST <code>http://IP/onvif/device_service</code> -H 'Content-Type: application/soap+xml; charset=utf-8' --data '&lt;?xml version=&quot;1.0&quot;?&gt;&lt;s:Envelope xmlns:s=&quot;<code>http://www.w3.org/2003/05/soap-envelope</code>&quot;&gt;&lt;s:Body&gt;&lt;GetSystemDateAndTime xmlns=&quot;<code>http://www.onvif.org/ver10/device/wsdl</code>&quot;/&gt;&lt;/s:Body&gt;&lt;/s:Envelope&gt;'</li>
+  <li>That call also gives you the camera's clock. Compare it to yours — more than about two minutes of drift will make WS-UsernameToken authentication fail with a misleading error.</li>
+  <li>Enumerate the media profiles: onvif-cli media GetProfiles --user admin --password 'PASS' --host IP --port 80</li>
+  <li>Then resolve the actual stream URI from a profile token via GetStreamUri. Do not construct it and do not cache it forever — it can change after a reboot, an IP change or a reconfiguration.</li>
+  <li>If ONVIF answers but returns 401 with credentials you know are right, the camera almost certainly keeps a separate ONVIF account list. Look for an ONVIF User menu in the web UI.</li>
+  <li>Validate over TCP: <code>ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height &quot;&lt;uri&gt;&quot;</code></li>
+  <li>If it negotiates but shows no video, you have a proprietary codec — set plain H.264 and turn off any Smart Codec or '+' variant. If audio is missing, check that an AudioEncoderConfiguration is bound to the media profile at the camera.</li>
+  <li>Failing all of that, try the common paths in order: <code>/Streaming/Channels/101</code> (Hikvision family), /cam/realmonitor?channel=1&amp;subtype=0 (Dahua family), /live/ch0, /live0.264, /11, /onvif1, /stream1, /profile1, /h264, <code>/media/video1</code>.</li>
+</ol>
+<p class="small">Check from a computer (optional): <code>onvif-cli media GetProfiles --user admin --password '&lt;pw&gt;' --host &lt;ip&gt; --port 80</code></p>
+
+<h2>Add it to ProSight</h2>
+<ol class="steps">
+  <li>Make sure your phone is on the same Wi-Fi network as the camera.</li>
+  <li>Open ProSight and go to <strong>Settings → Camera Pairing</strong>. ProSight searches your network for cameras.</li>
+  <li>Tap <strong>Pair</strong> next to your camera and sign in with the camera's username and password.</li>
+  <li>If it isn't found, tap <strong>Add by RTSP URL</strong> and enter the stream address above with your camera's IP address, username and password. <strong>Manual setup (advanced)</strong> lets you set the port and path yourself.</li>
+</ol>
+<p class="note"><strong>Defender tip from the app:</strong> Dahua platform. The ONVIF user is a separate account from the web login.</p>
+<p class="small">Two-way talk and pan/tilt/zoom need ONVIF switched on as well as RTSP.</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong> is a free, ad-free Android app that shows up to eight RTSP/ONVIF cameras on your home network, with sound, two-way talk, PTZ and motion alerts. Video goes straight from camera to phone.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Ddefender">Get it on Google Play</a></p>
+  <p class="small">Works on the same network as the cameras only (no remote viewing). Android 8.0 or later. An optional subscription, ProSight Plus, adds split and quad view, snapshots, recording and on-device person detection.</p>
+</aside>
+
+
+<p class="small">Last checked 2026-12-20.</p>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Press</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight privacy</a></div>
+  <div class="small">Steps come from our <a href="https://thebestjason.github.io/camera-lookup/">Camera Model Lookup</a> reference. Firmware changes menus and can switch protocols off between releases, so check against the camera in front of you. Brand names belong to their owners; this site is not affiliated with them.</div>
+</div></footer>
+</body>
+</html>

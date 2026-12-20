@@ -1,0 +1,86 @@
+/* Shared by dimitec.ca, prosight.dimitec.ca and whatababy.dimitec.ca.
+   Each site gets its own copy (GitHub Pages serves one repo per domain);
+   edit this one and copy it out with tools/site/sync-css.ps1. */
+
+:root {
+  color-scheme: light dark;
+  --fg: #1a1a1a; --muted: #5f6368; --bg: #fff; --soft: #f6f6f4; --line: #e5e5e5;
+  --accent: #c2410c; --accent-ink: #fff;
+  --radius: 14px; --wrap: 68rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #e8e8e8; --muted: #a0a4a8; --bg: #141414; --soft: #1d1d1d; --line: #2f2f2f; --accent: #f97316; --accent-ink: #141414; }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+       color: var(--fg); background: var(--bg); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+.narrow { max-width: 44rem; }
+
+/* Top bar */
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 1rem; min-height: 4rem; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: .6rem; color: var(--fg); text-decoration: none; font-weight: 650; }
+.brand img { width: 34px; height: 34px; border-radius: 8px; }
+.top nav { margin-left: auto; display: flex; gap: 1.1rem; flex-wrap: wrap; font-size: .95rem; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--fg); }
+
+/* Hero */
+.hero { padding: 3.5rem 0 2.5rem; }
+.hero .wrap { display: grid; gap: 2.5rem; align-items: center; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: 1fr 1.15fr; } }
+.eyebrow { color: var(--accent); font-weight: 650; font-size: .9rem; letter-spacing: .02em; margin: 0 0 .6rem; }
+h1 { font-size: clamp(2rem, 4.2vw, 3rem); line-height: 1.12; margin: 0 0 1rem; letter-spacing: -.02em; }
+.lede { font-size: 1.15rem; color: var(--muted); margin: 0 0 1.5rem; }
+.hero figure { margin: 0; }
+.hero figure img, .shot img { border-radius: var(--radius); border: 1px solid var(--line); }
+figcaption, .caption { color: var(--muted); font-size: .85rem; margin-top: .5rem; }
+
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .8rem 1.25rem; border-radius: 999px;
+       background: var(--accent); color: var(--accent-ink); font-weight: 650; text-decoration: none; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.actions { display: flex; gap: .75rem; flex-wrap: wrap; align-items: center; }
+.small { font-size: .875rem; color: var(--muted); }
+
+/* Sections */
+section { padding: 3rem 0; border-top: 1px solid var(--line); }
+h2 { font-size: 1.6rem; line-height: 1.2; margin: 0 0 1rem; letter-spacing: -.01em; }
+h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); }
+.card { background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
+.card p { margin: 0; color: var(--muted); }
+.shots { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+.shot { margin: 0; }
+
+ul.ticks { list-style: none; padding: 0; margin: 0; }
+ul.ticks li { padding-left: 1.6rem; position: relative; margin: .45rem 0; }
+ul.ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+ul.limits li::before { content: "–"; color: var(--muted); }
+
+.two { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+@media (min-width: 800px) { .two { grid-template-columns: 1fr 1fr; } }
+
+.brands { color: var(--muted); font-size: .95rem; }
+.notice { border-left: 4px solid var(--accent); background: var(--soft); padding: 1rem 1.25rem; border-radius: 0 var(--radius) var(--radius) 0; }
+
+/* Product tiles on dimitec.ca */
+.product { display: grid; gap: 1.25rem; grid-template-columns: 1fr; background: var(--soft); border: 1px solid var(--line);
+           border-radius: var(--radius); padding: 1.5rem; }
+.product header { display: flex; gap: 1rem; align-items: center; }
+.product header img { width: 64px; height: 64px; border-radius: 14px; }
+.product h3 { font-size: 1.35rem; margin: 0; }
+
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: .55rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; width: 34%; }
+
+footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; gap: 1rem 2rem; flex-wrap: wrap; justify-content: space-between; }
+footer a { color: var(--muted); }
