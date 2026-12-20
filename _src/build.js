@@ -195,6 +195,21 @@ const prefix = code => (code === 'en' ? '' : `/${code}`);
 const pageUrl = (code, slug) => `${SITE}${prefix(code)}/${slug ? slug + '/' : ''}`;
 const alternates = slug => langs.map(c => `<link rel="alternate" hreflang="${LANGS[c].tag}" href="${pageUrl(c, slug)}">`).join('\n')
   + `\n<link rel="alternate" hreflang="x-default" href="${pageUrl('en', slug)}">`;
+
+// Language menu (works without JavaScript) and first-visit redirect by browser language.
+// The redirect only runs on English pages, never for search bots, and a language picked
+// in the menu is remembered, so choosing English keeps you on English.
+const REDIRECT_JS = `<script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
+if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;
+var alt={};[].forEach.call(d.querySelectorAll('link[rel=alternate][hreflang]'),function(l){alt[l.hreflang.toLowerCase()]=l.href});
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+function go(t){if(alt[t]&&alt[t]!==location.href.split("#")[0])location.replace(alt[t]+location.hash)}
+if(s){if(s!=="en")go(s);return}
+var L=navigator.languages||[navigator.language||""];
+for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(alt[b]){go(b);return}}
+}catch(e){}})();</script>`;
+const langMenu = (code, slug) => `<details class="lang-menu"><summary aria-label="Language">🌐 ${esc(LANGS[code].name)}</summary><ul>${langs.map(c => `<li><a href="${prefix(c)}/${slug ? slug + '/' : ''}" hreflang="${LANGS[c].tag}" lang="${LANGS[c].tag}" data-lang="${LANGS[c].tag.toLowerCase()}"${c === code ? ' aria-current="true"' : ''}>${esc(LANGS[c].name)}</a></li>`).join('')}</ul></details>`;
 const play = (code, campaign) => `${PLAY}&hl=${LANGS[code].hl}&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3D${encodeURIComponent(campaign + (code === 'en' ? '' : '-' + code))}`;
 
 function head(L, code, { title, desc, slug, jsonld }) {
@@ -217,11 +232,12 @@ ${alternates(slug)}
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script>` : ''}
+${REDIRECT_JS}
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="${prefix(code)}/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ${esc(L.ui.siteName)}</a>
-  <nav aria-label="Site"><a href="${prefix(code)}/">${esc(L.ui.navAll)}</a><a href="${LOOKUP}">${esc(L.ui.navLookup)}</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+  <nav aria-label="Site"><a href="${prefix(code)}/">${esc(L.ui.navAll)}</a><a href="${LOOKUP}">${esc(L.ui.navLookup)}</a><a href="https://www.dimitec.ca">Dimitec</a>${langMenu(code, slug)}</nav>
 </div></header>
 <main class="wrap narrow">
 `;
@@ -229,7 +245,7 @@ ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld)}</script
 function foot(L, code, slug) {
   const switcher = langs.map(c => c === code
     ? `<strong lang="${LANGS[c].tag}">${esc(LANGS[c].name)}</strong>`
-    : `<a href="${prefix(c)}/${slug ? slug + '/' : ''}" hreflang="${LANGS[c].tag}" lang="${LANGS[c].tag}">${esc(LANGS[c].name)}</a>`).join(' · ');
+    : `<a href="${prefix(c)}/${slug ? slug + '/' : ''}" hreflang="${LANGS[c].tag}" lang="${LANGS[c].tag}" data-lang="${LANGS[c].tag.toLowerCase()}">${esc(LANGS[c].name)}</a>`).join(' · ');
   return `</main>
 <footer><div class="wrap">
   <div class="langs">${esc(L.ui.langLabel)}: ${switcher}</div>

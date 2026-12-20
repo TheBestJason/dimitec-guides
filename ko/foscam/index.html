@@ -28,11 +28,21 @@
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"ko","name":"클라우드 없이 Android에서 Foscam 카메라를 보는 방법","description":"Foscam 카메라에서 RTSP와 ONVIF를 켜는 방법, 정확한 스트림 주소와 포트, 그리고 홈 네트워크에서 Android로 보는 방법을 안내합니다.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"초기 설정을 마치고 비밀번호를 설정하세요. 영문자와 숫자만 사용해 5자보다 길게 만드세요. Foscam은 특수문자가 NVR 및 NAS 로그인을 깨뜨린다고 문서에 밝히고 있습니다."},{"@type":"HowToStep","position":2,"text":"모델이 어느 RTSP 포트를 쓰는지 확인하세요. 대부분의 Foscam HD 모델은 RTSP를 88번 포트에 두고 HTTP 포트와 공유합니다. 다음 모델은 대신 554를 사용합니다: C1, C1 Lite, C1 Lite V3, C1 V3, FI9816P, FI9816P V3, FI9800P, FI9800P V3, FI9803P V2, FI9803P V4, FI9821EP V2, FI9821P V3, FI9826P V3, FI9831P V3, FI9851P V3, FI9853EP V2."},{"@type":"HowToStep","position":3,"text":"필요한 경우 ONVIF를 켜세요. C1, FI9816P, FI9803P V2, C1 Lite, FI9800P는 카메라 설정에서 직접 켜야 하고, 다른 모델은 켜져 있습니다."},{"@type":"HowToStep","position":4,"text":"ONVIF 클라이언트는 ONVIF 2.1 이상을 지원해야 합니다."},{"@type":"HowToStep","position":5,"text":"먼저 88번 포트로 테스트: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:88/videoMain\" — 연결이 거부되면 554로 시도하세요."},{"@type":"HowToStep","position":6,"text":"경로는 번호가 아니라 이름으로 되어 있습니다: /videoMain, /videoSub, 그리고 오디오 전용 /audio."},{"@type":"HowToStep","position":7,"text":"구형 SD 세대 Foscam(FI8xxx 시리즈)은 RTSP도 ONVIF도 없습니다. HTTP로 /videostream.cgi에서 MJPEG를 제공하며 Foscam 고유 프로토콜이 필요합니다."}]}</script>
+<script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
+if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;
+var alt={};[].forEach.call(d.querySelectorAll('link[rel=alternate][hreflang]'),function(l){alt[l.hreflang.toLowerCase()]=l.href});
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+function go(t){if(alt[t]&&alt[t]!==location.href.split("#")[0])location.replace(alt[t]+location.hash)}
+if(s){if(s!=="en")go(s);return}
+var L=navigator.languages||[navigator.language||""];
+for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(alt[b]){go(b);return}}
+}catch(e){}})();</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/ko/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight 카메라 가이드</a>
-  <nav aria-label="Site"><a href="/ko/">모든 브랜드</a><a href="https://thebestjason.github.io/camera-lookup/">모델 검색</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+  <nav aria-label="Site"><a href="/ko/">모든 브랜드</a><a href="https://thebestjason.github.io/camera-lookup/">모델 검색</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 한국어</summary><ul><li><a href="/foscam/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/foscam/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/foscam/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/foscam/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/foscam/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/foscam/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/foscam/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/foscam/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/foscam/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/foscam/" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></li><li><a href="/id/foscam/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/foscam/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li></ul></details></nav>
 </div></header>
 <main class="wrap narrow">
 
@@ -81,7 +91,7 @@
 <p class="small">최종 확인일: 2026-12-20.</p>
 </main>
 <footer><div class="wrap">
-  <div class="langs">언어: <a href="/foscam/" hreflang="en" lang="en">English</a> · <a href="/de/foscam/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/foscam/" hreflang="fr" lang="fr">Français</a> · <a href="/es/foscam/" hreflang="es" lang="es">Español</a> · <a href="/it/foscam/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/foscam/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/foscam/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/foscam/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/foscam/" hreflang="ja" lang="ja">日本語</a> · <strong lang="ko">한국어</strong> · <a href="/id/foscam/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/foscam/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div class="langs">언어: <a href="/foscam/" hreflang="en" lang="en" data-lang="en">English</a> · <a href="/de/foscam/" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="/fr/foscam/" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="/es/foscam/" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="/it/foscam/" hreflang="it" lang="it" data-lang="it">Italiano</a> · <a href="/nl/foscam/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a> · <a href="/pl/foscam/" hreflang="pl" lang="pl" data-lang="pl">Polski</a> · <a href="/tr/foscam/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a> · <a href="/ja/foscam/" hreflang="ja" lang="ja" data-lang="ja">日本語</a> · <strong lang="ko">한국어</strong> · <a href="/id/foscam/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a> · <a href="/pt-br/foscam/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></div>
   <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">보도 자료</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight 개인정보처리방침</a></div>
   <div class="small">각 단계는 <a href="https://thebestjason.github.io/camera-lookup/">카메라 모델 검색</a> 참조 자료를 바탕으로 합니다. 펌웨어가 바뀌면 메뉴가 달라지고 버전에 따라 프로토콜이 꺼질 수도 있으니, 실제 사용 중인 카메라와 대조해 확인하세요. 브랜드명은 각 소유자의 것이며, 이 사이트는 해당 브랜드와 제휴 관계가 없습니다.</div>
 </div></footer>

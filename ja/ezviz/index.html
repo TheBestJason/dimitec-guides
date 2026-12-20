@@ -28,11 +28,21 @@
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"ja","name":"EZVIZ カメラをクラウドなしで Android で見る方法","description":"EZVIZ カメラで RTSP と ONVIF を有効にする方法、正確なストリームアドレスとポート、自宅ネットワーク内の Android で視聴する方法を解説します。","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"まず EZVIZ アプリでカメラをペアリングします。一部のモデルは、EZVIZ クラウド経由で一度でもプロビジョニングされるまで LAN での RTSP を提供しません。"},{"@type":"HowToStep","position":2,"text":"スマートフォンを必ずカメラと同じ Wi-Fi ネットワークに接続します。リモートではできません。"},{"@type":"HowToStep","position":3,"text":"EZVIZ アプリで: Profile / App Settings → LAN Live View → ネットワークをスキャン → カメラを選択 → Local Service Settings → RTSP をオンにします。"},{"@type":"HowToStep","position":4,"text":"RTSP を有効にすると ONVIF も自動的に有効になります。ONVIF 専用のスイッチはありません。"},{"@type":"HowToStep","position":5,"text":"認証情報は、ユーザー名が admin、パスワードが本体ラベルに印字された 6 文字の確認コード（VERIFICATION CODE）です。大文字と小文字が区別され、EZVIZ アカウントのパスワードではありません。"},{"@type":"HowToStep","position":6,"text":"テスト: ffprobe -rtsp_transport tcp \"rtsp://admin:VERIFYCODE@IP:554/Streaming/Channels/101\""},{"@type":"HowToStep","position":7,"text":"ファームウェアの自動更新をオフにしてください。EZVIZ はおよそ 2023 年 6 月以降のファームウェアで RTSP を初期状態で無効にしており、更新のたびに再び無効化されます。その結果、他社製の連携がすべて知らないうちに使えなくなります。"}]}</script>
+<script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
+if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;
+var alt={};[].forEach.call(d.querySelectorAll('link[rel=alternate][hreflang]'),function(l){alt[l.hreflang.toLowerCase()]=l.href});
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+function go(t){if(alt[t]&&alt[t]!==location.href.split("#")[0])location.replace(alt[t]+location.hash)}
+if(s){if(s!=="en")go(s);return}
+var L=navigator.languages||[navigator.language||""];
+for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(alt[b]){go(b);return}}
+}catch(e){}})();</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/ja/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight カメラガイド</a>
-  <nav aria-label="Site"><a href="/ja/">すべてのブランド</a><a href="https://thebestjason.github.io/camera-lookup/">型番検索</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+  <nav aria-label="Site"><a href="/ja/">すべてのブランド</a><a href="https://thebestjason.github.io/camera-lookup/">型番検索</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 日本語</summary><ul><li><a href="/ezviz/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/ezviz/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/ezviz/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/ezviz/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/ezviz/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/ezviz/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/ezviz/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/ezviz/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/ezviz/" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="/ko/ezviz/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/ezviz/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/ezviz/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li></ul></details></nav>
 </div></header>
 <main class="wrap narrow">
 
@@ -81,7 +91,7 @@
 <p class="small">最終確認日: 2026-12-20</p>
 </main>
 <footer><div class="wrap">
-  <div class="langs">言語: <a href="/ezviz/" hreflang="en" lang="en">English</a> · <a href="/de/ezviz/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/ezviz/" hreflang="fr" lang="fr">Français</a> · <a href="/es/ezviz/" hreflang="es" lang="es">Español</a> · <a href="/it/ezviz/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/ezviz/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/ezviz/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/ezviz/" hreflang="tr" lang="tr">Türkçe</a> · <strong lang="ja">日本語</strong> · <a href="/ko/ezviz/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/ezviz/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/ezviz/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div class="langs">言語: <a href="/ezviz/" hreflang="en" lang="en" data-lang="en">English</a> · <a href="/de/ezviz/" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="/fr/ezviz/" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="/es/ezviz/" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="/it/ezviz/" hreflang="it" lang="it" data-lang="it">Italiano</a> · <a href="/nl/ezviz/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a> · <a href="/pl/ezviz/" hreflang="pl" lang="pl" data-lang="pl">Polski</a> · <a href="/tr/ezviz/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a> · <strong lang="ja">日本語</strong> · <a href="/ko/ezviz/" hreflang="ko" lang="ko" data-lang="ko">한국어</a> · <a href="/id/ezviz/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a> · <a href="/pt-br/ezviz/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></div>
   <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">プレス</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight プライバシー</a></div>
   <div class="small">手順は当社の<a href="https://thebestjason.github.io/camera-lookup/">カメラ型番検索（Camera Model Lookup）</a>の資料に基づいています。ファームウェアによってメニューは変わり、リリースの間にプロトコルが無効化されることもあるため、お手元のカメラで確認してください。ブランド名は各所有者に帰属します。本サイトはそれらの企業と提携していません。</div>
 </div></footer>

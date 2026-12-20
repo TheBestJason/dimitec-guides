@@ -28,11 +28,21 @@
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"ko","name":"클라우드 없이 Android에서 VStarcam 및 Sricam 카메라를 보는 방법","description":"VStarcam 및 Sricam 카메라에서 RTSP와 ONVIF를 켜는 방법, 정확한 스트림 주소와 포트, 그리고 홈 네트워크에서 Android로 보는 방법을 안내합니다.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"LAN에서 카메라를 찾으세요. 이 제품들은 DHCP로 출고됩니다."},{"@type":"HowToStep","position":2,"text":"공장 출고 자격 증명으로 로그인하세요: VStarcam은 admin/888888, Sricam은 admin/admin 또는 admin에 빈 비밀번호입니다. 즉시 비밀번호를 바꾸세요."},{"@type":"HowToStep","position":3,"text":"VStarcam의 RTSP 포트는 554가 아니라 10554입니다. 테스트: ffprobe -rtsp_transport tcp \"rtsp://admin:888888@IP:10554/udp/av0_0\" — av0_0은 메인, av0_1은 서브입니다. 일부 펌웨어는 /udp/ 대신 /tcp/av0_0을 사용합니다."},{"@type":"HowToStep","position":4,"text":"Sricam은 먼저 554번 포트에서 /onvif1(메인)과 /onvif2(서브)를 시도하고, 다음으로 제조사가 공개한 554번의 /1/h264major와 8554번의 /profile0을 시도하세요."},{"@type":"HowToStep","position":5,"text":"ONVIF 포트를 추측하지 말고 ONVIF 검색(discovery) 스캔을 실행하세요. 같은 브랜드 안에서도 80, 81, 888, 8080으로 제각각입니다."},{"@type":"HowToStep","position":6,"text":"ONVIF 호환성은 부분적이라고 보세요. 영상은 대체로 동작하지만, 이 플랫폼에서는 PTZ와 이벤트·모션 토픽이 자주 실패합니다. 영상만 연동한다고 생각하고 계획하세요."}]}</script>
+<script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
+if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;
+var alt={};[].forEach.call(d.querySelectorAll('link[rel=alternate][hreflang]'),function(l){alt[l.hreflang.toLowerCase()]=l.href});
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+function go(t){if(alt[t]&&alt[t]!==location.href.split("#")[0])location.replace(alt[t]+location.hash)}
+if(s){if(s!=="en")go(s);return}
+var L=navigator.languages||[navigator.language||""];
+for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(alt[b]){go(b);return}}
+}catch(e){}})();</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/ko/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight 카메라 가이드</a>
-  <nav aria-label="Site"><a href="/ko/">모든 브랜드</a><a href="https://thebestjason.github.io/camera-lookup/">모델 검색</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+  <nav aria-label="Site"><a href="/ko/">모든 브랜드</a><a href="https://thebestjason.github.io/camera-lookup/">모델 검색</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 한국어</summary><ul><li><a href="/vstarcam-sricam/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/vstarcam-sricam/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/vstarcam-sricam/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/vstarcam-sricam/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/vstarcam-sricam/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/vstarcam-sricam/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/vstarcam-sricam/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/vstarcam-sricam/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/vstarcam-sricam/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/vstarcam-sricam/" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></li><li><a href="/id/vstarcam-sricam/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/vstarcam-sricam/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li></ul></details></nav>
 </div></header>
 <main class="wrap narrow">
 
@@ -80,7 +90,7 @@
 <p class="small">최종 확인일: 2026-12-20.</p>
 </main>
 <footer><div class="wrap">
-  <div class="langs">언어: <a href="/vstarcam-sricam/" hreflang="en" lang="en">English</a> · <a href="/de/vstarcam-sricam/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/vstarcam-sricam/" hreflang="fr" lang="fr">Français</a> · <a href="/es/vstarcam-sricam/" hreflang="es" lang="es">Español</a> · <a href="/it/vstarcam-sricam/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/vstarcam-sricam/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/vstarcam-sricam/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/vstarcam-sricam/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/vstarcam-sricam/" hreflang="ja" lang="ja">日本語</a> · <strong lang="ko">한국어</strong> · <a href="/id/vstarcam-sricam/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/vstarcam-sricam/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div class="langs">언어: <a href="/vstarcam-sricam/" hreflang="en" lang="en" data-lang="en">English</a> · <a href="/de/vstarcam-sricam/" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="/fr/vstarcam-sricam/" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="/es/vstarcam-sricam/" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="/it/vstarcam-sricam/" hreflang="it" lang="it" data-lang="it">Italiano</a> · <a href="/nl/vstarcam-sricam/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a> · <a href="/pl/vstarcam-sricam/" hreflang="pl" lang="pl" data-lang="pl">Polski</a> · <a href="/tr/vstarcam-sricam/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a> · <a href="/ja/vstarcam-sricam/" hreflang="ja" lang="ja" data-lang="ja">日本語</a> · <strong lang="ko">한국어</strong> · <a href="/id/vstarcam-sricam/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a> · <a href="/pt-br/vstarcam-sricam/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></div>
   <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">보도 자료</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight 개인정보처리방침</a></div>
   <div class="small">각 단계는 <a href="https://thebestjason.github.io/camera-lookup/">카메라 모델 검색</a> 참조 자료를 바탕으로 합니다. 펌웨어가 바뀌면 메뉴가 달라지고 버전에 따라 프로토콜이 꺼질 수도 있으니, 실제 사용 중인 카메라와 대조해 확인하세요. 브랜드명은 각 소유자의 것이며, 이 사이트는 해당 브랜드와 제휴 관계가 없습니다.</div>
 </div></footer>

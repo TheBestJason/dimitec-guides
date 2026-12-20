@@ -28,11 +28,21 @@
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"ko","name":"클라우드 없이 Android에서 Aqara 카메라를 보는 방법","description":"Aqara 카메라에서 RTSP와 ONVIF를 켜는 방법, 정확한 스트림 주소와 포트, 그리고 홈 네트워크에서 Android로 보는 방법을 안내합니다.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"모델을 확인하세요. Aqara의 공식 입장은 새로 출시되는 카메라에는 RTSP가 기본으로 들어가지만 구형 하드웨어에서는 안정적으로 실행할 수 없다는 것입니다. 사용할 모델은 G5 Pro이며, G3, G2H Pro, E1은 지원하지 않고 앞으로도 지원되지 않습니다."},{"@type":"HowToStep","position":2,"text":"Aqara Home 앱의 카메라 설정에서 RTSP를 켜세요. 앱이 짧은 사용자 이름과 비밀번호를 생성해 줍니다."},{"@type":"HowToStep","position":3,"text":"표준이 아닌 포트에 유의하세요. RTSP는 554가 아니라 8554번입니다."},{"@type":"HowToStep","position":4,"text":"테스트: ffprobe -rtsp_transport tcp \"rtsp://user:pass@IP:8554/1080p\" — 엔드포인트 이름은 해상도를 따릅니다: /1520p, /1080p, /360p."},{"@type":"HowToStep","position":5,"text":"ONVIF는 이후 펌웨어에서 G5 Pro에 추가되었으며, 같은 자격 증명으로 5000번 포트를 쓴다고 알려져 있습니다. Aqara는 이를 문서화하지 않았고 프로필도 밝히지 않았으니, 의존하기 전에 직접 확인하세요."},{"@type":"HowToStep","position":6,"text":"G5 Pro에는 PTZ가 없어서 24/7 NVR 녹화용으로 적합한 유일한 Aqara 모델이며, 고정 카메라로서 영상을 공급합니다."}]}</script>
+<script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
+if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;
+var alt={};[].forEach.call(d.querySelectorAll('link[rel=alternate][hreflang]'),function(l){alt[l.hreflang.toLowerCase()]=l.href});
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+function go(t){if(alt[t]&&alt[t]!==location.href.split("#")[0])location.replace(alt[t]+location.hash)}
+if(s){if(s!=="en")go(s);return}
+var L=navigator.languages||[navigator.language||""];
+for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(alt[b]){go(b);return}}
+}catch(e){}})();</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/ko/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight 카메라 가이드</a>
-  <nav aria-label="Site"><a href="/ko/">모든 브랜드</a><a href="https://thebestjason.github.io/camera-lookup/">모델 검색</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+  <nav aria-label="Site"><a href="/ko/">모든 브랜드</a><a href="https://thebestjason.github.io/camera-lookup/">모델 검색</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 한국어</summary><ul><li><a href="/aqara/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/aqara/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/aqara/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/aqara/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/aqara/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/aqara/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/aqara/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/aqara/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/aqara/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/aqara/" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></li><li><a href="/id/aqara/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/aqara/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li></ul></details></nav>
 </div></header>
 <main class="wrap narrow">
 
@@ -80,7 +90,7 @@
 <p class="small">최종 확인일: 2026-12-20.</p>
 </main>
 <footer><div class="wrap">
-  <div class="langs">언어: <a href="/aqara/" hreflang="en" lang="en">English</a> · <a href="/de/aqara/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/aqara/" hreflang="fr" lang="fr">Français</a> · <a href="/es/aqara/" hreflang="es" lang="es">Español</a> · <a href="/it/aqara/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/aqara/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/aqara/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/aqara/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/aqara/" hreflang="ja" lang="ja">日本語</a> · <strong lang="ko">한국어</strong> · <a href="/id/aqara/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/aqara/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div class="langs">언어: <a href="/aqara/" hreflang="en" lang="en" data-lang="en">English</a> · <a href="/de/aqara/" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="/fr/aqara/" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="/es/aqara/" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="/it/aqara/" hreflang="it" lang="it" data-lang="it">Italiano</a> · <a href="/nl/aqara/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a> · <a href="/pl/aqara/" hreflang="pl" lang="pl" data-lang="pl">Polski</a> · <a href="/tr/aqara/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a> · <a href="/ja/aqara/" hreflang="ja" lang="ja" data-lang="ja">日本語</a> · <strong lang="ko">한국어</strong> · <a href="/id/aqara/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a> · <a href="/pt-br/aqara/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></div>
   <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">보도 자료</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight 개인정보처리방침</a></div>
   <div class="small">각 단계는 <a href="https://thebestjason.github.io/camera-lookup/">카메라 모델 검색</a> 참조 자료를 바탕으로 합니다. 펌웨어가 바뀌면 메뉴가 달라지고 버전에 따라 프로토콜이 꺼질 수도 있으니, 실제 사용 중인 카메라와 대조해 확인하세요. 브랜드명은 각 소유자의 것이며, 이 사이트는 해당 브랜드와 제휴 관계가 없습니다.</div>
 </div></footer>

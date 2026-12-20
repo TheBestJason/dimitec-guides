@@ -28,11 +28,21 @@
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"en","name":"How to view Wansview cameras on Android without the cloud","description":"How to switch on RTSP and ONVIF on Wansview cameras, the exact stream address and ports, and how to watch them on Android on your home network.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Check the line. NCM-series wired cameras have a proper web UI with RTSP and ONVIF settings pages. The consumer W and Q series sold through the Wansview Cloud app often ship with RTSP off or absent, and the web UI needed to enable it is only reachable on certain firmware."},{"@type":"HowToStep","position":2,"text":"Reach the camera's web UI at its DHCP address and log in as admin (password admin or blank on factory settings)."},{"@type":"HowToStep","position":3,"text":"Open the RTSP Setting and ONVIF Setting pages and enable both."},{"@type":"HowToStep","position":4,"text":"Test in this order — Wansview has shipped the same model number on different chipsets, so the path varies: /live/ch0 (main) and /live/ch1 (sub), then /11 and /12, then /ucast/11."},{"@type":"HowToStep","position":5,"text":"Test: ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/live/ch0\""}]}</script>
+<script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
+if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;
+var alt={};[].forEach.call(d.querySelectorAll('link[rel=alternate][hreflang]'),function(l){alt[l.hreflang.toLowerCase()]=l.href});
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+function go(t){if(alt[t]&&alt[t]!==location.href.split("#")[0])location.replace(alt[t]+location.hash)}
+if(s){if(s!=="en")go(s);return}
+var L=navigator.languages||[navigator.language||""];
+for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(alt[b]){go(b);return}}
+}catch(e){}})();</script>
 </head>
 <body>
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight camera guides</a>
-  <nav aria-label="Site"><a href="/">All brands</a><a href="https://thebestjason.github.io/camera-lookup/">Model lookup</a><a href="https://www.dimitec.ca">Dimitec</a></nav>
+  <nav aria-label="Site"><a href="/">All brands</a><a href="https://thebestjason.github.io/camera-lookup/">Model lookup</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 English</summary><ul><li><a href="/wansview/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="/de/wansview/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/wansview/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/wansview/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/wansview/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/wansview/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/wansview/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/wansview/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/wansview/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/wansview/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/wansview/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/wansview/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li></ul></details></nav>
 </div></header>
 <main class="wrap narrow">
 
@@ -79,7 +89,7 @@
 <p class="small">Last checked 2026-12-20.</p>
 </main>
 <footer><div class="wrap">
-  <div class="langs">Language: <strong lang="en">English</strong> · <a href="/de/wansview/" hreflang="de" lang="de">Deutsch</a> · <a href="/fr/wansview/" hreflang="fr" lang="fr">Français</a> · <a href="/es/wansview/" hreflang="es" lang="es">Español</a> · <a href="/it/wansview/" hreflang="it" lang="it">Italiano</a> · <a href="/nl/wansview/" hreflang="nl" lang="nl">Nederlands</a> · <a href="/pl/wansview/" hreflang="pl" lang="pl">Polski</a> · <a href="/tr/wansview/" hreflang="tr" lang="tr">Türkçe</a> · <a href="/ja/wansview/" hreflang="ja" lang="ja">日本語</a> · <a href="/ko/wansview/" hreflang="ko" lang="ko">한국어</a> · <a href="/id/wansview/" hreflang="id" lang="id">Bahasa Indonesia</a> · <a href="/pt-br/wansview/" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a></div>
+  <div class="langs">Language: <strong lang="en">English</strong> · <a href="/de/wansview/" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="/fr/wansview/" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="/es/wansview/" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="/it/wansview/" hreflang="it" lang="it" data-lang="it">Italiano</a> · <a href="/nl/wansview/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a> · <a href="/pl/wansview/" hreflang="pl" lang="pl" data-lang="pl">Polski</a> · <a href="/tr/wansview/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a> · <a href="/ja/wansview/" hreflang="ja" lang="ja" data-lang="ja">日本語</a> · <a href="/ko/wansview/" hreflang="ko" lang="ko" data-lang="ko">한국어</a> · <a href="/id/wansview/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a> · <a href="/pt-br/wansview/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></div>
   <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">Press</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight privacy</a></div>
   <div class="small">Steps come from our <a href="https://thebestjason.github.io/camera-lookup/">Camera Model Lookup</a> reference. Firmware changes menus and can switch protocols off between releases, so check against the camera in front of you. Brand names belong to their owners; this site is not affiliated with them.</div>
 </div></footer>

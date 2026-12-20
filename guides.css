@@ -26,3 +26,12 @@ footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; color: var
 footer .wrap > div { margin: .3rem 0; }
 .grid section { padding: 0; border: 0; margin: 0; background: none; }
 .langs { margin-bottom: .6rem; line-height: 1.9; }
+.lang-menu { position: relative; display: inline-block; margin-left: .9rem; }
+.lang-menu summary { cursor: pointer; list-style: none; white-space: nowrap; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu ul { position: absolute; right: 0; top: 1.8rem; z-index: 20; margin: 0; padding: .4rem 0; list-style: none;
+  background: var(--bg, #fff); border: 1px solid rgba(127,127,127,.35); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.15); min-width: 12rem; }
+.lang-menu li a { display: block; padding: .3rem .9rem; margin: 0 !important; white-space: nowrap; }
+.lang-menu li a[aria-current] { font-weight: 700; }
+@media (prefers-color-scheme: dark) { .lang-menu ul { background: #1b1b1b; } }
+@media (max-width: 640px) { .lang-menu { margin-left: 0; } .lang-menu ul { right: auto; left: 0; } }
