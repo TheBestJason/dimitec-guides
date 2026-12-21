@@ -384,7 +384,9 @@ ${langs.map(c => `    <xhtml:link rel="alternate" hreflang="${LANGS[c].tag}" hre
   </url>`)).join('\n')}
 </urlset>
 `);
-fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+// AI assistants (ChatGPT, Claude, Perplexity, Gemini) are named explicitly so they can read and cite the guides.
+const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
+fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\n${AI_BOTS.map(b => `User-agent: ${b}\nAllow: /\n`).join('')}\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(ROOT, 'CNAME'), 'guides.dimitec.ca\n');
 fs.writeFileSync(path.join(ROOT, '.nojekyll'), '');
 const uniq = [...new Set(warnings)];

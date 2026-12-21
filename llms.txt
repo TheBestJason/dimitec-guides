@@ -1,0 +1,38 @@
+# Dimitec camera setup guides
+
+> Step-by-step guides for turning on RTSP and ONVIF on home and small-business IP cameras, with the exact RTSP stream addresses, ports and settings for each brand, so the camera can be watched over the local network without the maker's cloud. Available in 12 languages. Published by Dimitec Technologies Inc., Canada, makers of ProSight, a free ad-free Android viewer for RTSP/ONVIF cameras (https://prosight.dimitec.ca/).
+
+## Guides by brand
+
+- [Reolink](https://guides.dimitec.ca/reolink/)
+- [Hikvision](https://guides.dimitec.ca/hikvision/)
+- [Annke](https://guides.dimitec.ca/annke/)
+- [HiLook and HiWatch](https://guides.dimitec.ca/hilook-hiwatch/)
+- [Anpviz](https://guides.dimitec.ca/anpviz/)
+- [Dahua](https://guides.dimitec.ca/dahua/)
+- [Amcrest](https://guides.dimitec.ca/amcrest/)
+- [Lorex](https://guides.dimitec.ca/lorex/)
+- [Imou](https://guides.dimitec.ca/imou/)
+- [Swann](https://guides.dimitec.ca/swann/)
+- [EZVIZ](https://guides.dimitec.ca/ezviz/)
+- [TP-Link Tapo](https://guides.dimitec.ca/tp-link-tapo/)
+- [TP-Link VIGI](https://guides.dimitec.ca/tp-link-vigi/)
+- [Wyze](https://guides.dimitec.ca/wyze/)
+- [eufy (Anker)](https://guides.dimitec.ca/eufy/)
+- [Foscam](https://guides.dimitec.ca/foscam/)
+- [Uniview (UNV)](https://guides.dimitec.ca/uniview/)
+- [Night Owl](https://guides.dimitec.ca/night-owl/)
+- [XMEye / iCSee](https://guides.dimitec.ca/xmeye-icsee/)
+- [Zosi](https://guides.dimitec.ca/zosi/)
+- [VStarcam and Sricam](https://guides.dimitec.ca/vstarcam-sricam/)
+- [Wansview](https://guides.dimitec.ca/wansview/)
+- [Revotech](https://guides.dimitec.ca/revotech/)
+- [Aqara](https://guides.dimitec.ca/aqara/)
+- [Defender](https://guides.dimitec.ca/defender/)
+- [Cloud-only cameras (Ring, Arlo, Nest, Blink)](https://guides.dimitec.ca/cloud-cameras/)
+
+## Related
+
+- [Camera model lookup (19,169 models)](https://thebestjason.github.io/camera-lookup/): find which platform a camera model runs on
+- [ProSight app](https://prosight.dimitec.ca/): watch up to eight RTSP/ONVIF cameras on Android, free and without ads
+- [ProSight FAQ](https://prosight.dimitec.ca/faq/)
