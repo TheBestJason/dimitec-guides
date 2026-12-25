@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="25774F3B33B5F05448AE809F3C4D613A">
-<title>URL RTSP EZVIZ et configuration sur Android, sans cloud | Guides ProSight</title>
-<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras EZVIZ, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<title>URL RTSP EZVIZ et configuration Android</title>
+<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras EZVIZ, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <link rel="canonical" href="https://guides.dimitec.ca/fr/ezviz/">
 <link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/ezviz/">
 <link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/ezviz/">
@@ -20,15 +20,19 @@
 <link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/ezviz/">
 <link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/ezviz/">
 <link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/ezviz/">
-<meta property="og:title" content="URL RTSP EZVIZ et configuration sur Android, sans cloud | Guides ProSight">
-<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras EZVIZ, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<meta property="og:title" content="URL RTSP EZVIZ et configuration Android">
+<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras EZVIZ, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <meta property="og:url" content="https://guides.dimitec.ca/fr/ezviz/">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://guides.dimitec.ca/img/prosight-share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="fr">
 <link rel="icon" href="/img/prosight-icon.png">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras EZVIZ sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras EZVIZ, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Appairez d'abord la caméra dans l'application EZVIZ. Certains modèles ne fournissent pas de RTSP sur le réseau local tant qu'ils n'ont pas été provisionnés au moins une fois via le cloud EZVIZ."},{"@type":"HowToStep","position":2,"text":"Connectez votre téléphone au MÊME réseau Wi-Fi que la caméra. Cela ne peut pas se faire à distance."},{"@type":"HowToStep","position":3,"text":"Dans l'application EZVIZ : Profile / App Settings → LAN Live View → analysez le réseau → sélectionnez la caméra → Local Service Settings → activez RTSP (On)."},{"@type":"HowToStep","position":4,"text":"L'activation du RTSP active automatiquement l'ONVIF. Il n'y a pas d'interrupteur ONVIF séparé."},{"@type":"HowToStep","position":5,"text":"Vos identifiants sont le nom d'utilisateur admin et, comme mot de passe, le CODE DE VÉRIFICATION de 6 caractères imprimé sur l'étiquette de l'appareil. Il est sensible à la casse et ce n'est pas le mot de passe de votre compte EZVIZ."},{"@type":"HowToStep","position":6,"text":"Test : ffprobe -rtsp_transport tcp \"rtsp://admin:VERIFYCODE@IP:554/Streaming/Channels/101\""},{"@type":"HowToStep","position":7,"text":"DÉSACTIVEZ LES MISES À JOUR AUTOMATIQUES DU FIRMWARE. EZVIZ a désactivé le RTSP par défaut dans les firmwares publiés à partir de juin 2023 environ, et les mises à jour le désactivent à nouveau, ce qui coupe silencieusement toute intégration tierce."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras EZVIZ sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras EZVIZ, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Appairez d'abord la caméra dans l'application EZVIZ. Certains modèles ne fournissent pas de RTSP sur le réseau local tant qu'ils n'ont pas été provisionnés au moins une fois via le cloud EZVIZ."},{"@type":"HowToStep","position":2,"text":"Connectez votre téléphone au MÊME réseau Wi-Fi que la caméra. Cela ne peut pas se faire à distance."},{"@type":"HowToStep","position":3,"text":"Dans l'application EZVIZ : Profile / App Settings → LAN Live View → analysez le réseau → sélectionnez la caméra → Local Service Settings → activez RTSP (On)."},{"@type":"HowToStep","position":4,"text":"L'activation du RTSP active automatiquement l'ONVIF. Il n'y a pas d'interrupteur ONVIF séparé."},{"@type":"HowToStep","position":5,"text":"Vos identifiants sont le nom d'utilisateur admin et, comme mot de passe, le CODE DE VÉRIFICATION de 6 caractères imprimé sur l'étiquette de l'appareil. Il est sensible à la casse et ce n'est pas le mot de passe de votre compte EZVIZ."},{"@type":"HowToStep","position":6,"text":"Test : ffprobe -rtsp_transport tcp \"rtsp://admin:VERIFYCODE@IP:554/Streaming/Channels/101\""},{"@type":"HowToStep","position":7,"text":"DÉSACTIVEZ LES MISES À JOUR AUTOMATIQUES DU FIRMWARE. EZVIZ a désactivé le RTSP par défaut dans les firmwares publiés à partir de juin 2023 environ, et les mises à jour le désactivent à nouveau, ce qui coupe silencieusement toute intégration tierce."}]}</script>
 <script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
 if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;

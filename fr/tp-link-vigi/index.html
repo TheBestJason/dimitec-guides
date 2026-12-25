@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="25774F3B33B5F05448AE809F3C4D613A">
-<title>URL RTSP TP-Link VIGI et configuration sur Android, sans cloud | Guides ProSight</title>
-<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras TP-Link VIGI, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<title>URL RTSP TP-Link VIGI et configuration Android</title>
+<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras TP-Link VIGI, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <link rel="canonical" href="https://guides.dimitec.ca/fr/tp-link-vigi/">
 <link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/tp-link-vigi/">
 <link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/tp-link-vigi/">
@@ -20,15 +20,19 @@
 <link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/tp-link-vigi/">
 <link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/tp-link-vigi/">
 <link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/tp-link-vigi/">
-<meta property="og:title" content="URL RTSP TP-Link VIGI et configuration sur Android, sans cloud | Guides ProSight">
-<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras TP-Link VIGI, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<meta property="og:title" content="URL RTSP TP-Link VIGI et configuration Android">
+<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras TP-Link VIGI, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <meta property="og:url" content="https://guides.dimitec.ca/fr/tp-link-vigi/">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://guides.dimitec.ca/img/prosight-share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="fr">
 <link rel="icon" href="/img/prosight-icon.png">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras TP-Link VIGI sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras TP-Link VIGI, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Initialisez la caméra via l'application VIGI ou l'interface de gestion web, et définissez les identifiants admin. Il n'y a pas de « compte caméra » distinct comme sur Tapo : ce sont les identifiants d'initialisation qu'utilisent l'ONVIF et le RTSP."},{"@type":"HowToStep","position":2,"text":"Activez l'ONVIF : Web Management Interface de la caméra → Settings → Network Settings → Advanced → ONVIF (Paramètres → Paramètres réseau → Avancé → ONVIF)."},{"@type":"HowToStep","position":3,"text":"Si votre VMS refuse la connexion ONVIF, vérifiez le réglage de l'algorithme digest. Certains modèles proposent MD5, MD5/SHA-256 et SHA-256 ; la compatibilité avec les logiciels tiers varie et MD5 est le choix par défaut le plus sûr."},{"@type":"HowToStep","position":4,"text":"Test : ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/stream1\" — /stream1 est la haute qualité, /stream2 la basse qualité."},{"@type":"HowToStep","position":5,"text":"VIGI prend en charge les profils ONVIF S, T ET G, soit la couverture la plus large des gammes grand public et semi-pro. Le Profile G permet à un NVR ou un VMS d'interroger et de piloter les enregistrements de la caméra elle-même."},{"@type":"HowToStep","position":6,"text":"Avec le RTSP seul, sans ONVIF, les paramètres de la caméra ne peuvent pas être modifiés : utilisez l'ONVIF si vous avez besoin de contrôler la configuration."},{"@type":"HowToStep","position":7,"text":"Certains firmwares VIGI dérivés de Dahua n'ont aucun menu ONVIF User. Sur ceux-là, c'est le compte admin web qui est utilisé directement."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras TP-Link VIGI sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras TP-Link VIGI, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Initialisez la caméra via l'application VIGI ou l'interface de gestion web, et définissez les identifiants admin. Il n'y a pas de « compte caméra » distinct comme sur Tapo : ce sont les identifiants d'initialisation qu'utilisent l'ONVIF et le RTSP."},{"@type":"HowToStep","position":2,"text":"Activez l'ONVIF : Web Management Interface de la caméra → Settings → Network Settings → Advanced → ONVIF (Paramètres → Paramètres réseau → Avancé → ONVIF)."},{"@type":"HowToStep","position":3,"text":"Si votre VMS refuse la connexion ONVIF, vérifiez le réglage de l'algorithme digest. Certains modèles proposent MD5, MD5/SHA-256 et SHA-256 ; la compatibilité avec les logiciels tiers varie et MD5 est le choix par défaut le plus sûr."},{"@type":"HowToStep","position":4,"text":"Test : ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/stream1\" — /stream1 est la haute qualité, /stream2 la basse qualité."},{"@type":"HowToStep","position":5,"text":"VIGI prend en charge les profils ONVIF S, T ET G, soit la couverture la plus large des gammes grand public et semi-pro. Le Profile G permet à un NVR ou un VMS d'interroger et de piloter les enregistrements de la caméra elle-même."},{"@type":"HowToStep","position":6,"text":"Avec le RTSP seul, sans ONVIF, les paramètres de la caméra ne peuvent pas être modifiés : utilisez l'ONVIF si vous avez besoin de contrôler la configuration."},{"@type":"HowToStep","position":7,"text":"Certains firmwares VIGI dérivés de Dahua n'ont aucun menu ONVIF User. Sur ceux-là, c'est le compte admin web qui est utilisé directement."}]}</script>
 <script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
 if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="25774F3B33B5F05448AE809F3C4D613A">
-<title>URL RTSP Wansview et configuration sur Android, sans cloud | Guides ProSight</title>
-<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras Wansview, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<title>URL RTSP Wansview et configuration Android</title>
+<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras Wansview, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <link rel="canonical" href="https://guides.dimitec.ca/fr/wansview/">
 <link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/wansview/">
 <link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/wansview/">
@@ -20,15 +20,19 @@
 <link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/wansview/">
 <link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/wansview/">
 <link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/wansview/">
-<meta property="og:title" content="URL RTSP Wansview et configuration sur Android, sans cloud | Guides ProSight">
-<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras Wansview, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<meta property="og:title" content="URL RTSP Wansview et configuration Android">
+<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras Wansview, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <meta property="og:url" content="https://guides.dimitec.ca/fr/wansview/">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://guides.dimitec.ca/img/prosight-share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="fr">
 <link rel="icon" href="/img/prosight-icon.png">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras Wansview sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras Wansview, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Vérifiez la gamme. Les caméras filaires de la série NCM disposent d'une véritable interface web avec des pages de réglages RTSP et ONVIF. Les séries grand public W et Q vendues via l'application Wansview Cloud sont souvent livrées avec le RTSP désactivé ou absent, et l'interface web nécessaire pour l'activer n'est accessible que sur certains firmwares."},{"@type":"HowToStep","position":2,"text":"Accédez à l'interface web de la caméra à son adresse DHCP et connectez-vous en admin (mot de passe admin ou vide en réglages d'usine)."},{"@type":"HowToStep","position":3,"text":"Ouvrez les pages RTSP Setting et ONVIF Setting et activez les deux."},{"@type":"HowToStep","position":4,"text":"Testez dans cet ordre (Wansview a livré le même numéro de modèle sur des puces différentes, donc le chemin varie) : /live/ch0 (principal) et /live/ch1 (secondaire), puis /11 et /12, puis /ucast/11."},{"@type":"HowToStep","position":5,"text":"Test : ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/live/ch0\""}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras Wansview sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras Wansview, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Vérifiez la gamme. Les caméras filaires de la série NCM disposent d'une véritable interface web avec des pages de réglages RTSP et ONVIF. Les séries grand public W et Q vendues via l'application Wansview Cloud sont souvent livrées avec le RTSP désactivé ou absent, et l'interface web nécessaire pour l'activer n'est accessible que sur certains firmwares."},{"@type":"HowToStep","position":2,"text":"Accédez à l'interface web de la caméra à son adresse DHCP et connectez-vous en admin (mot de passe admin ou vide en réglages d'usine)."},{"@type":"HowToStep","position":3,"text":"Ouvrez les pages RTSP Setting et ONVIF Setting et activez les deux."},{"@type":"HowToStep","position":4,"text":"Testez dans cet ordre (Wansview a livré le même numéro de modèle sur des puces différentes, donc le chemin varie) : /live/ch0 (principal) et /live/ch1 (secondaire), puis /11 et /12, puis /ucast/11."},{"@type":"HowToStep","position":5,"text":"Test : ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/live/ch0\""}]}</script>
 <script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
 if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;

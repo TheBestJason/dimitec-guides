@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="25774F3B33B5F05448AE809F3C4D613A">
-<title>URL RTSP Zosi et configuration sur Android, sans cloud | Guides ProSight</title>
-<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras Zosi, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<title>URL RTSP Zosi et configuration Android</title>
+<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras Zosi, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <link rel="canonical" href="https://guides.dimitec.ca/fr/zosi/">
 <link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/zosi/">
 <link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/zosi/">
@@ -20,15 +20,19 @@
 <link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/zosi/">
 <link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/zosi/">
 <link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/zosi/">
-<meta property="og:title" content="URL RTSP Zosi et configuration sur Android, sans cloud | Guides ProSight">
-<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras Zosi, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<meta property="og:title" content="URL RTSP Zosi et configuration Android">
+<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras Zosi, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <meta property="og:url" content="https://guides.dimitec.ca/fr/zosi/">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://guides.dimitec.ca/img/prosight-share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="fr">
 <link rel="icon" href="/img/prosight-icon.png">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras Zosi sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras Zosi, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Trouvez la caméra avec l'utilitaire Zosi Tool V2 : ces caméras sont livrées en DHCP, sans IP par défaut fixe."},{"@type":"HowToStep","position":2,"text":"Connectez-vous et définissez un mot de passe. Les identifiants d'usine sont admin avec un mot de passe vide, ou admin/123456 selon la génération."},{"@type":"HowToStep","position":3,"text":"Déterminez si votre appareil est la variante Wi-Fi ou PoE. Tout le secret de Zosi est là : les deux utilisent des chemins RTSP complètement différents, et le même numéro de modèle est vendu sous les deux formes."},{"@type":"HowToStep","position":4,"text":"Caméras Wi-Fi autonomes : principal /video1, secondaire /video2."},{"@type":"HowToStep","position":5,"text":"Caméras PoE : principal /ucast/11, secondaire /ucast/12."},{"@type":"HowToStep","position":6,"text":"Testez les deux : ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/video1\" puis \"rtsp://admin:PASS@IP:554/ucast/11\""},{"@type":"HowToStep","position":7,"text":"Si aucun ne fonctionne, l'appareil tourne probablement sous firmware Xiongmai : essayez la procédure de la plateforme XM, avec l'ONVIF sur le port 8899 et le chemin /user=...stream=0.sdp?."},{"@type":"HowToStep","position":8,"text":"La liste de modèles documentée par Zosi s'entend en connexion FILAIRE. Les variantes sur batterie et Wi-Fi uniquement portant le même numéro de modèle en sont exclues."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras Zosi sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras Zosi, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Trouvez la caméra avec l'utilitaire Zosi Tool V2 : ces caméras sont livrées en DHCP, sans IP par défaut fixe."},{"@type":"HowToStep","position":2,"text":"Connectez-vous et définissez un mot de passe. Les identifiants d'usine sont admin avec un mot de passe vide, ou admin/123456 selon la génération."},{"@type":"HowToStep","position":3,"text":"Déterminez si votre appareil est la variante Wi-Fi ou PoE. Tout le secret de Zosi est là : les deux utilisent des chemins RTSP complètement différents, et le même numéro de modèle est vendu sous les deux formes."},{"@type":"HowToStep","position":4,"text":"Caméras Wi-Fi autonomes : principal /video1, secondaire /video2."},{"@type":"HowToStep","position":5,"text":"Caméras PoE : principal /ucast/11, secondaire /ucast/12."},{"@type":"HowToStep","position":6,"text":"Testez les deux : ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/video1\" puis \"rtsp://admin:PASS@IP:554/ucast/11\""},{"@type":"HowToStep","position":7,"text":"Si aucun ne fonctionne, l'appareil tourne probablement sous firmware Xiongmai : essayez la procédure de la plateforme XM, avec l'ONVIF sur le port 8899 et le chemin /user=...stream=0.sdp?."},{"@type":"HowToStep","position":8,"text":"La liste de modèles documentée par Zosi s'entend en connexion FILAIRE. Les variantes sur batterie et Wi-Fi uniquement portant le même numéro de modèle en sont exclues."}]}</script>
 <script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
 if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;

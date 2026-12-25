@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="25774F3B33B5F05448AE809F3C4D613A">
-<title>URL RTSP Revotech et configuration sur Android, sans cloud | Guides ProSight</title>
-<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras Revotech, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<title>URL RTSP Revotech et configuration Android</title>
+<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras Revotech, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <link rel="canonical" href="https://guides.dimitec.ca/fr/revotech/">
 <link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/revotech/">
 <link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/revotech/">
@@ -20,15 +20,19 @@
 <link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/revotech/">
 <link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/revotech/">
 <link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/revotech/">
-<meta property="og:title" content="URL RTSP Revotech et configuration sur Android, sans cloud | Guides ProSight">
-<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras Revotech, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<meta property="og:title" content="URL RTSP Revotech et configuration Android">
+<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras Revotech, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <meta property="og:url" content="https://guides.dimitec.ca/fr/revotech/">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://guides.dimitec.ca/img/prosight-share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="fr">
 <link rel="icon" href="/img/prosight-icon.png">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras Revotech sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras Revotech, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Trouvez la caméra : souvent 192.168.1.168 si aucun serveur DHCP ne répond."},{"@type":"HowToStep","position":2,"text":"Connectez-vous en admin avec le mot de passe admin ou vide, puis changez-le."},{"@type":"HowToStep","position":3,"text":"Essayez le port 8554 avant de conclure que la caméra n'a pas de RTSP. C'est la particularité de Revotech, et la raison pour laquelle la plupart des gens abandonnent ces caméras."},{"@type":"HowToStep","position":4,"text":"Test : ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:8554/stream1\" — puis essayez /live0.264, /live1.264 et /profile0."},{"@type":"HowToStep","position":5,"text":"Elles sont en H.265 par défaut. Passez l'encodeur en H.264 dans l'interface web si votre client est ancien."},{"@type":"HowToStep","position":6,"text":"L'ONVIF est présent sur la plupart des modèles, mais se comporte de façon non standard sur certains. Utilisez la découverte ONVIF pour lire l'URI du flux plutôt que de la coder en dur."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras Revotech sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras Revotech, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Trouvez la caméra : souvent 192.168.1.168 si aucun serveur DHCP ne répond."},{"@type":"HowToStep","position":2,"text":"Connectez-vous en admin avec le mot de passe admin ou vide, puis changez-le."},{"@type":"HowToStep","position":3,"text":"Essayez le port 8554 avant de conclure que la caméra n'a pas de RTSP. C'est la particularité de Revotech, et la raison pour laquelle la plupart des gens abandonnent ces caméras."},{"@type":"HowToStep","position":4,"text":"Test : ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:8554/stream1\" — puis essayez /live0.264, /live1.264 et /profile0."},{"@type":"HowToStep","position":5,"text":"Elles sont en H.265 par défaut. Passez l'encodeur en H.264 dans l'interface web si votre client est ancien."},{"@type":"HowToStep","position":6,"text":"L'ONVIF est présent sur la plupart des modèles, mais se comporte de façon non standard sur certains. Utilisez la découverte ONVIF pour lire l'URI du flux plutôt que de la coder en dur."}]}</script>
 <script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
 if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;

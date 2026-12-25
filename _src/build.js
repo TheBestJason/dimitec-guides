@@ -87,7 +87,7 @@ const EN_UI = {
   ctaButton: 'Get it on Google Play',
   ctaSmall: 'Works on the same network as the cameras only (no remote viewing). Android 8.0 or later. An optional subscription, ProSight Plus, adds split and quad view, snapshots, recording and on-device person detection.',
   appEnglish: '',
-  pageTitle: '{brand} RTSP URL and Android setup, no cloud | ProSight guides',
+  pageTitle: '{brand} RTSP URL and Android setup, no cloud',
   pageDesc: 'How to switch on RTSP and ONVIF on {brand} cameras, the exact stream address and ports, and how to watch them on Android on your home network.',
   h1: 'How to view {brand} cameras on Android without the cloud',
   lede: '{brand} cameras run on the <strong>{platform}</strong> platform. This guide covers {applies}. Follow the steps to turn on the camera\'s local video stream, then add it to a viewer such as ProSight.',
@@ -105,14 +105,14 @@ const EN_UI = {
   onvifNote: 'Two-way talk and pan/tilt/zoom need ONVIF switched on as well as RTSP.',
   samePlatform: 'Same platform, same steps',
   lastChecked: 'Last checked {date}.',
-  cloudTitle: 'Ring, Arlo, Nest, Blink: can you view them over RTSP? | ProSight guides',
+  cloudTitle: 'Ring, Arlo, Nest, Blink: can you view them over RTSP?',
   cloudDesc: 'Which cloud cameras have no local RTSP or ONVIF stream, what community bridges exist, and why a local viewer cannot open them directly.',
   cloudEyebrow: 'Cloud-only cameras',
   cloudH1: 'Ring, Arlo, Nest, Blink and other cloud cameras: can you view them locally?',
   cloudLede: 'Short answer: not directly. These cameras send video to their maker\'s cloud and have no RTSP or ONVIF stream on your network, so ProSight and other local viewers can\'t open them on their own. Some have community bridges that republish the cloud stream locally. Those are unofficial and can stop working whenever the vendor changes something.',
   cloudByBrand: 'Brand by brand',
   cloudNote: 'If you run one of these bridges and it gives you a plain <code>rtsp://</code> address, you can try it in ProSight with <strong>Add by RTSP URL</strong>. We don\'t test or support bridges. If you\'re choosing a camera for local viewing, pick one with built-in RTSP/ONVIF: see the <a href="{home}">brand guides</a>.',
-  indexTitle: 'How to view your IP cameras on Android without the cloud: setup guides by brand',
+  indexTitle: 'View your IP cameras on Android without the cloud',
   indexDesc: 'Step-by-step RTSP and ONVIF setup for Reolink, Hikvision, Dahua, Amcrest, Swann, EZVIZ, Tapo, Lorex and more, with the exact stream address for each brand.',
   indexEyebrow: 'Camera setup guides',
   indexH1: 'Watch your IP cameras on Android, without the cloud',
@@ -228,6 +228,10 @@ ${alternates(slug)}
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:type" content="article">
+<meta property="og:image" content="${SITE}/img/prosight-share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="${LANGS[code].tag.replace('-', '_')}">
 <link rel="icon" href="/img/prosight-icon.png">
 <link rel="stylesheet" href="/site.css">
@@ -352,7 +356,9 @@ ${CLOUD.map(n => `<dt>${esc(n)}</dt><dd>${esc(L.cloud[n])}</dd>`).join('\n')}
 <p class="note">${fill(L.ui.cloudNote, { home: prefix(code) + '/' })}</p>
 ${cta(L, code, slug)}
 `;
-    write(code, slug, head(L, code, { title: L.ui.cloudTitle, desc: L.ui.cloudDesc, slug }) + body + foot(L, code, slug));
+    write(code, slug, head(L, code, { title: L.ui.cloudTitle, desc: L.ui.cloudDesc, slug, jsonld: {
+      '@context': 'https://schema.org', '@type': 'TechArticle', inLanguage: loc, headline: L.ui.cloudH1, description: L.ui.cloudDesc, dateModified: UPDATED,
+      url: pageUrl(code, slug), publisher: { '@type': 'Organization', name: 'Dimitec Technologies Inc.', url: 'https://www.dimitec.ca/' } } }) + body + foot(L, code, slug));
     sitemap.push(slug);
   }
 

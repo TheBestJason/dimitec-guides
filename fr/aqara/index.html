@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="25774F3B33B5F05448AE809F3C4D613A">
-<title>URL RTSP Aqara et configuration sur Android, sans cloud | Guides ProSight</title>
-<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras Aqara, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<title>URL RTSP Aqara et configuration Android</title>
+<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras Aqara, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <link rel="canonical" href="https://guides.dimitec.ca/fr/aqara/">
 <link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/aqara/">
 <link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/aqara/">
@@ -20,15 +20,19 @@
 <link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/aqara/">
 <link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/aqara/">
 <link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/aqara/">
-<meta property="og:title" content="URL RTSP Aqara et configuration sur Android, sans cloud | Guides ProSight">
-<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras Aqara, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<meta property="og:title" content="URL RTSP Aqara et configuration Android">
+<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras Aqara, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <meta property="og:url" content="https://guides.dimitec.ca/fr/aqara/">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://guides.dimitec.ca/img/prosight-share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="fr">
 <link rel="icon" href="/img/prosight-icon.png">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras Aqara sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras Aqara, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Vérifiez le modèle. Selon Aqara, le RTSP est standard sur les caméras récemment lancées, mais le matériel plus ancien ne peut pas le faire fonctionner de façon stable. Le G5 Pro est le modèle à utiliser ; les G3, G2H Pro et E1 ne le prennent pas en charge et ne le recevront pas."},{"@type":"HowToStep","position":2,"text":"Activez le RTSP depuis les paramètres de la caméra dans l'application Aqara Home. L'application génère pour vous un court couple nom d'utilisateur/mot de passe."},{"@type":"HowToStep","position":3,"text":"Notez le port non standard : le RTSP est sur 8554, et non 554."},{"@type":"HowToStep","position":4,"text":"Test : ffprobe -rtsp_transport tcp \"rtsp://user:pass@IP:8554/1080p\" — les points d'accès sont nommés selon la résolution : /1520p, /1080p et /360p."},{"@type":"HowToStep","position":5,"text":"L'ONVIF a été ajouté au G5 Pro dans un firmware ultérieur, apparemment sur le port 5000 avec les mêmes identifiants. Aqara ne le documente pas et aucun profil n'est indiqué : vérifiez avant de vous y fier."},{"@type":"HowToStep","position":6,"text":"Le G5 Pro n'a pas de PTZ, ce qui en fait le seul modèle Aqara adapté à un flux NVR 24/7, qu'il fournit en tant que caméra fixe."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras Aqara sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras Aqara, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Vérifiez le modèle. Selon Aqara, le RTSP est standard sur les caméras récemment lancées, mais le matériel plus ancien ne peut pas le faire fonctionner de façon stable. Le G5 Pro est le modèle à utiliser ; les G3, G2H Pro et E1 ne le prennent pas en charge et ne le recevront pas."},{"@type":"HowToStep","position":2,"text":"Activez le RTSP depuis les paramètres de la caméra dans l'application Aqara Home. L'application génère pour vous un court couple nom d'utilisateur/mot de passe."},{"@type":"HowToStep","position":3,"text":"Notez le port non standard : le RTSP est sur 8554, et non 554."},{"@type":"HowToStep","position":4,"text":"Test : ffprobe -rtsp_transport tcp \"rtsp://user:pass@IP:8554/1080p\" — les points d'accès sont nommés selon la résolution : /1520p, /1080p et /360p."},{"@type":"HowToStep","position":5,"text":"L'ONVIF a été ajouté au G5 Pro dans un firmware ultérieur, apparemment sur le port 5000 avec les mêmes identifiants. Aqara ne le documente pas et aucun profil n'est indiqué : vérifiez avant de vous y fier."},{"@type":"HowToStep","position":6,"text":"Le G5 Pro n'a pas de PTZ, ce qui en fait le seul modèle Aqara adapté à un flux NVR 24/7, qu'il fournit en tant que caméra fixe."}]}</script>
 <script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
 if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;

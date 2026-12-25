@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="msvalidate.01" content="25774F3B33B5F05448AE809F3C4D613A">
-<title>URL RTSP Foscam et configuration sur Android, sans cloud | Guides ProSight</title>
-<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras Foscam, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<title>URL RTSP Foscam et configuration Android</title>
+<meta name="description" content="Comment activer RTSP et ONVIF sur les caméras Foscam, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <link rel="canonical" href="https://guides.dimitec.ca/fr/foscam/">
 <link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/foscam/">
 <link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/foscam/">
@@ -20,15 +20,19 @@
 <link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/foscam/">
 <link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/foscam/">
 <link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/foscam/">
-<meta property="og:title" content="URL RTSP Foscam et configuration sur Android, sans cloud | Guides ProSight">
-<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras Foscam, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.">
+<meta property="og:title" content="URL RTSP Foscam et configuration Android">
+<meta property="og:description" content="Comment activer RTSP et ONVIF sur les caméras Foscam, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.">
 <meta property="og:url" content="https://guides.dimitec.ca/fr/foscam/">
 <meta property="og:type" content="article">
+<meta property="og:image" content="https://guides.dimitec.ca/img/prosight-share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:locale" content="fr">
 <link rel="icon" href="/img/prosight-icon.png">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras Foscam sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras Foscam, l'adresse de flux et les ports exacts, et comment les regarder sur Android sur votre réseau domestique.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Terminez la configuration initiale et définissez un mot de passe. Utilisez UNIQUEMENT des lettres et des chiffres, plus de 5 caractères : Foscam indique que les caractères spéciaux empêchent la connexion depuis un NVR ou un NAS."},{"@type":"HowToStep","position":2,"text":"Déterminez quel port RTSP utilise votre modèle. La plupart des modèles Foscam HD placent le RTSP sur le port 88, partagé avec le port HTTP. Les modèles suivants utilisent 554 à la place : C1, C1 Lite, C1 Lite V3, C1 V3, FI9816P, FI9816P V3, FI9800P, FI9800P V3, FI9803P V2, FI9803P V4, FI9821EP V2, FI9821P V3, FI9826P V3, FI9831P V3, FI9851P V3, FI9853EP V2."},{"@type":"HowToStep","position":3,"text":"Activez l'ONVIF si nécessaire. Sur les C1, FI9816P, FI9803P V2, C1 Lite et FI9800P, il doit être activé manuellement dans les paramètres de la caméra ; sur les autres modèles, il est activé."},{"@type":"HowToStep","position":4,"text":"Votre client ONVIF doit prendre en charge l'ONVIF 2.1 ou une version ultérieure."},{"@type":"HowToStep","position":5,"text":"Testez d'abord sur le port 88 : ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:88/videoMain\" — puis essayez 554 si la connexion est refusée."},{"@type":"HowToStep","position":6,"text":"Les chemins sont nommés, pas numérotés : /videoMain, /videoSub, et /audio pour l'audio seul."},{"@type":"HowToStep","position":7,"text":"Les anciennes Foscam de génération SD (série FI8xxx) n'ont ni RTSP ni ONVIF : elles fournissent du MJPEG en HTTP à l'adresse /videostream.cgi et nécessitent le protocole natif de Foscam."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fr","name":"Comment regarder vos caméras Foscam sur Android sans le cloud","description":"Comment activer RTSP et ONVIF sur les caméras Foscam, avec l'adresse de flux et les ports exacts, puis les regarder sur Android chez vous.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"Terminez la configuration initiale et définissez un mot de passe. Utilisez UNIQUEMENT des lettres et des chiffres, plus de 5 caractères : Foscam indique que les caractères spéciaux empêchent la connexion depuis un NVR ou un NAS."},{"@type":"HowToStep","position":2,"text":"Déterminez quel port RTSP utilise votre modèle. La plupart des modèles Foscam HD placent le RTSP sur le port 88, partagé avec le port HTTP. Les modèles suivants utilisent 554 à la place : C1, C1 Lite, C1 Lite V3, C1 V3, FI9816P, FI9816P V3, FI9800P, FI9800P V3, FI9803P V2, FI9803P V4, FI9821EP V2, FI9821P V3, FI9826P V3, FI9831P V3, FI9851P V3, FI9853EP V2."},{"@type":"HowToStep","position":3,"text":"Activez l'ONVIF si nécessaire. Sur les C1, FI9816P, FI9803P V2, C1 Lite et FI9800P, il doit être activé manuellement dans les paramètres de la caméra ; sur les autres modèles, il est activé."},{"@type":"HowToStep","position":4,"text":"Votre client ONVIF doit prendre en charge l'ONVIF 2.1 ou une version ultérieure."},{"@type":"HowToStep","position":5,"text":"Testez d'abord sur le port 88 : ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:88/videoMain\" — puis essayez 554 si la connexion est refusée."},{"@type":"HowToStep","position":6,"text":"Les chemins sont nommés, pas numérotés : /videoMain, /videoSub, et /audio pour l'audio seul."},{"@type":"HowToStep","position":7,"text":"Les anciennes Foscam de génération SD (série FI8xxx) n'ont ni RTSP ni ONVIF : elles fournissent du MJPEG en HTTP à l'adresse /videostream.cgi et nécessitent le protocole natif de Foscam."}]}</script>
 <script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
 d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
 if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;
