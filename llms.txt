@@ -35,4 +35,5 @@
 
 - [Camera model lookup (19,169 models)](https://thebestjason.github.io/camera-lookup/): find which platform a camera model runs on
 - [ProSight app](https://prosight.dimitec.ca/): watch up to eight RTSP/ONVIF cameras on Android, free and without ads
+- [ProSight for Windows (beta)](https://prosight.dimitec.ca/windows/): record RTSP/ONVIF cameras to a PC's own disk, with people and vehicle detection on the PC; test version, installer not signed yet
 - [ProSight FAQ](https://prosight.dimitec.ca/faq/)

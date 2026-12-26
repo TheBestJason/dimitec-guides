@@ -86,6 +86,10 @@ const EN_UI = {
   ctaBody: '<strong>ProSight: IP Camera Viewer</strong> is a free, ad-free Android app that shows up to eight RTSP/ONVIF cameras on your home network, with sound, two-way talk, PTZ and motion alerts. Video goes straight from camera to phone.',
   ctaButton: 'Get it on Google Play',
   ctaSmall: 'Works on the same network as the cameras only (no remote viewing). Android 8.0 or later. An optional subscription, ProSight Plus, adds split and quad view, snapshots, recording and on-device person detection.',
+  pcHeading: 'Record it on a Windows PC (beta)',
+  pcBody: 'ProSight for Windows records RTSP and ONVIF cameras to your own disk and finds the moments with people and vehicles in them. The recordings and the detection stay on your PC.',
+  pcBeta: 'This is a test version, in English. So far it has mostly been tested with simulated cameras, so expect rough edges with real ones. Windows warns about an unknown publisher because the installer is not signed yet.',
+  pcLink: 'About ProSight for Windows',
   appEnglish: '',
   pageTitle: '{brand} RTSP URL and Android setup, no cloud',
   pageDesc: 'How to switch on RTSP and ONVIF on {brand} cameras, the exact stream address and ports, and how to watch them on Android on your home network.',
@@ -261,6 +265,12 @@ function foot(L, code, slug) {
 </html>
 `;
 }
+// The PC program is a beta: say so, and link its page, never the installer.
+const pc = (L, code) => `<h2>${esc(L.ui.pcHeading)}</h2>
+<p>${esc(L.ui.pcBody)}</p>
+<p class="small">${esc(L.ui.pcBeta)}</p>
+<p><a href="https://prosight.dimitec.ca${prefix(code)}/windows/">${esc(L.ui.pcLink)}</a></p>`;
+
 const cta = (L, code, campaign) => `<aside class="cta">
   <p>${L.ui.ctaBody}</p>
   <p><a class="btn" href="${play(code, campaign)}">${esc(L.ui.ctaButton)}</a></p>
@@ -328,6 +338,8 @@ ${L.app[p.slug] ? `<p class="note"><strong>${esc(fill(L.ui.appTip, { brand }))}<
 
 ${cta(L, code, p.slug)}
 
+${pc(L, code)}
+
 ${sameProc.length ? `<h2>${esc(L.ui.samePlatform)}</h2><ul>${sameProc.map(x => `<li><a href="${prefix(code)}/${x.slug}/">${esc(brandName(L, x))}</a></li>`).join('')}</ul>` : ''}
 <p class="small">${esc(fill(L.ui.lastChecked, { date: UPDATED }))}</p>
 `;
@@ -376,6 +388,8 @@ ${Object.entries(groups).map(([g, ps]) => `<section><h2>${esc(g)}</h2><ul>${ps.m
 <section><h2>${esc(L.ui.indexCloudGroup)}</h2><ul><li><a href="${prefix(code)}/cloud-cameras/">${esc(L.ui.indexCloudLink)}</a></li></ul></section>
 </div>
 ${cta(L, code, 'index')}
+
+${pc(L, code)}
 `;
     write(code, '', head(L, code, { title: L.ui.indexTitle, desc: L.ui.indexDesc, slug: '', jsonld: { '@context': 'https://schema.org', '@type': 'WebSite', inLanguage: loc, name: L.ui.siteName, url: pageUrl(code, '') } }) + body + foot(L, code, ''));
   }
