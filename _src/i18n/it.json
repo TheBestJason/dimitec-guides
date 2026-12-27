@@ -12,7 +12,7 @@
     "ctaSmall": "Funziona solo sulla stessa rete delle telecamere (nessuna visione da remoto). Android 8.0 o successivo. Un abbonamento facoltativo, ProSight Plus, aggiunge la vista divisa e a quattro riquadri, istantanee, registrazione e rilevamento delle persone sul dispositivo.",
     "pcHeading": "Registrare su un PC Windows (beta)",
     "pcBody": "ProSight per Windows registra telecamere RTSP e ONVIF sul tuo disco e trova i momenti con persone e veicoli. Le registrazioni e il riconoscimento restano sul tuo PC.",
-    "pcBeta": "È una versione di prova, in inglese. Finora è stata provata soprattutto con telecamere simulate, quindi con quelle vere può avere difetti. Windows segnala un editore sconosciuto, perché il programma di installazione non è ancora firmato.",
+    "pcBeta": "È una versione di prova, in inglese, cinese semplificato e persiano. Finora è stata provata soprattutto con telecamere simulate, quindi con quelle vere può avere difetti. Windows segnala un editore sconosciuto, perché il programma di installazione non è ancora firmato.",
     "pcLink": "Scopri ProSight per Windows",
     "appEnglish": "I menu dell'app sono in inglese.",
     "pageTitle": "URL RTSP {brand} e configurazione su Android",

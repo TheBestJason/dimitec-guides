@@ -12,7 +12,7 @@
     "ctaSmall": "Yalnızca kameralarla aynı ağdayken çalışır (uzaktan izleme yoktur). Android 8.0 veya üzeri. İsteğe bağlı abonelik ProSight Plus; bölünmüş ve dörtlü görünüm, anlık görüntü, kayıt ve cihaz üzerinde kişi algılama ekler.",
     "pcHeading": "Windows bilgisayarda kaydetme (beta)",
     "pcBody": "Windows için ProSight, RTSP ve ONVIF kameraları kendi diskinize kaydeder ve kişi ve araç görülen anları bulur. Kayıtlar ve tanıma bilgisayarınızda kalır.",
-    "pcBeta": "Bu, İngilizce bir deneme sürümüdür. Şimdiye kadar daha çok simüle edilmiş kameralarla denendi; gerçek kameralarla pürüzler çıkabilir. Kurulum dosyası henüz imzalı olmadığı için Windows bilinmeyen yayımcı uyarısı gösterir.",
+    "pcBeta": "Bu bir deneme sürümüdür; İngilizce, Basitleştirilmiş Çince ve Farsça kullanılabilir. Şimdiye kadar daha çok simüle edilmiş kameralarla denendi; gerçek kameralarla pürüzler çıkabilir. Kurulum dosyası henüz imzalı olmadığı için Windows bilinmeyen yayımcı uyarısı gösterir.",
     "pcLink": "Windows için ProSight hakkında",
     "appEnglish": "Uygulamanın menüleri İngilizcedir.",
     "pageTitle": "{brand} RTSP URL'si ve Android kurulumu",

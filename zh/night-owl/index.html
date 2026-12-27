@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/zh/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight摄像头设置指南</a>
   <nav aria-label="Site"><a href="/zh/">全部品牌</a><a href="https://thebestjason.github.io/camera-lookup/">型号查询</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 简体中文</summary><ul><li><a href="/night-owl/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/night-owl/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/night-owl/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/night-owl/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/night-owl/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/night-owl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/night-owl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/night-owl/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/night-owl/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/night-owl/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/night-owl/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/night-owl/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/night-owl/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li><li><a href="/fa/night-owl/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">雄迈（Xiongmai）/ XMEye平台</p>
+<h1>怎样不用云端，在安卓上查看Night Owl摄像头</h1>
+<p class="lede">Night Owl摄像头使用<strong>Xiongmai / XMEye</strong>平台。本指南适用于：Hiseeu、ANRAN（旧款AR-*型号）、Techage、Escam、许多Zosi，以及部分Night Owl和Defender设备。可通过XMEye或iCSee应用，或开放的34567端口辨认。请按步骤打开摄像头的本地视频流，再把它添加到ProSight之类的查看应用里。</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">雄迈（Xiongmai）/ XMEye平台</p>
-<h1>怎样不用云端，在安卓上查看Night Owl摄像头</h1>
-<p class="lede">Night Owl摄像头使用<strong>Xiongmai / XMEye</strong>平台。本指南适用于：Hiseeu、ANRAN（旧款AR-*型号）、Techage、Escam、许多Zosi，以及部分Night Owl和Defender设备。可通过XMEye或iCSee应用，或开放的34567端口辨认。请按步骤打开摄像头的本地视频流，再把它添加到ProSight之类的查看应用里。</p>
+<!--title was here-->
 
 <section class="facts">
   <h2>速查</h2>
@@ -99,7 +104,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>在Windows电脑上录像（测试版）</h2>
 <p>ProSight Windows版把RTSP和ONVIF摄像头的画面录到您自己的硬盘上，并找出有人和车辆出现的时刻。录像和识别都留在您的电脑上。</p>
-<p class="small">这是测试版本，界面为英文。目前主要用模拟摄像头测试过，接真实摄像头时可能会遇到问题。安装程序还没有签名，所以Windows会提示“未知发布者”。</p>
+<p class="small">这是测试版本，界面支持英文、简体中文和波斯文。目前主要用模拟摄像头测试过，接真实摄像头时可能会遇到问题。安装程序还没有签名，所以Windows会提示“未知发布者”。</p>
 <p><a href="https://prosight.dimitec.ca/zh/windows/">了解ProSight Windows版</a></p>
 
 <h2>相同平台，相同步骤</h2><ul><li><a href="/zh/xmeye-icsee/">XMEye / iCSee</a></li></ul>

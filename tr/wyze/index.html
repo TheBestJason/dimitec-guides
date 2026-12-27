@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/tr/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight kamera rehberleri</a>
   <nav aria-label="Site"><a href="/tr/">Tüm markalar</a><a href="https://thebestjason.github.io/camera-lookup/">Model arama</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 Türkçe</summary><ul><li><a href="/wyze/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/wyze/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/wyze/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/wyze/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/wyze/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/wyze/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/wyze/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/wyze/" hreflang="tr" lang="tr" data-lang="tr" aria-current="true">Türkçe</a></li><li><a href="/ja/wyze/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/wyze/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/wyze/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/wyze/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/wyze/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/wyze/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">Wyze</p>
+<h1>Wyze kameraları bulut olmadan Android'de nasıl izlenir</h1>
+<p class="lede">Wyze kameraları şu platformu kullanır: <strong>Wyze</strong>. Bu rehber şunları kapsar: Kullanımdan kaldırılmış firmware ile Wyze Cam v2, v3 ve Pan v1; diğer tüm modeller docker-wyze-bridge ile. Kameranın yerel video akışını açmak için adımları izleyin, ardından kamerayı ProSight gibi bir görüntüleyiciye ekleyin.</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">Wyze</p>
-<h1>Wyze kameraları bulut olmadan Android'de nasıl izlenir</h1>
-<p class="lede">Wyze kameraları şu platformu kullanır: <strong>Wyze</strong>. Bu rehber şunları kapsar: Kullanımdan kaldırılmış firmware ile Wyze Cam v2, v3 ve Pan v1; diğer tüm modeller docker-wyze-bridge ile. Kameranın yerel video akışını açmak için adımları izleyin, ardından kamerayı ProSight gibi bir görüntüleyiciye ekleyin.</p>
+<!--title was here-->
 
 <section class="facts">
   <h2>Hızlı başvuru</h2>
@@ -97,7 +102,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>Windows bilgisayarda kaydetme (beta)</h2>
 <p>Windows için ProSight, RTSP ve ONVIF kameraları kendi diskinize kaydeder ve kişi ve araç görülen anları bulur. Kayıtlar ve tanıma bilgisayarınızda kalır.</p>
-<p class="small">Bu, İngilizce bir deneme sürümüdür. Şimdiye kadar daha çok simüle edilmiş kameralarla denendi; gerçek kameralarla pürüzler çıkabilir. Kurulum dosyası henüz imzalı olmadığı için Windows bilinmeyen yayımcı uyarısı gösterir.</p>
+<p class="small">Bu bir deneme sürümüdür; İngilizce, Basitleştirilmiş Çince ve Farsça kullanılabilir. Şimdiye kadar daha çok simüle edilmiş kameralarla denendi; gerçek kameralarla pürüzler çıkabilir. Kurulum dosyası henüz imzalı olmadığı için Windows bilinmeyen yayımcı uyarısı gösterir.</p>
 <p><a href="https://prosight.dimitec.ca/tr/windows/">Windows için ProSight hakkında</a></p>
 
 

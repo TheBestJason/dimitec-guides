@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/de/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight-Kameraanleitungen</a>
   <nav aria-label="Site"><a href="/de/">Alle Marken</a><a href="https://thebestjason.github.io/camera-lookup/">Modellsuche</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 Deutsch</summary><ul><li><a href="/anpviz/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/anpviz/" hreflang="de" lang="de" data-lang="de" aria-current="true">Deutsch</a></li><li><a href="/fr/anpviz/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/anpviz/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/anpviz/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/anpviz/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/anpviz/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/anpviz/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/anpviz/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/anpviz/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/anpviz/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/anpviz/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/anpviz/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/anpviz/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">Hikvision-Plattform</p>
+<h1>Anpviz-Kameras unter Android ansehen – ohne Cloud</h1>
+<p class="lede">Anpviz-Kameras laufen auf der Plattform <strong>Hikvision</strong>. Diese Anleitung gilt für Hikvision, Annke, HiLook, HiWatch, Anpviz und Hikvision-OEM-Geräte anderer Marken (erkennbar am Pfad /Streaming/Channels/ oder an der Standard-IP 192.0.0.64 / 192.168.1.64). Folge den Schritten, um den lokalen Videostream der Kamera einzuschalten, und füge sie dann in einem Viewer wie ProSight hinzu.</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">Hikvision-Plattform</p>
-<h1>Anpviz-Kameras unter Android ansehen – ohne Cloud</h1>
-<p class="lede">Anpviz-Kameras laufen auf der Plattform <strong>Hikvision</strong>. Diese Anleitung gilt für Hikvision, Annke, HiLook, HiWatch, Anpviz und Hikvision-OEM-Geräte anderer Marken (erkennbar am Pfad /Streaming/Channels/ oder an der Standard-IP 192.0.0.64 / 192.168.1.64). Folge den Schritten, um den lokalen Videostream der Kamera einzuschalten, und füge sie dann in einem Viewer wie ProSight hinzu.</p>
+<!--title was here-->
 
 <section class="facts">
   <h2>Kurzübersicht</h2>
@@ -99,7 +104,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>Auf einem Windows-PC aufzeichnen (Beta)</h2>
 <p>ProSight für Windows zeichnet RTSP- und ONVIF-Kameras auf deine eigene Festplatte auf und findet die Momente mit Personen und Fahrzeugen. Aufnahmen und Erkennung bleiben auf deinem PC.</p>
-<p class="small">Dies ist eine Testversion auf Englisch. Bisher wurde sie vor allem mit simulierten Kameras getestet; mit echten kann es noch haken. Windows warnt vor einem unbekannten Herausgeber, weil das Installationsprogramm noch nicht signiert ist.</p>
+<p class="small">Dies ist eine Testversion auf Englisch, vereinfachtem Chinesisch und Persisch. Bisher wurde sie vor allem mit simulierten Kameras getestet; mit echten kann es noch haken. Windows warnt vor einem unbekannten Herausgeber, weil das Installationsprogramm noch nicht signiert ist.</p>
 <p><a href="https://prosight.dimitec.ca/de/windows/">Mehr über ProSight für Windows</a></p>
 
 <h2>Gleiche Plattform, gleiche Schritte</h2><ul><li><a href="/de/hikvision/">Hikvision</a></li><li><a href="/de/annke/">Annke</a></li><li><a href="/de/hilook-hiwatch/">HiLook und HiWatch</a></li></ul>

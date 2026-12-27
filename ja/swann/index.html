@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/ja/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight カメラガイド</a>
   <nav aria-label="Site"><a href="/ja/">すべてのブランド</a><a href="https://thebestjason.github.io/camera-lookup/">型番検索</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 日本語</summary><ul><li><a href="/swann/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/swann/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/swann/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/swann/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/swann/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/swann/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/swann/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/swann/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/swann/" hreflang="ja" lang="ja" data-lang="ja" aria-current="true">日本語</a></li><li><a href="/ko/swann/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/swann/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/swann/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/swann/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/swann/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">Swann</p>
+<h1>Swann カメラをクラウドなしで Android で見る方法</h1>
+<p class="lede">Swann カメラは <strong>Swann</strong> プラットフォームで動作しています。このガイドの対象は Swann の DVR、NVR、PoE カメラ。アプリ専用の SWIFI-* シリーズは対象外です です。手順に従ってカメラのローカル映像ストリームを有効にし、ProSight などのビューアに追加してください。</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">Swann</p>
-<h1>Swann カメラをクラウドなしで Android で見る方法</h1>
-<p class="lede">Swann カメラは <strong>Swann</strong> プラットフォームで動作しています。このガイドの対象は Swann の DVR、NVR、PoE カメラ。アプリ専用の SWIFI-* シリーズは対象外です です。手順に従ってカメラのローカル映像ストリームを有効にし、ProSight などのビューアに追加してください。</p>
+<!--title was here-->
 
 <section class="facts">
   <h2>早見表</h2>
@@ -95,7 +100,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>Windows PCに録画する（ベータ版）</h2>
 <p>Windows版 ProSightは、RTSP・ONVIFカメラの映像をご自身のディスクに録画し、人や車両が映った場面を見つけます。録画も検出も、PCの中で完結します。</p>
-<p class="small">これはテスト版で、画面表示は英語です。これまでは主に模擬カメラで試験しており、実際のカメラでは不具合が出ることがあります。インストーラーにまだ署名がないため、Windowsに「不明な発行元」の警告が表示されます。</p>
+<p class="small">これはテスト版で、画面表示は英語、簡体字中国語、ペルシア語です。これまでは主に模擬カメラで試験しており、実際のカメラでは不具合が出ることがあります。インストーラーにまだ署名がないため、Windowsに「不明な発行元」の警告が表示されます。</p>
 <p><a href="https://prosight.dimitec.ca/ja/windows/">Windows版 ProSightについて</a></p>
 
 

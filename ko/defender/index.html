@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/ko/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight 카메라 가이드</a>
   <nav aria-label="Site"><a href="/ko/">모든 브랜드</a><a href="https://thebestjason.github.io/camera-lookup/">모델 검색</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 한국어</summary><ul><li><a href="/defender/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/defender/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/defender/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/defender/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/defender/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/defender/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/defender/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/defender/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/defender/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/defender/" hreflang="ko" lang="ko" data-lang="ko" aria-current="true">한국어</a></li><li><a href="/id/defender/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/defender/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/defender/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/defender/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">알 수 없는 플랫폼 — 검색 우선</p>
+<h1>클라우드 없이 Android에서 Defender 카메라를 보는 방법</h1>
+<p class="lede">Defender 카메라는 <strong>Unknown platform — discovery-first</strong> 플랫폼에서 동작합니다. 이 가이드의 대상: 플랫폼을 식별할 수 없는 모든 카메라, 그리고 이 문서에서 자료가 부족하다고 표시된 모든 브랜드. 아래 단계에 따라 카메라의 로컬 영상 스트림을 켠 다음 ProSight 같은 뷰어에 추가하세요.</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">알 수 없는 플랫폼 — 검색 우선</p>
-<h1>클라우드 없이 Android에서 Defender 카메라를 보는 방법</h1>
-<p class="lede">Defender 카메라는 <strong>Unknown platform — discovery-first</strong> 플랫폼에서 동작합니다. 이 가이드의 대상: 플랫폼을 식별할 수 없는 모든 카메라, 그리고 이 문서에서 자료가 부족하다고 표시된 모든 브랜드. 아래 단계에 따라 카메라의 로컬 영상 스트림을 켠 다음 ProSight 같은 뷰어에 추가하세요.</p>
+<!--title was here-->
 
 <section class="facts">
   <h2>빠른 참조</h2>
@@ -99,7 +104,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>Windows PC에 녹화하기(베타)</h2>
 <p>Windows용 ProSight는 RTSP·ONVIF 카메라를 내 디스크에 녹화하고, 사람과 차량이 나온 순간을 찾아 줍니다. 녹화와 감지는 모두 내 PC 안에서 이루어집니다.</p>
-<p class="small">시험 버전이며 프로그램 언어는 영어입니다. 지금까지는 주로 가상 카메라로 시험했기 때문에 실제 카메라에서는 문제가 있을 수 있습니다. 설치 파일에 아직 서명이 없어 Windows가 알 수 없는 게시자라고 경고합니다.</p>
+<p class="small">시험 버전이며 프로그램 언어는 영어, 중국어 간체, 페르시아어입니다. 지금까지는 주로 가상 카메라로 시험했기 때문에 실제 카메라에서는 문제가 있을 수 있습니다. 설치 파일에 아직 서명이 없어 Windows가 알 수 없는 게시자라고 경고합니다.</p>
 <p><a href="https://prosight.dimitec.ca/ko/windows/">Windows용 ProSight 알아보기</a></p>
 
 

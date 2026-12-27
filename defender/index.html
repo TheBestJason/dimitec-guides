@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight camera guides</a>
   <nav aria-label="Site"><a href="/">All brands</a><a href="https://thebestjason.github.io/camera-lookup/">Model lookup</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 English</summary><ul><li><a href="/defender/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="/de/defender/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/defender/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/defender/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/defender/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/defender/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/defender/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/defender/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/defender/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/defender/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/defender/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/defender/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/defender/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/defender/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">Unknown platform — discovery-first</p>
+<h1>How to view Defender cameras on Android without the cloud</h1>
+<p class="lede">Defender cameras run on the <strong>Unknown platform — discovery-first</strong> platform. This guide covers Any camera whose platform you cannot identify, and every brand in this document marked as thinly documented. Follow the steps to turn on the camera's local video stream, then add it to a viewer such as ProSight.</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">Unknown platform — discovery-first</p>
-<h1>How to view Defender cameras on Android without the cloud</h1>
-<p class="lede">Defender cameras run on the <strong>Unknown platform — discovery-first</strong> platform. This guide covers Any camera whose platform you cannot identify, and every brand in this document marked as thinly documented. Follow the steps to turn on the camera's local video stream, then add it to a viewer such as ProSight.</p>
+<!--title was here-->
 
 <section class="facts">
   <h2>Quick reference</h2>
@@ -99,7 +104,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>Record it on a Windows PC (beta)</h2>
 <p>ProSight for Windows records RTSP and ONVIF cameras to your own disk and finds the moments with people and vehicles in them. The recordings and the detection stay on your PC.</p>
-<p class="small">This is a test version, in English. So far it has mostly been tested with simulated cameras, so expect rough edges with real ones. Windows warns about an unknown publisher because the installer is not signed yet.</p>
+<p class="small">This is a test version, in English, Simplified Chinese and Persian. So far it has mostly been tested with simulated cameras, so expect rough edges with real ones. Windows warns about an unknown publisher because the installer is not signed yet.</p>
 <p><a href="https://prosight.dimitec.ca/windows/">About ProSight for Windows</a></p>
 
 

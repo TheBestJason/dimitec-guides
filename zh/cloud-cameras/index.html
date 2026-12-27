@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/zh/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight摄像头设置指南</a>
   <nav aria-label="Site"><a href="/zh/">全部品牌</a><a href="https://thebestjason.github.io/camera-lookup/">型号查询</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 简体中文</summary><ul><li><a href="/cloud-cameras/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/cloud-cameras/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/cloud-cameras/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/cloud-cameras/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/cloud-cameras/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/cloud-cameras/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/cloud-cameras/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/cloud-cameras/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/cloud-cameras/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/cloud-cameras/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/cloud-cameras/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/cloud-cameras/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/cloud-cameras/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li><li><a href="/fa/cloud-cameras/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">只走云端的摄像头</p>
+<h1>Ring、Arlo、Nest、Blink等云摄像头：能在本地查看吗？</h1>
+<p class="lede">简单说：不能直接查看。这些摄像头把视频发送到厂商的云端，在您的网络里没有RTSP或ONVIF视频流，所以ProSight和其他本地查看应用无法单独打开它们。其中一些有社区开发的桥接工具，可以把云端视频流在本地重新发布。这些工具不是官方的，厂商一有改动就可能失效。</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">只走云端的摄像头</p>
-<h1>Ring、Arlo、Nest、Blink等云摄像头：能在本地查看吗？</h1>
-<p class="lede">简单说：不能直接查看。这些摄像头把视频发送到厂商的云端，在您的网络里没有RTSP或ONVIF视频流，所以ProSight和其他本地查看应用无法单独打开它们。其中一些有社区开发的桥接工具，可以把云端视频流在本地重新发布。这些工具不是官方的，厂商一有改动就可能失效。</p>
+<!--title was here-->
 <section class="facts"><h2>按品牌查看</h2><dl>
 <dt>Ring</dt><dd>rtsp://&lt;ring-mqtt-host&gt;/&lt;camera_id&gt;_live</dd>
 <dt>Arlo</dt><dd>通过arlo-cam-api（假基站）</dd>

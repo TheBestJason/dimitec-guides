@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-phone">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/nl/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight-camerahandleidingen</a>
   <nav aria-label="Site"><a href="/nl/">Alle merken</a><a href="https://thebestjason.github.io/camera-lookup/">Modelzoeker</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 Nederlands</summary><ul><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/" hreflang="nl" lang="nl" data-lang="nl" aria-current="true">Nederlands</a></li><li><a href="/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">Handleidingen voor camera-installatie</p>
+<h1>Bekijk je IP-camera's op Android, zonder cloud</h1>
+<p class="lede">De meeste beveiligingscamera's voor thuis kunnen via RTSP en ONVIF beeld rechtstreeks over je eigen netwerk naar je telefoon streamen, maar die instelling is vaak verstopt of uitgeschakeld. Kies je merk voor de exacte stappen, poorten en het streamadres.</p><!--/title--></div><img class="house" src="/img/dusk/phone.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">Handleidingen voor camera-installatie</p>
-<h1>Bekijk je IP-camera's op Android, zonder cloud</h1>
-<p class="lede">De meeste beveiligingscamera's voor thuis kunnen via RTSP en ONVIF beeld rechtstreeks over je eigen netwerk naar je telefoon streamen, maar die instelling is vaak verstopt of uitgeschakeld. Kies je merk voor de exacte stappen, poorten en het streamadres.</p>
+<!--title was here-->
 <p class="small">Veel merken zijn omgedoopte versies van een handvol platforms, daarom zijn de merken gegroepeerd per platform waarop ze draaien. Twijfel je? Zoek je modelnummer op in de <a href="https://thebestjason.github.io/camera-lookup/">Camera Model Lookup</a> (19.169 modellen).</p>
 <div class="grid">
 <section><h2>Reolink</h2><ul><li><a href="/nl/reolink/">Reolink</a></li></ul></section>
@@ -86,7 +91,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>Opnemen op een Windows-pc (bèta)</h2>
 <p>ProSight voor Windows neemt RTSP- en ONVIF-camera’s op je eigen schijf op en vindt de momenten met personen en voertuigen. De opnamen en de herkenning blijven op je pc.</p>
-<p class="small">Dit is een testversie in het Engels. Tot nu toe is die vooral getest met gesimuleerde camera’s, dus met echte kan er nog iets haperen. Windows waarschuwt voor een onbekende uitgever, omdat het installatieprogramma nog niet is ondertekend.</p>
+<p class="small">Dit is een testversie in het Engels, vereenvoudigd Chinees en Perzisch. Tot nu toe is die vooral getest met gesimuleerde camera’s, dus met echte kan er nog iets haperen. Windows waarschuwt voor een onbekende uitgever, omdat het installatieprogramma nog niet is ondertekend.</p>
 <p><a href="https://prosight.dimitec.ca/nl/windows/">Meer over ProSight voor Windows</a></p>
 </main>
 <footer><div class="wrap">

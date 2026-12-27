@@ -92,7 +92,7 @@ const EN_UI = {
   ctaSmall: 'Works on the same network as the cameras only (no remote viewing). Android 8.0 or later. An optional subscription, ProSight Plus, adds split and quad view, snapshots, recording and on-device person detection.',
   pcHeading: 'Record it on a Windows PC (beta)',
   pcBody: 'ProSight for Windows records RTSP and ONVIF cameras to your own disk and finds the moments with people and vehicles in them. The recordings and the detection stay on your PC.',
-  pcBeta: 'This is a test version, in English. So far it has mostly been tested with simulated cameras, so expect rough edges with real ones. Windows warns about an unknown publisher because the installer is not signed yet.',
+  pcBeta: 'This is a test version, in English, Simplified Chinese and Persian. So far it has mostly been tested with simulated cameras, so expect rough edges with real ones. Windows warns about an unknown publisher because the installer is not signed yet.',
   pcLink: 'About ProSight for Windows',
   appEnglish: '',
   pageTitle: '{brand} RTSP URL and Android setup, no cloud',

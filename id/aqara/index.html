@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/id/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> Panduan kamera ProSight</a>
   <nav aria-label="Site"><a href="/id/">Semua merek</a><a href="https://thebestjason.github.io/camera-lookup/">Cari model</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 Bahasa Indonesia</summary><ul><li><a href="/aqara/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/aqara/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/aqara/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/aqara/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/aqara/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/aqara/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/aqara/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/aqara/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/aqara/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/aqara/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/aqara/" hreflang="id" lang="id" data-lang="id" aria-current="true">Bahasa Indonesia</a></li><li><a href="/pt-br/aqara/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/aqara/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/aqara/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">Aqara</p>
+<h1>Cara melihat kamera Aqara di Android tanpa cloud</h1>
+<p class="lede">Kamera Aqara berjalan di platform <strong>Aqara</strong>. Panduan ini mencakup Camera Hub G5 Pro (CH-C03E, CH-C03D, CH-C07E, CH-C07D) dan yang lebih baru. G3, G2H Pro, dan Camera E1 tidak punya RTSP. Ikuti langkah-langkahnya untuk menyalakan stream video lokal kamera, lalu tambahkan ke penampil seperti ProSight.</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">Aqara</p>
-<h1>Cara melihat kamera Aqara di Android tanpa cloud</h1>
-<p class="lede">Kamera Aqara berjalan di platform <strong>Aqara</strong>. Panduan ini mencakup Camera Hub G5 Pro (CH-C03E, CH-C03D, CH-C07E, CH-C07D) dan yang lebih baru. G3, G2H Pro, dan Camera E1 tidak punya RTSP. Ikuti langkah-langkahnya untuk menyalakan stream video lokal kamera, lalu tambahkan ke penampil seperti ProSight.</p>
+<!--title was here-->
 
 <section class="facts">
   <h2>Referensi cepat</h2>
@@ -95,7 +100,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>Merekam di PC Windows (beta)</h2>
 <p>ProSight untuk Windows merekam kamera RTSP dan ONVIF ke disk Anda sendiri dan menemukan momen yang memuat orang dan kendaraan. Rekaman dan pengenalan tetap berada di PC Anda.</p>
-<p class="small">Ini versi uji coba berbahasa Inggris. Sejauh ini sebagian besar diuji dengan kamera simulasi, jadi mungkin masih ada kendala dengan kamera sungguhan. Windows memperingatkan tentang penerbit yang tidak dikenal karena penginstal belum ditandatangani.</p>
+<p class="small">Ini versi uji coba dalam bahasa Inggris, Tionghoa Sederhana, dan Persia. Sejauh ini sebagian besar diuji dengan kamera simulasi, jadi mungkin masih ada kendala dengan kamera sungguhan. Windows memperingatkan tentang penerbit yang tidak dikenal karena penginstal belum ditandatangani.</p>
 <p><a href="https://prosight.dimitec.ca/id/windows/">Tentang ProSight untuk Windows</a></p>
 
 

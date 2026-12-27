@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/it/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> Guide alle telecamere ProSight</a>
   <nav aria-label="Site"><a href="/it/">Tutte le marche</a><a href="https://thebestjason.github.io/camera-lookup/">Ricerca modello</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 Italiano</summary><ul><li><a href="/dahua/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/dahua/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/dahua/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/dahua/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/dahua/" hreflang="it" lang="it" data-lang="it" aria-current="true">Italiano</a></li><li><a href="/nl/dahua/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/dahua/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/dahua/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/dahua/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/dahua/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/dahua/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/dahua/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/dahua/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/dahua/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">Piattaforma Dahua</p>
+<h1>Come vedere le telecamere Dahua su Android senza il cloud</h1>
+<p class="lede">Le telecamere Dahua si basano sulla piattaforma <strong>Dahua</strong>. Questa guida riguarda: Dahua, Amcrest, Lorex (prima del 2023), Imou, diverse generazioni di Honeywell e Night Owl, Defender IP4MCB1 (riconoscibili dal percorso /cam/realmonitor o da un IP predefinito 192.168.1.108). Segui i passaggi per attivare il flusso video locale della telecamera, poi aggiungila a un visualizzatore come ProSight.</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">Piattaforma Dahua</p>
-<h1>Come vedere le telecamere Dahua su Android senza il cloud</h1>
-<p class="lede">Le telecamere Dahua si basano sulla piattaforma <strong>Dahua</strong>. Questa guida riguarda: Dahua, Amcrest, Lorex (prima del 2023), Imou, diverse generazioni di Honeywell e Night Owl, Defender IP4MCB1 (riconoscibili dal percorso /cam/realmonitor o da un IP predefinito 192.168.1.108). Segui i passaggi per attivare il flusso video locale della telecamera, poi aggiungila a un visualizzatore come ProSight.</p>
+<!--title was here-->
 
 <section class="facts">
   <h2>Riepilogo rapido</h2>
@@ -99,7 +104,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>Registrare su un PC Windows (beta)</h2>
 <p>ProSight per Windows registra telecamere RTSP e ONVIF sul tuo disco e trova i momenti con persone e veicoli. Le registrazioni e il riconoscimento restano sul tuo PC.</p>
-<p class="small">È una versione di prova, in inglese. Finora è stata provata soprattutto con telecamere simulate, quindi con quelle vere può avere difetti. Windows segnala un editore sconosciuto, perché il programma di installazione non è ancora firmato.</p>
+<p class="small">È una versione di prova, in inglese, cinese semplificato e persiano. Finora è stata provata soprattutto con telecamere simulate, quindi con quelle vere può avere difetti. Windows segnala un editore sconosciuto, perché il programma di installazione non è ancora firmato.</p>
 <p><a href="https://prosight.dimitec.ca/it/windows/">Scopri ProSight per Windows</a></p>
 
 <h2>Stessa piattaforma, stessi passaggi</h2><ul><li><a href="/it/amcrest/">Amcrest</a></li><li><a href="/it/lorex/">Lorex</a></li><li><a href="/it/imou/">Imou</a></li></ul>

@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/fr/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> Guides caméras ProSight</a>
   <nav aria-label="Site"><a href="/fr/">Toutes les marques</a><a href="https://thebestjason.github.io/camera-lookup/">Recherche de modèle</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 Français</summary><ul><li><a href="/swann/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/swann/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/swann/" hreflang="fr" lang="fr" data-lang="fr" aria-current="true">Français</a></li><li><a href="/es/swann/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/swann/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/swann/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/swann/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/swann/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/swann/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/swann/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/swann/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/swann/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/swann/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/swann/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">Swann</p>
+<h1>Comment regarder vos caméras Swann sur Android sans le cloud</h1>
+<p class="lede">Les caméras Swann reposent sur la plateforme <strong>Swann</strong>. Ce guide concerne : les DVR, NVR et caméras PoE Swann. PAS la gamme SWIFI-*, utilisable uniquement via l'application. Suivez les étapes pour activer le flux vidéo local de la caméra, puis ajoutez-la à une application de visionnage comme ProSight.</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">Swann</p>
-<h1>Comment regarder vos caméras Swann sur Android sans le cloud</h1>
-<p class="lede">Les caméras Swann reposent sur la plateforme <strong>Swann</strong>. Ce guide concerne : les DVR, NVR et caméras PoE Swann. PAS la gamme SWIFI-*, utilisable uniquement via l'application. Suivez les étapes pour activer le flux vidéo local de la caméra, puis ajoutez-la à une application de visionnage comme ProSight.</p>
+<!--title was here-->
 
 <section class="facts">
   <h2>Aide-mémoire</h2>
@@ -95,7 +100,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>Enregistrer sur un PC Windows (bêta)</h2>
 <p>ProSight pour Windows enregistre vos caméras RTSP et ONVIF sur votre propre disque et retrouve les moments où passent des personnes et des véhicules. Les enregistrements et la détection restent sur votre PC.</p>
-<p class="small">C’est une version de test, en anglais. Jusqu’ici, elle a surtout été essayée avec des caméras simulées : il peut rester des défauts avec les vraies. Windows signale un éditeur inconnu, car le programme d’installation n’est pas encore signé.</p>
+<p class="small">C’est une version de test, en anglais, chinois simplifié et persan. Jusqu’ici, elle a surtout été essayée avec des caméras simulées : il peut rester des défauts avec les vraies. Windows signale un éditeur inconnu, car le programme d’installation n’est pas encore signé.</p>
 <p><a href="https://prosight.dimitec.ca/fr/windows/">En savoir plus sur ProSight pour Windows</a></p>
 
 

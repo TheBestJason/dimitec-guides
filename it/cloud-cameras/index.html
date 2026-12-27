@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/it/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> Guide alle telecamere ProSight</a>
   <nav aria-label="Site"><a href="/it/">Tutte le marche</a><a href="https://thebestjason.github.io/camera-lookup/">Ricerca modello</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 Italiano</summary><ul><li><a href="/cloud-cameras/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/cloud-cameras/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/cloud-cameras/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/cloud-cameras/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/cloud-cameras/" hreflang="it" lang="it" data-lang="it" aria-current="true">Italiano</a></li><li><a href="/nl/cloud-cameras/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/cloud-cameras/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/cloud-cameras/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/cloud-cameras/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/cloud-cameras/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/cloud-cameras/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/cloud-cameras/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/cloud-cameras/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/cloud-cameras/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">Telecamere solo cloud</p>
+<h1>Ring, Arlo, Nest, Blink e altre telecamere cloud: si possono vedere in locale?</h1>
+<p class="lede">Risposta breve: non direttamente. Queste telecamere inviano il video al cloud del produttore e non hanno alcun flusso RTSP o ONVIF sulla tua rete, quindi ProSight e gli altri visualizzatori locali non possono aprirle da soli. Per alcune esistono bridge della community che ripubblicano in locale il flusso del cloud. Non sono ufficiali e possono smettere di funzionare ogni volta che il produttore cambia qualcosa.</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">Telecamere solo cloud</p>
-<h1>Ring, Arlo, Nest, Blink e altre telecamere cloud: si possono vedere in locale?</h1>
-<p class="lede">Risposta breve: non direttamente. Queste telecamere inviano il video al cloud del produttore e non hanno alcun flusso RTSP o ONVIF sulla tua rete, quindi ProSight e gli altri visualizzatori locali non possono aprirle da soli. Per alcune esistono bridge della community che ripubblicano in locale il flusso del cloud. Non sono ufficiali e possono smettere di funzionare ogni volta che il produttore cambia qualcosa.</p>
+<!--title was here-->
 <section class="facts"><h2>Marca per marca</h2><dl>
 <dt>Ring</dt><dd>rtsp://&lt;ring-mqtt-host&gt;/&lt;camera_id&gt;_live</dd>
 <dt>Arlo</dt><dd>tramite arlo-cam-api (base station finta)</dd>

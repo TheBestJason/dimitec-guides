@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-phone">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/zh/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight摄像头设置指南</a>
   <nav aria-label="Site"><a href="/zh/">全部品牌</a><a href="https://thebestjason.github.io/camera-lookup/">型号查询</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 简体中文</summary><ul><li><a href="/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li><li><a href="/fa/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">摄像头设置指南</p>
+<h1>不用云端，在安卓上观看您的IP摄像头</h1>
+<p class="lede">大多数家用监控摄像头都能通过RTSP和ONVIF，在您自己的网络里把视频直接传到手机，但这项设置往往藏得很深，或者是关闭的。请选择您的品牌，查看准确的步骤、端口和视频流地址。</p><!--/title--></div><img class="house" src="/img/dusk/phone.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">摄像头设置指南</p>
-<h1>不用云端，在安卓上观看您的IP摄像头</h1>
-<p class="lede">大多数家用监控摄像头都能通过RTSP和ONVIF，在您自己的网络里把视频直接传到手机，但这项设置往往藏得很深，或者是关闭的。请选择您的品牌，查看准确的步骤、端口和视频流地址。</p>
+<!--title was here-->
 <p class="small">许多品牌其实是少数几个平台的贴牌产品，所以这里按所用平台分组。不确定？请在<a href="https://thebestjason.github.io/camera-lookup/">摄像头型号查询</a>（19,169个型号）里查找您的型号。</p>
 <div class="grid">
 <section><h2>Reolink</h2><ul><li><a href="/zh/reolink/">Reolink</a></li></ul></section>
@@ -86,7 +91,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>在Windows电脑上录像（测试版）</h2>
 <p>ProSight Windows版把RTSP和ONVIF摄像头的画面录到您自己的硬盘上，并找出有人和车辆出现的时刻。录像和识别都留在您的电脑上。</p>
-<p class="small">这是测试版本，界面为英文。目前主要用模拟摄像头测试过，接真实摄像头时可能会遇到问题。安装程序还没有签名，所以Windows会提示“未知发布者”。</p>
+<p class="small">这是测试版本，界面支持英文、简体中文和波斯文。目前主要用模拟摄像头测试过，接真实摄像头时可能会遇到问题。安装程序还没有签名，所以Windows会提示“未知发布者”。</p>
 <p><a href="https://prosight.dimitec.ca/zh/windows/">了解ProSight Windows版</a></p>
 </main>
 <footer><div class="wrap">

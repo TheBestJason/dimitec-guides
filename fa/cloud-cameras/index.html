@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/fa/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> راهنمای دوربین <bdi dir="ltr">ProSight</bdi></a>
   <nav aria-label="Site"><a href="/fa/">همهٔ برندها</a><a href="https://thebestjason.github.io/camera-lookup/">جست‌وجوی مدل</a><a href="https://www.dimitec.ca"><bdi dir="ltr">Dimitec</bdi></a><details class="lang-menu"><summary aria-label="Language">🌐 فارسی</summary><ul><li><a href="/cloud-cameras/" hreflang="en" lang="en" data-lang="en"><bdi dir="ltr">English</bdi></a></li><li><a href="/de/cloud-cameras/" hreflang="de" lang="de" data-lang="de"><bdi dir="ltr">Deutsch</bdi></a></li><li><a href="/fr/cloud-cameras/" hreflang="fr" lang="fr" data-lang="fr"><bdi dir="ltr">Français</bdi></a></li><li><a href="/es/cloud-cameras/" hreflang="es" lang="es" data-lang="es"><bdi dir="ltr">Español</bdi></a></li><li><a href="/it/cloud-cameras/" hreflang="it" lang="it" data-lang="it"><bdi dir="ltr">Italiano</bdi></a></li><li><a href="/nl/cloud-cameras/" hreflang="nl" lang="nl" data-lang="nl"><bdi dir="ltr">Nederlands</bdi></a></li><li><a href="/pl/cloud-cameras/" hreflang="pl" lang="pl" data-lang="pl"><bdi dir="ltr">Polski</bdi></a></li><li><a href="/tr/cloud-cameras/" hreflang="tr" lang="tr" data-lang="tr"><bdi dir="ltr">Türkçe</bdi></a></li><li><a href="/ja/cloud-cameras/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/cloud-cameras/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/cloud-cameras/" hreflang="id" lang="id" data-lang="id"><bdi dir="ltr">Bahasa Indonesia</bdi></a></li><li><a href="/pt-br/cloud-cameras/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br"><bdi dir="ltr">Português (Brasil)</bdi></a></li><li><a href="/zh/cloud-cameras/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/cloud-cameras/" hreflang="fa" lang="fa" data-lang="fa" aria-current="true">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">دوربین‌های فقط ابری</p>
+<h1><bdi dir="ltr">Ring</bdi>، <bdi dir="ltr">Arlo</bdi>، <bdi dir="ltr">Nest</bdi>، <bdi dir="ltr">Blink</bdi> و دیگر دوربین‌های ابری: می‌شود آن‌ها را محلی دید؟</h1>
+<p class="lede">پاسخ کوتاه: مستقیم نه. این دوربین‌ها ویدئو را به فضای ابری سازنده می‌فرستند و در شبکهٔ شما استریم <bdi dir="ltr">RTSP</bdi> یا <bdi dir="ltr">ONVIF</bdi> ندارند، پس <bdi dir="ltr">ProSight</bdi> و نمایشگرهای محلی دیگر به‌تنهایی نمی‌توانند آن‌ها را باز کنند. برای بعضی از آن‌ها جامعهٔ کاربران پل‌هایی ساخته است که استریم ابری را در شبکهٔ محلی بازپخش می‌کنند. این پل‌ها غیررسمی‌اند و هر وقت سازنده چیزی را تغییر دهد ممکن است از کار بیفتند.</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">دوربین‌های فقط ابری</p>
-<h1><bdi dir="ltr">Ring</bdi>، <bdi dir="ltr">Arlo</bdi>، <bdi dir="ltr">Nest</bdi>، <bdi dir="ltr">Blink</bdi> و دیگر دوربین‌های ابری: می‌شود آن‌ها را محلی دید؟</h1>
-<p class="lede">پاسخ کوتاه: مستقیم نه. این دوربین‌ها ویدئو را به فضای ابری سازنده می‌فرستند و در شبکهٔ شما استریم <bdi dir="ltr">RTSP</bdi> یا <bdi dir="ltr">ONVIF</bdi> ندارند، پس <bdi dir="ltr">ProSight</bdi> و نمایشگرهای محلی دیگر به‌تنهایی نمی‌توانند آن‌ها را باز کنند. برای بعضی از آن‌ها جامعهٔ کاربران پل‌هایی ساخته است که استریم ابری را در شبکهٔ محلی بازپخش می‌کنند. این پل‌ها غیررسمی‌اند و هر وقت سازنده چیزی را تغییر دهد ممکن است از کار بیفتند.</p>
+<!--title was here-->
 <section class="facts"><h2>برند به برند</h2><dl>
 <dt><bdi dir="ltr">Ring</bdi></dt><dd><bdi dir="ltr">rtsp://&lt;ring-mqtt-host&gt;/&lt;camera_id&gt;_live</bdi></dd>
 <dt><bdi dir="ltr">Arlo</bdi></dt><dd>با <bdi dir="ltr">arlo-cam-api</bdi> (ایستگاه پایهٔ ساختگی)</dd>

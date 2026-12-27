@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight camera guides</a>
   <nav aria-label="Site"><a href="/">All brands</a><a href="https://thebestjason.github.io/camera-lookup/">Model lookup</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 English</summary><ul><li><a href="/hilook-hiwatch/" hreflang="en" lang="en" data-lang="en" aria-current="true">English</a></li><li><a href="/de/hilook-hiwatch/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/hilook-hiwatch/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/hilook-hiwatch/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/hilook-hiwatch/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/hilook-hiwatch/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/hilook-hiwatch/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/hilook-hiwatch/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/hilook-hiwatch/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/hilook-hiwatch/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/hilook-hiwatch/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/hilook-hiwatch/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/hilook-hiwatch/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/hilook-hiwatch/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">Hikvision platform</p>
+<h1>How to view HiLook and HiWatch cameras on Android without the cloud</h1>
+<p class="lede">HiLook and HiWatch cameras run on the <strong>Hikvision</strong> platform. This guide covers Hikvision, Annke, HiLook, HiWatch, Anpviz, and Hikvision-OEM units from other brands (identify by the /Streaming/Channels/ path or a 192.0.0.64 / 192.168.1.64 default IP). Follow the steps to turn on the camera's local video stream, then add it to a viewer such as ProSight.</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">Hikvision platform</p>
-<h1>How to view HiLook and HiWatch cameras on Android without the cloud</h1>
-<p class="lede">HiLook and HiWatch cameras run on the <strong>Hikvision</strong> platform. This guide covers Hikvision, Annke, HiLook, HiWatch, Anpviz, and Hikvision-OEM units from other brands (identify by the /Streaming/Channels/ path or a 192.0.0.64 / 192.168.1.64 default IP). Follow the steps to turn on the camera's local video stream, then add it to a viewer such as ProSight.</p>
+<!--title was here-->
 
 <section class="facts">
   <h2>Quick reference</h2>
@@ -99,7 +104,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>Record it on a Windows PC (beta)</h2>
 <p>ProSight for Windows records RTSP and ONVIF cameras to your own disk and finds the moments with people and vehicles in them. The recordings and the detection stay on your PC.</p>
-<p class="small">This is a test version, in English. So far it has mostly been tested with simulated cameras, so expect rough edges with real ones. Windows warns about an unknown publisher because the installer is not signed yet.</p>
+<p class="small">This is a test version, in English, Simplified Chinese and Persian. So far it has mostly been tested with simulated cameras, so expect rough edges with real ones. Windows warns about an unknown publisher because the installer is not signed yet.</p>
 <p><a href="https://prosight.dimitec.ca/windows/">About ProSight for Windows</a></p>
 
 <h2>Same platform, same steps</h2><ul><li><a href="/hikvision/">Hikvision</a></li><li><a href="/annke/">Annke</a></li><li><a href="/anpviz/">Anpviz</a></li></ul>

@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/es/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> Guías de cámaras de ProSight</a>
   <nav aria-label="Site"><a href="/es/">Todas las marcas</a><a href="https://thebestjason.github.io/camera-lookup/">Buscador de modelos</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 Español</summary><ul><li><a href="/amcrest/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/amcrest/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/amcrest/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/amcrest/" hreflang="es" lang="es" data-lang="es" aria-current="true">Español</a></li><li><a href="/it/amcrest/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/amcrest/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/amcrest/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/amcrest/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/amcrest/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/amcrest/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/amcrest/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/amcrest/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/amcrest/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/amcrest/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow">Plataforma Dahua</p>
+<h1>Cómo ver cámaras Amcrest en Android sin la nube</h1>
+<p class="lede">Las cámaras Amcrest funcionan con la plataforma <strong>Dahua</strong>. Esta guía cubre Dahua, Amcrest, Lorex (anteriores a 2023), Imou, varias generaciones de Honeywell y Night Owl, Defender IP4MCB1 (se reconocen por la ruta /cam/realmonitor o por una IP predeterminada 192.168.1.108). Sigue los pasos para activar el stream de video local de la cámara y luego agrégala a un visor como ProSight.</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow">Plataforma Dahua</p>
-<h1>Cómo ver cámaras Amcrest en Android sin la nube</h1>
-<p class="lede">Las cámaras Amcrest funcionan con la plataforma <strong>Dahua</strong>. Esta guía cubre Dahua, Amcrest, Lorex (anteriores a 2023), Imou, varias generaciones de Honeywell y Night Owl, Defender IP4MCB1 (se reconocen por la ruta /cam/realmonitor o por una IP predeterminada 192.168.1.108). Sigue los pasos para activar el stream de video local de la cámara y luego agrégala a un visor como ProSight.</p>
+<!--title was here-->
 
 <section class="facts">
   <h2>Referencia rápida</h2>
@@ -99,7 +104,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>Grabar en un PC con Windows (beta)</h2>
 <p>ProSight para Windows graba cámaras RTSP y ONVIF en tu propio disco y encuentra los momentos con personas y vehículos. Las grabaciones y la detección se quedan en tu PC.</p>
-<p class="small">Es una versión de prueba, en inglés. Hasta ahora se ha probado sobre todo con cámaras simuladas, así que puede haber fallos con las reales. Windows avisa de un editor desconocido, porque el instalador aún no está firmado.</p>
+<p class="small">Es una versión de prueba, en inglés, chino simplificado y persa. Hasta ahora se ha probado sobre todo con cámaras simuladas, así que puede haber fallos con las reales. Windows avisa de un editor desconocido, porque el instalador aún no está firmado.</p>
 <p><a href="https://prosight.dimitec.ca/es/windows/">Más sobre ProSight para Windows</a></p>
 
 <h2>Misma plataforma, mismos pasos</h2><ul><li><a href="/es/dahua/">Dahua</a></li><li><a href="/es/lorex/">Lorex</a></li><li><a href="/es/imou/">Imou</a></li></ul>

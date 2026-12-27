@@ -1,0 +1,154 @@
+/* The look of the Dimitec home page (a house at dusk) for every other page of our sites.
+   Loaded after site.css and guides.css or manual.css. The band at the top is put there by
+   tools/site/dress.js. Edit here and copy out with tools/site/sync-css.ps1. */
+:root { --fg: #17302b; --muted: #51655e; --soft: #eef5ef; --mint: #e3efe6; --line: #d5e2d9; --deep: #123d33; --lamp: #ffc25e; --accent: #b8430c; --radius: 18px; --wrap: 76rem; }
+@media (prefers-color-scheme: dark) { :root { --fg: #e8efe9; --bg: #0c1f1b; --soft: #122a25; --mint: #14332c; --line: #23443c; --accent: #ff9152; --accent-ink: #1b0d04; --muted: #a9bab3; } }
+html { scroll-behavior: smooth; }
+body { overflow-x: clip; font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif; }
+h1, h2, h3 { font-family: "Segoe UI Variable Display", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; font-weight: 750; text-wrap: balance; }
+:is(h1, h2, h3):is(:lang(zh), :lang(ja), :lang(ko), :lang(fa)) { font-family: inherit; letter-spacing: 0; }
+
+/* The band at the top: sky, stars, hills, and a house with the room the page is about */
+.dusk { position: relative; z-index: 5; color: #fff;
+  background: url(img/dusk/hills.svg) 0 calc(100% + 1px) / 100% clamp(5rem, 11vw, 10rem) no-repeat, url(img/dusk/stars.svg) top / max(100%, 70rem) auto no-repeat, linear-gradient(#0e3a35, #2c7062 74%, #dd9354 100%); background-color: #123d33; }
+.dusk .top { border: 0; }
+.dusk .brand { color: #fff; font-size: 1.2rem; font-weight: 750; letter-spacing: -.01em; }
+.dusk .brand svg { width: 34px; height: 34px; }
+.dusk .top nav > a, .dusk .lang-menu summary { color: #fff; }
+.dusk .top nav > a:hover, .dusk .top nav > a[aria-current], .dusk .lang-menu summary:hover { color: var(--lamp); }
+.dusk .lang-menu ul { max-height: min(70vh, 30rem); overflow: auto; z-index: 30; border-radius: 14px; border: 0; }
+.dusk .lang-menu ul a { color: #17302b; text-decoration: none; }
+.dusk .lang-menu ul a:hover { background: #e3efe6; }
+@media (prefers-color-scheme: dark) { .dusk .lang-menu ul { background: #122a25; } .dusk .lang-menu ul a { color: #e8efe9; } .dusk .lang-menu ul a:hover { background: #1c443a; } }
+.dusk a:focus-visible, .dusk summary:focus-visible { outline: 3px solid var(--lamp); outline-offset: 3px; }
+.dusk .first { display: grid; gap: 1rem 3rem; align-items: end; padding-top: clamp(1.2rem, 3vw, 2.6rem); }
+.dusk .say { padding-bottom: clamp(5rem, 9vw, 8rem); min-width: 0; }
+.dusk h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); line-height: 1.08; letter-spacing: -.028em; margin: 0 0 1rem; max-width: 20ch; overflow-wrap: break-word; }
+.dusk h1:is(:lang(zh), :lang(ja), :lang(ko)) { font-size: clamp(1.75rem, 3.5vw, 2.7rem); line-height: 1.32; letter-spacing: 0; max-width: 17em; }
+.dusk h1:lang(fa) { font-size: clamp(1.9rem, 3.9vw, 3rem); line-height: 1.45; letter-spacing: 0; max-width: 18em; }
+.dusk .lede, .dusk p { color: #e4f0ea; max-width: 38rem; }
+.dusk .lede { font-size: 1.15rem; margin: 0; }
+.dusk .eyebrow, .dusk .crumb, .dusk .crumb a { color: var(--lamp); font-size: .95rem; margin: 0 0 .5rem; font-weight: 650; }
+.dusk p a { color: #fff; font-weight: 650; text-underline-offset: .25em; }
+.dusk code { background: rgba(6, 30, 25, .5); border-color: transparent; color: #fff; }
+.dusk .house { display: none; }
+@media (min-width: 860px) { .dusk .first { grid-template-columns: minmax(0, 1fr) clamp(17rem, 29vw, 25rem); } .dusk .house { display: block; width: 100%; height: auto; margin-bottom: 1rem; } }
+
+/* The front page of an app: its own screen instead of the house */
+.dusk.front { background-size: 100% clamp(8rem, 17vw, 15rem), max(100%, 70rem) auto, auto; }
+.dusk .hero { padding: clamp(1.5rem, 4vw, 3.5rem) 0 clamp(3rem, 6vw, 5rem); }
+.dusk .hero h1 { font-size: clamp(2.2rem, 4.8vw, 3.9rem); line-height: 1.04; }
+.dusk .hero h1:is(:lang(zh), :lang(ja), :lang(ko)) { font-size: clamp(1.9rem, 3.7vw, 2.9rem); line-height: 1.32; }
+.dusk .hero h1:lang(fa) { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.45; }
+.dusk .hero .lede { margin-bottom: 1.5rem; }
+.dusk .hero figure img { border: 0; border-radius: 20px; box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .65), 0 0 0 7px #0a211c; }
+.dusk .hero figcaption { color: #e4f0ea; margin-top: 1.1rem; }
+.dusk .small { color: #e4f0ea; }
+.dusk .btn { background: var(--lamp); color: #2a1604; }
+@media (min-width: 900px) { .dusk .hero .wrap { grid-template-columns: 1fr 1.2fr; gap: 3.5rem; } }
+
+/* Buttons */
+.btn { border-radius: 999px; padding: .8rem 1.35rem; font-weight: 700; }
+.btn:hover { filter: brightness(1.06); }
+
+/* Sections. Everything starts at the same left edge as the name of the site. */
+section { border: 0; padding: clamp(2.8rem, 6vw, 5.2rem) 0; }
+main .wrap.narrow, main.wrap.narrow { max-width: var(--wrap); }
+main .wrap.narrow > *, main.wrap.narrow > * { max-width: 46rem; }
+main .wrap.narrow > :is(.wrapx, .grid, .shots, .two), main.wrap.narrow > .grid { max-width: none; }
+main > .wrap.narrow { padding-top: 2.5rem; padding-bottom: 4rem; }
+.front ~ main h2 { font-size: clamp(1.7rem, 3.6vw, 2.6rem); line-height: 1.12; letter-spacing: -.022em; margin-bottom: 1.2rem; max-width: 24ch; }
+.front ~ main h2:is(:lang(zh), :lang(ja), :lang(ko)) { font-size: clamp(1.5rem, 2.9vw, 2.1rem); line-height: 1.35; letter-spacing: 0; max-width: 22em; }
+.front ~ main h2:lang(fa) { font-size: clamp(1.6rem, 3.1vw, 2.3rem); line-height: 1.5; letter-spacing: 0; max-width: 22em; }
+.front ~ main section p, .front ~ main section li { font-size: 1.08rem; }
+.front ~ main section .small { font-size: .92rem; }
+
+.card { background: var(--mint); border: 0; border-radius: 22px; padding: 1.5rem 1.6rem 1.7rem; }
+.card h3 { font-size: 1.28rem; line-height: 1.25; letter-spacing: -.01em; margin-bottom: .5rem; }
+.card h3:is(:lang(zh), :lang(ja), :lang(ko), :lang(fa)) { letter-spacing: 0; font-size: 1.18rem; line-height: 1.5; }
+.front ~ main section .card p { font-size: 1rem; }
+.shot img { border: 0; border-radius: 16px; box-shadow: 0 18px 40px -18px rgba(5, 30, 24, .55); }
+
+/* Fields of colour on the front pages */
+#old-device, section:has(> .wrap > .shots), #privacy { --accent: #ffc25e; --muted: #c6dad1; --fg: #eef5f0; --line: #2f6555; color: #eef5f0; }
+#old-device { background: #0f332c; }
+section:has(> .wrap > .shots) { background: #1e5b4c; }
+#privacy { background: #12263a; --muted: #c4d3e2; }
+#privacy .notice { background: #1c3853; }
+#cameras { background: var(--lamp); --accent: #7c3105; --muted: #4a2a08; --fg: #2a1604; --line: #d99a35; color: #2a1604; }
+#cameras .brands { font-weight: 600; }
+#old-device > .wrap { position: relative; }
+@media (min-width: 1000px) {
+  #old-device > .wrap { min-height: 17rem; display: flex; flex-direction: column; justify-content: center; }
+  #old-device > .wrap::after { content: ""; position: absolute; inset-inline-end: 1.25rem; bottom: calc(-1 * clamp(2.8rem, 6vw, 5.2rem)); width: 24rem; height: 19.56rem; max-width: none; background: url(img/dusk/phone.svg) bottom / contain no-repeat; }
+  .is-baby #old-device > .wrap::after { background-image: url(img/dusk/baby.svg); }
+}
+ul.ticks li { padding-block: .5rem; margin: 0; border-bottom: 1px solid var(--line); padding-inline-start: 2rem; }
+ul.ticks li:last-child { border: 0; }
+
+/* Text pages */
+.notice, .note { border: 0; border-radius: var(--radius); background: var(--mint); padding: 1.1rem 1.4rem; position: relative; }
+.notice::before, .note::before { content: ""; display: block; width: 2.4rem; height: 4px; border-radius: 2px; background: #f26a21; margin-bottom: .7rem; }
+main > .wrap.narrow > h2 { font-size: 1.45rem; margin: 0 0 .5rem; padding-top: 1.6rem; border-top: 1px solid var(--line); }
+main > .wrap.narrow > h2 ~ p, main > .wrap.narrow > h2 ~ ul { margin-bottom: 1.6rem; }
+thead th { color: var(--fg); border-bottom: 2px solid var(--line); }
+.wrapx, .tw { border-radius: var(--radius); }
+main ol { list-style: none; padding: 0 !important; counter-reset: step; }
+main ol > li { counter-increment: step; position: relative; padding-inline-start: 3rem !important; min-height: 2.1rem; margin-block: .8rem !important; }
+main ol > li::before { content: counter(step); position: absolute; inset-inline-start: 0; top: -.05rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--lamp); color: #2a1604; font-weight: 750; font-size: .98rem; line-height: 2rem; text-align: center; }
+
+/* Camera guides */
+main.wrap.narrow { padding-top: 2.5rem; padding-bottom: 4rem; }
+.facts { background: var(--mint); border: 0; border-radius: 22px; padding: 1rem 1.6rem 1.5rem; }
+main.wrap.narrow > section.facts { padding-block: 1rem 1.5rem; }
+.facts code { background: var(--bg); }
+main > .cta { background: var(--deep); color: #eef5f0; border: 0; border-radius: 22px; padding: 1.7rem 1.8rem; --muted: #c6dad1; }
+main > .cta .btn { background: var(--lamp); color: #2a1604; }
+main > .cta a:not(.btn) { color: var(--lamp); }
+main.wrap > .grid { gap: 1rem; }
+main.wrap > .grid > section { background: var(--mint); border-radius: 18px; padding: 1.1rem 1.3rem 1.2rem; }
+main.wrap > .grid > section h2 { margin: 0 0 .4rem; font-size: 1.08rem; letter-spacing: 0; }
+main.wrap > .grid ul { list-style: none; padding: 0; }
+main.wrap > .grid a { font-weight: 600; }
+
+/* User manuals */
+.book { padding-top: 2.5rem; }
+.book aside li a[aria-current] { border-inline-start-color: #f26a21; }
+.manual .shot img { border: 0; border-radius: 14px; }
+.here { background: var(--mint); border: 0; border-radius: var(--radius); padding: 1.1rem 1.4rem; }
+.manual > section:first-child { padding-top: 2.5rem; }
+.chapters { gap: 1.25rem; }
+.chapters section { background: var(--mint); border-radius: 22px; padding: 1.4rem 1.6rem 1rem; }
+.chapters h2 { margin: 0 0 .7rem; font-size: 1.35rem; }
+.plus { background: var(--lamp); color: #2a1604; border: 0; font-weight: 700; }
+.pn a { background: var(--mint); border-radius: var(--radius); padding: .9rem 1.2rem; }
+.pn { border: 0; }
+
+footer { background: #123d33; color: #c6dad1; border: 0; padding: 2.5rem 0 3rem; }
+footer a { color: #fff; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .dusk { background: none; color: #000; } .dusk p, .dusk .lede { color: #333; } .dusk .house { display: none; } .dusk .say { padding: 0; } .notice, .note, .chapters section { background: none; border: 1px solid #ccc; } }
+/* A chapter of a manual: a lower band, the text is what counts */
+@media (min-width: 860px) { .dusk:has(+ .book) .first { grid-template-columns: minmax(0, 1fr) 17rem; padding-top: .5rem; } }
+.dusk:has(+ .book) .say { padding-bottom: clamp(4rem, 7vw, 6rem); }
+.dusk:has(+ .book) h1 { font-size: clamp(1.9rem, 3.8vw, 2.9rem); }
+/* Wide screens: the heading of a text section stands beside its text */
+@media (min-width: 1000px) {
+  .front ~ main section:not(#old-device) > .wrap.narrow { display: grid; grid-template-columns: minmax(0, 23rem) minmax(0, 1fr); column-gap: 4rem; }
+  .front ~ main section:not(#old-device) > .wrap.narrow > * { grid-column: 2; }
+  .front ~ main section:not(#old-device) > .wrap.narrow > h2 { grid-column: 1; grid-row: 1 / span 40; }
+  .front ~ main section > .wrap.narrow > p:first-of-type { margin-top: .4rem; }
+}
+.shots { gap: 2rem; align-items: center; }
+@media (min-width: 800px) { .shots { grid-template-columns: 1fr 1fr; } .shots:has(> :last-child:nth-child(3n)) { grid-template-columns: repeat(3, 1fr); } }
+.shots .shot img { max-height: 24rem; width: auto; max-width: 100%; }
+.say .hero, .say .hero .wrap { padding: 0; }
+.dusk:not(.front) + main > .wrap:not(.narrow) { padding-top: 2.5rem; padding-bottom: 4rem; }
+/* Phones: room above the name, and no stars between the words */
+@media (max-width: 700px) {
+  .dusk .top .wrap { padding-top: .7rem; }
+  .dusk, .dusk.front { background: url(img/dusk/hills.svg) 0 calc(100% + 1px) / 100% 5.5rem no-repeat, linear-gradient(#0e3a35, #2c7062 74%, #dd9354 100%); }
+  .dusk .say { padding-bottom: 7rem; }
+}
+main > .cta p:has(.btn), main > .cta > .btn { margin-block: 1rem; }

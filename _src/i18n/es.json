@@ -12,7 +12,7 @@
     "ctaSmall": "Solo funciona en la misma red que las cámaras (sin visualización remota). Android 8.0 o posterior. Una suscripción opcional, ProSight Plus, añade vista dividida y cuádruple, capturas, grabación y detección de personas en el propio dispositivo.",
     "pcHeading": "Grabar en un PC con Windows (beta)",
     "pcBody": "ProSight para Windows graba cámaras RTSP y ONVIF en tu propio disco y encuentra los momentos con personas y vehículos. Las grabaciones y la detección se quedan en tu PC.",
-    "pcBeta": "Es una versión de prueba, en inglés. Hasta ahora se ha probado sobre todo con cámaras simuladas, así que puede haber fallos con las reales. Windows avisa de un editor desconocido, porque el instalador aún no está firmado.",
+    "pcBeta": "Es una versión de prueba, en inglés, chino simplificado y persa. Hasta ahora se ha probado sobre todo con cámaras simuladas, así que puede haber fallos con las reales. Windows avisa de un editor desconocido, porque el instalador aún no está firmado.",
     "pcLink": "Más sobre ProSight para Windows",
     "appEnglish": "Los menús de la aplicación están en inglés.",
     "pageTitle": "URL RTSP de {brand} y configuración en Android",

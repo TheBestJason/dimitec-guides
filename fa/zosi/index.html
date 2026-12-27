@@ -45,17 +45,22 @@ if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
 for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>
+<meta name="theme-color" content="#0e3a35">
+<link rel="stylesheet" href="/dusk.css">
 </head>
-<body>
-<header class="top"><div class="wrap">
+<body class="is-door">
+<div class="dusk inner">
+<!--top--><header class="top"><div class="wrap">
   <a class="brand" href="/fa/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> راهنمای دوربین <bdi dir="ltr">ProSight</bdi></a>
   <nav aria-label="Site"><a href="/fa/">همهٔ برندها</a><a href="https://thebestjason.github.io/camera-lookup/">جست‌وجوی مدل</a><a href="https://www.dimitec.ca"><bdi dir="ltr">Dimitec</bdi></a><details class="lang-menu"><summary aria-label="Language">🌐 فارسی</summary><ul><li><a href="/zosi/" hreflang="en" lang="en" data-lang="en"><bdi dir="ltr">English</bdi></a></li><li><a href="/de/zosi/" hreflang="de" lang="de" data-lang="de"><bdi dir="ltr">Deutsch</bdi></a></li><li><a href="/fr/zosi/" hreflang="fr" lang="fr" data-lang="fr"><bdi dir="ltr">Français</bdi></a></li><li><a href="/es/zosi/" hreflang="es" lang="es" data-lang="es"><bdi dir="ltr">Español</bdi></a></li><li><a href="/it/zosi/" hreflang="it" lang="it" data-lang="it"><bdi dir="ltr">Italiano</bdi></a></li><li><a href="/nl/zosi/" hreflang="nl" lang="nl" data-lang="nl"><bdi dir="ltr">Nederlands</bdi></a></li><li><a href="/pl/zosi/" hreflang="pl" lang="pl" data-lang="pl"><bdi dir="ltr">Polski</bdi></a></li><li><a href="/tr/zosi/" hreflang="tr" lang="tr" data-lang="tr"><bdi dir="ltr">Türkçe</bdi></a></li><li><a href="/ja/zosi/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/zosi/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/zosi/" hreflang="id" lang="id" data-lang="id"><bdi dir="ltr">Bahasa Indonesia</bdi></a></li><li><a href="/pt-br/zosi/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br"><bdi dir="ltr">Português (Brasil)</bdi></a></li><li><a href="/zh/zosi/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/zosi/" hreflang="fa" lang="fa" data-lang="fa" aria-current="true">فارسی</a></li></ul></details></nav>
-</div></header>
+</div></header><!--/top-->
+<div class="wrap first"><div class="say"><!--title--><p class="eyebrow"><bdi dir="ltr">Zosi</bdi></p>
+<h1>چطور دوربین‌های <bdi dir="ltr">Zosi</bdi> را بدون فضای ابری در اندروید ببینیم</h1>
+<p class="lede">دوربین‌های <bdi dir="ltr">Zosi</bdi> روی پلتفرم <strong><bdi dir="ltr">Zosi</bdi></strong> کار می‌کنند. این راهنما این موارد را پوشش می‌دهد: دوربین‌ها و کیت‌های سری <bdi dir="ltr">C</bdi> و سری <bdi dir="ltr">ZG/ZND</bdi> از <bdi dir="ltr">Zosi</bdi>. مراحل را دنبال کنید تا استریم محلی ویدئوی دوربین روشن شود، سپس آن را به نمایشگری مانند <bdi dir="ltr">ProSight</bdi> اضافه کنید.</p><!--/title--></div><img class="house" src="/img/dusk/door.svg" width="400" height="326" alt=""></div>
+</div><!--/dusk-->
 <main class="wrap narrow">
 
-<p class="eyebrow"><bdi dir="ltr">Zosi</bdi></p>
-<h1>چطور دوربین‌های <bdi dir="ltr">Zosi</bdi> را بدون فضای ابری در اندروید ببینیم</h1>
-<p class="lede">دوربین‌های <bdi dir="ltr">Zosi</bdi> روی پلتفرم <strong><bdi dir="ltr">Zosi</bdi></strong> کار می‌کنند. این راهنما این موارد را پوشش می‌دهد: دوربین‌ها و کیت‌های سری <bdi dir="ltr">C</bdi> و سری <bdi dir="ltr">ZG/ZND</bdi> از <bdi dir="ltr">Zosi</bdi>. مراحل را دنبال کنید تا استریم محلی ویدئوی دوربین روشن شود، سپس آن را به نمایشگری مانند <bdi dir="ltr">ProSight</bdi> اضافه کنید.</p>
+<!--title was here-->
 
 <section class="facts">
   <h2>مرجع سریع</h2>
@@ -97,7 +102,7 @@ for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(
 
 <h2>ضبط روی کامپیوتر ویندوزی (بتا)</h2>
 <p><bdi dir="ltr">ProSight</bdi> برای ویندوز دوربین‌های <bdi dir="ltr">RTSP</bdi> و <bdi dir="ltr">ONVIF</bdi> را روی دیسک خودتان ضبط می‌کند و لحظه‌هایی را که انسان یا خودرو در آن‌هاست پیدا می‌کند. ضبط‌ها و تشخیص روی کامپیوتر شما می‌ماند.</p>
-<p class="small">این یک نسخهٔ آزمایشی به زبان انگلیسی است. تا امروز بیشتر با دوربین‌های شبیه‌سازی‌شده آزمایش شده، پس با دوربین‌های واقعی انتظار ایراد داشته باشید. ویندوز دربارهٔ ناشر ناشناس هشدار می‌دهد، چون فایل نصب هنوز امضا نشده است.</p>
+<p class="small">این یک نسخهٔ آزمایشی به زبان‌های انگلیسی، چینی ساده و فارسی است. تا امروز بیشتر با دوربین‌های شبیه‌سازی‌شده آزمایش شده، پس با دوربین‌های واقعی انتظار ایراد داشته باشید. ویندوز دربارهٔ ناشر ناشناس هشدار می‌دهد، چون فایل نصب هنوز امضا نشده است.</p>
 <p><a href="https://prosight.dimitec.ca/fa/windows/">دربارهٔ <bdi dir="ltr">ProSight</bdi> برای ویندوز</a></p>
 
 
