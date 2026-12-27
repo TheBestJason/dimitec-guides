@@ -13,25 +13,27 @@ code { font: .9em/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; backgro
 .facts dt { font-weight: 650; padding-top: .45rem; }
 .facts dd { margin: 0; padding-top: .45rem; }
 ul.plain { list-style: none; padding: 0; margin: 0 0 .3rem; }
-.steps li { margin: 0 0 .8rem; padding-left: .2rem; }
-.note { border-left: 4px solid var(--accent); padding: .6rem 1rem; background: var(--soft); border-radius: 0 10px 10px 0; }
+.steps li { margin: 0 0 .8rem; padding-inline-start: .2rem; }
+.note { border-inline-start: 4px solid var(--accent); padding: .6rem 1rem; background: var(--soft);
+        border-start-end-radius: 10px; border-end-end-radius: 10px; }
 .cta { margin: 2.5rem 0; padding: 1.25rem 1.4rem; border: 1px solid var(--line); border-radius: var(--radius); }
 .cta p { margin: .4rem 0; }
 .btn { display: inline-block; background: var(--accent); color: var(--accent-ink); text-decoration: none; font-weight: 650;
        padding: .65rem 1.1rem; border-radius: 10px; }
 .grid { display: grid; gap: .5rem 2rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
 .grid h2 { font-size: 1.05rem; margin: 1.4rem 0 .4rem; }
-.grid ul { margin: 0; padding-left: 1.1rem; }
+.grid ul { margin: 0; padding-inline-start: 1.1rem; }
 footer { border-top: 1px solid var(--line); padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
 footer .wrap > div { margin: .3rem 0; }
 .grid section { padding: 0; border: 0; margin: 0; background: none; }
 .langs { margin-bottom: .6rem; line-height: 1.9; }
-.lang-menu { position: relative; display: inline-block; margin-left: .9rem; }
+.lang-menu { position: relative; display: inline-block; margin-inline-start: .9rem; }
 .lang-menu summary { cursor: pointer; list-style: none; white-space: nowrap; }
 .lang-menu summary::-webkit-details-marker { display: none; }
-.lang-menu ul { position: absolute; right: 0; top: 1.8rem; z-index: 20; margin: 0; padding: .4rem 0; list-style: none;
+.lang-menu ul { position: absolute; inset-inline-end: 0; top: 1.8rem; z-index: 20; margin: 0; padding: .4rem 0; list-style: none;
   background: var(--bg, #fff); border: 1px solid rgba(127,127,127,.35); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.15); min-width: 12rem; }
 .lang-menu li a { display: block; padding: .3rem .9rem; margin: 0 !important; white-space: nowrap; }
 .lang-menu li a[aria-current] { font-weight: 700; }
 @media (prefers-color-scheme: dark) { .lang-menu ul { background: #1b1b1b; } }
-@media (max-width: 640px) { .lang-menu { margin-left: 0; } .lang-menu ul { right: auto; left: 0; } }
+/* On phones the list hangs from the header, so it stays inside the screen wherever the button lands. */
+@media (max-width: 640px) { .top { position: relative; } .lang-menu { position: static; margin-inline-start: 0; } .lang-menu ul { top: 100%; inset-inline-end: auto; inset-inline-start: 20px; } }

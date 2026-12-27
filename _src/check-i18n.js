@@ -10,7 +10,7 @@ const tokens = s => [
   ...(s.match(/\{\w+\}/g) || []),
   ...(s.match(/<\/?[a-z]+(?: [^>]*)?>/g) || []),
   ...(s.match(/&lt;|&gt;/g) || []),
-  ...(s.match(/(?:rtsps?|https?):\/\/[^\s"',;)、。）]+/g) || []),
+  ...(s.match(/(?:rtsps?|https?):\/\/[^\s"',;)、。），；：،؛]*/g) || []).map(x => x.replace(/(<\/\w+>).*/, '$1').replace(/\.$/, '')),
   ...(s.match(/ffprobe [^"“”]*["“][^"”]*["”]/g) || []).map(x => x.replace(/[“”]/g, '"')),
   ...(s.match(/(?<![\w/])\/[A-Za-z][\w./?=&-]*(?:_main|_sub|\.sdp|\/\d{3}|stream\d|video\d|live\/ch0|ch\d+\/\d)\b/g) || []),
   ...(s.match(/\b\d+(?:[.,]\d+)?\b/g) || []).map(n => n.replace(',', '.')),

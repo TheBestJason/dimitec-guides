@@ -1,6 +1,6 @@
 # Dimitec camera setup guides
 
-> Step-by-step guides for turning on RTSP and ONVIF on home and small-business IP cameras, with the exact RTSP stream addresses, ports and settings for each brand, so the camera can be watched over the local network without the maker's cloud. Available in 12 languages. Published by Dimitec Technologies Inc., Canada, makers of ProSight, a free ad-free Android viewer for RTSP/ONVIF cameras (https://prosight.dimitec.ca/).
+> Step-by-step guides for turning on RTSP and ONVIF on home and small-business IP cameras, with the exact RTSP stream addresses, ports and settings for each brand, so the camera can be watched over the local network without the maker's cloud. Available in 14 languages. Published by Dimitec Technologies Inc., Canada, makers of ProSight, a free ad-free Android viewer for RTSP/ONVIF cameras (https://prosight.dimitec.ca/).
 
 ## Guides by brand
 

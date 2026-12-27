@@ -1,0 +1,384 @@
+{
+  "ui": {
+    "siteName": "ProSight摄像头设置指南",
+    "navAll": "全部品牌",
+    "navLookup": "型号查询",
+    "footPress": "媒体资料",
+    "footPrivacy": "ProSight隐私政策",
+    "footSource": "步骤来自我们的<a href=\"{lookup}\">摄像头型号查询（Camera Model Lookup）</a>资料。固件更新会改变菜单，也可能在版本之间关闭某些协议，请以您手中的摄像头为准。品牌名称归各自所有者所有；本站与它们没有关联。",
+    "langLabel": "语言",
+    "ctaBody": "<strong>ProSight: IP Camera Viewer</strong>是一款免费、无广告的安卓应用，最多可显示家庭网络里的8个RTSP/ONVIF摄像头，支持声音、双向对讲、云台控制和移动侦测提醒。视频从摄像头直接传到手机。",
+    "ctaButton": "在Google Play上获取",
+    "ctaSmall": "只能在与摄像头相同的网络里使用（不支持远程查看）。需要安卓8.0或更高版本。可选订阅ProSight Plus会增加双画面和四画面、截图、录像，以及在手机上运行的人形侦测。",
+    "pcHeading": "在Windows电脑上录像（测试版）",
+    "pcBody": "ProSight Windows版把RTSP和ONVIF摄像头的画面录到您自己的硬盘上，并找出有人和车辆出现的时刻。录像和识别都留在您的电脑上。",
+    "pcBeta": "这是测试版本，界面为英文。目前主要用模拟摄像头测试过，接真实摄像头时可能会遇到问题。安装程序还没有签名，所以Windows会提示“未知发布者”。",
+    "pcLink": "了解ProSight Windows版",
+    "appEnglish": "应用的菜单为英文。",
+    "pageTitle": "{brand}的RTSP地址与安卓设置，不用云端",
+    "pageDesc": "怎样在{brand}摄像头上打开RTSP和ONVIF，准确的视频流地址和端口，以及怎样在家庭网络里用安卓手机观看。",
+    "h1": "怎样不用云端，在安卓上查看{brand}摄像头",
+    "lede": "{brand}摄像头使用<strong>{platform}</strong>平台。本指南适用于：{applies}。请按步骤打开摄像头的本地视频流，再把它添加到ProSight之类的查看应用里。",
+    "quickRef": "速查",
+    "streamAddress": "视频流地址",
+    "streamLegend": "&lt;u&gt;和&lt;p&gt;是摄像头的用户名和密码；&lt;ip&gt;是它在您网络里的地址。",
+    "ports": "端口",
+    "modelsInLookup": "型号查询收录的型号数",
+    "findModel": "查找您的具体型号",
+    "stepsHeading": "一步步设置摄像头",
+    "verify": "在电脑上检查（可选）：",
+    "addHeading": "添加到ProSight",
+    "add1": "确认手机和摄像头连接的是同一个Wi-Fi网络。",
+    "add2": "打开ProSight，进入<strong>Settings → Camera Pairing</strong>（设置 → 摄像头配对）。ProSight会在您的网络里搜索摄像头。",
+    "add3": "点按您的摄像头旁边的<strong>Pair</strong>（配对），用摄像头的用户名和密码登录。",
+    "add4": "如果没有找到，点按<strong>Add by RTSP URL</strong>（通过RTSP地址添加），填入上面的视频流地址，并换成您摄像头的IP地址、用户名和密码。在<strong>Manual setup (advanced)</strong>（手动设置，高级）里可以自己指定端口和路径。",
+    "appTip": "应用里关于{brand}的提示：",
+    "onvifNote": "双向对讲和云台控制除了RTSP，还需要打开ONVIF。",
+    "samePlatform": "相同平台，相同步骤",
+    "lastChecked": "最近核对日期：{date}。",
+    "cloudTitle": "Ring、Arlo、Nest、Blink能用RTSP看吗？",
+    "cloudDesc": "哪些云摄像头没有本地RTSP或ONVIF视频流，有哪些社区开发的桥接工具，以及为什么本地查看应用无法直接打开它们。",
+    "cloudEyebrow": "只走云端的摄像头",
+    "cloudH1": "Ring、Arlo、Nest、Blink等云摄像头：能在本地查看吗？",
+    "cloudLede": "简单说：不能直接查看。这些摄像头把视频发送到厂商的云端，在您的网络里没有RTSP或ONVIF视频流，所以ProSight和其他本地查看应用无法单独打开它们。其中一些有社区开发的桥接工具，可以把云端视频流在本地重新发布。这些工具不是官方的，厂商一有改动就可能失效。",
+    "cloudByBrand": "按品牌查看",
+    "cloudNote": "如果您正在运行这样的桥接工具，并且得到了普通的<code>rtsp://</code>地址，可以在ProSight里用<strong>Add by RTSP URL</strong>（通过RTSP地址添加）试试。我们不测试桥接工具，也不为它们提供支持。如果您要选购用于本地查看的摄像头，请选自带RTSP/ONVIF的型号：参见<a href=\"{home}\">品牌指南</a>。",
+    "indexTitle": "不用云端，在安卓上查看IP摄像头",
+    "indexDesc": "Reolink、海康威视、大华、Amcrest、Swann、萤石、Tapo、Lorex等品牌的RTSP和ONVIF设置步骤，附每个品牌准确的视频流地址。",
+    "indexEyebrow": "摄像头设置指南",
+    "indexH1": "不用云端，在安卓上观看您的IP摄像头",
+    "indexLede": "大多数家用监控摄像头都能通过RTSP和ONVIF，在您自己的网络里把视频直接传到手机，但这项设置往往藏得很深，或者是关闭的。请选择您的品牌，查看准确的步骤、端口和视频流地址。",
+    "indexSmall": "许多品牌其实是少数几个平台的贴牌产品，所以这里按所用平台分组。不确定？请在<a href=\"{lookup}\">摄像头型号查询</a>（{count}个型号）里查找您的型号。",
+    "indexCloudGroup": "只走云端的摄像头",
+    "indexCloudLink": "Ring、Arlo、Nest、Blink等"
+  },
+  "titles": {
+    "hilook-hiwatch": "HiLook和HiWatch",
+    "xmeye-icsee": "XMEye / iCSee",
+    "vstarcam-sricam": "VStarcam和Sricam",
+    "hikvision": "海康威视（Hikvision）",
+    "dahua": "大华（Dahua）",
+    "imou": "乐橙（Imou）",
+    "ezviz": "萤石（EZVIZ）",
+    "uniview": "宇视（Uniview）",
+    "tp-link-vigi": "TP-Link VIGI"
+  },
+  "app": {
+    "annke": "Annke是海康威视硬件的贴牌产品，所以通常可以使用海康威视的视频流路径。",
+    "imou": "密码是印在摄像头上的安全码，不是您的乐橙（Imou）账号密码。",
+    "tp-link-tapo": "Tapo摄像头需要在Tapo应用里另外创建一个摄像头账号；您的Tapo登录信息不能用。",
+    "wyze": "Wyze需要刷入可选的RTSP固件，用户名和密码由您自己设置。",
+    "eufy": "请在eufy Security应用里打开RTSP/NAS；应用会生成地址和专用的用户名、密码。地址没有可以推测的规律，而且所有eufy型号都不支持ONVIF。",
+    "defender": "大华平台。ONVIF用户与网页登录是两个不同的账号。"
+  },
+  "procs": {
+    "P-REOLINK": {
+      "name": "Reolink",
+      "applies": "Reolink的PoE摄像头、插电式Wi-Fi摄像头、NVR和Home Hub",
+      "ports": "ONVIF 8000（不是80）· RTSP 554 · HTTP 80",
+      "steps": [
+        "先确认型号是否支持。电池供电的型号（Argus、Altas、D340B）只能通过Reolink Home Hub提供视频流；4G/LTE系列（Go、TrackMix LTE、Duo 2 LTE）完全没有RTSP和ONVIF。",
+        "用Reolink Client的“Scan Device in LAN”（扫描局域网设备）找到摄像头。它没有固定的默认IP。",
+        "打开协议：在许多较新的固件里，它们默认是关闭的。在应用里：Device Settings → Network → Advanced。在Client或网页界面里：Device Settings → Network → Advanced → Server Settings。把RTSP和ONVIF都打开。",
+        "注意ONVIF端口是8000，不是80。把ONVIF客户端指向80端口，是Reolink最常见的配置错误。",
+        "密码只用字母和数字。Reolink自己的文档提醒，特殊字符会导致地址解析出错。",
+        "8MP及更高像素的型号，主码流是H.265，许多VMS和所有RTMP方式都处理不了。请把编码改为H.264，或者使用子码流。",
+        "测试：ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/h264Preview_01_main\"",
+        "有两种地址写法可用：/h264Preview_01_main （摄像头自己公布的写法，推荐）和较短的 /Preview_01_main 。通道号是两位数，从1开始；抓图CGI的通道号从0开始。",
+        "同时连接的视频流大约限制在2–4路，手机应用也算在内。请只让一个程序从摄像头取流，再用go2rtc或MediaMTX在本地转发，不要让多个客户端分别连接。",
+        "接在Home Hub或NVR后面的电池摄像头，大约5分钟后会断开，必须重新请求视频流。请把客户端的超时时间设为至少20秒。"
+      ]
+    },
+    "P-HIK": {
+      "name": "海康威视平台",
+      "applies": "海康威视（Hikvision）、Annke、HiLook、HiWatch、Anpviz，以及其他品牌的海康威视OEM设备（可通过/Streaming/Channels/路径，或默认IP 192.0.0.64 / 192.168.1.64辨认）",
+      "ports": "ONVIF 80 · RTSP 554 · SDK 8000（不是ONVIF）",
+      "steps": [
+        "激活摄像头。它出厂时没有密码，激活之前不会传输数据。请用浏览器打开它的IP，或用SADP工具找到它。密码必须为8–16个字符，至少包含两类字符。",
+        "先校准时间，再做其他事。Configuration → System → System Settings → Time Settings（配置 → 系统 → 系统设置 → 时间设置）。指定一个NTP服务器，并设好时区。时间不准会让ONVIF认证失败，而且错误提示会误导人。",
+        "启用ONVIF。Configuration → Network → Advanced Settings → Integration Protocol → 勾选Enable ONVIF。固件V5.5.0及更高版本默认是关闭的。",
+        "在同一页面上添加ONVIF用户：点按Add。这是与网页界面分开的另一套账号；对ONVIF来说，您的admin账号并不存在。用户名用onvif，Level设为Administrator，密码沿用激活时的密码。",
+        "把ONVIF认证的下拉菜单从Digest改为Digest&WS-UsernameToken，然后重启摄像头。不重启，更改就不会生效；大多数“ONVIF认证失败”的问题都是到这一步才解决的。",
+        "设置RTSP认证。System → Security → Authentication：RTSP Authentication = digest/basic，RTSP Digest Algorithm = MD5，WEB Digest Algorithm = MD5。较旧的客户端需要Basic；Network Optix 6.1及更高版本拒绝Basic，要求使用Digest。",
+        "关闭Smart编码。Configuration → Video/Audio → Video：把Video Encoding设为H.264（不要选H.264+或H.265+），Profile选High，码率不超过4096 kbps。带“+”的变体是私有格式，会让第三方解码器出错。",
+        "调试期间关闭登录锁定。Maintenance and Security → Security → Login Management → 取消勾选Enable Illegal Login Lock（旧界面：System → Security → Security Service）。几次登录失败后，它会把VMS的IP列入黑名单，造成“开始能用，后来就断了”的故障。",
+        "测试视频流：ffprobe -rtsp_transport tcp \"rtsp://onvif:PASS@IP:554/Streaming/Channels/101\"",
+        "通道ID的算法：（通道号 × 100）+ 码流号，其中1=主码流，2=子码流，3=第三码流。通道1的主码流 = 101。在有16路模拟输入的NVR上，数字通道从17开始，所以是1701。"
+      ]
+    },
+    "P-DAHUA": {
+      "name": "大华平台",
+      "applies": "大华（Dahua）、Amcrest、Lorex（2023年以前）、乐橙（Imou）、几代Honeywell和Night Owl产品、Defender IP4MCB1（可通过/cam/realmonitor路径，或默认IP 192.168.1.108辨认）",
+      "ports": "ONVIF 80 · RTSP 554 · SDK 37777（不是ONVIF）",
+      "steps": [
+        "首次登录时完成初始化向导。较新的固件要求必须创建密码并填写找回邮箱。默认IP是192.168.1.108。",
+        "在配置ONVIF之前，先到Setting → System → General → Date & Time设置NTP和正确的时区。",
+        "确认端口。Setting → Network → Port：HTTP 80，RTSP 554。ONVIF与HTTP共用端口，没有单独的ONVIF端口设置。",
+        "创建ONVIF用户。Setting → System → Account → ONVIF User → Add（较新的界面和Amcrest：Maintain → Account → ONVIF User → Add）。这是单独的账号列表。大华和Amcrest自己的建议是，让ONVIF的用户名和密码与网页登录完全相同。",
+        "较新的Amcrest固件会拒绝通过ONVIF使用admin账号。这时请创建一个用户名就叫onvif的用户，这是官方记载的变通办法。",
+        "把编码设为普通的H.264。Setting → Camera → Video：关闭Smart Codec，码率不超过4096 kbps。大华自己的维基说明，通过RTSP添加时，视频流必须是H.264，不能是H.265。",
+        "如果需要ONVIF，请不要启用HTTPS。在这个平台上，它经常导致ONVIF无法被发现和连接。",
+        "测试：ffprobe -rtsp_transport tcp \"rtsp://onvif:PASS@IP:554/cam/realmonitor?channel=1&subtype=0\"",
+        "注意编号：RTSP的channel=从1开始，而抓图CGI的channel=从0开始，默认为0。subtype 0=主码流，1=子码流，2=第三码流。",
+        "把用户名和密码写进地址时，密码里的特殊字符要用百分号编码：@写成%40，:写成%3A，/写成%2F。"
+      ]
+    },
+    "P-SWANN": {
+      "name": "Swann",
+      "applies": "Swann的DVR、NVR和PoE摄像头，不包括只能用应用的SWIFI-*系列。",
+      "ports": "",
+      "steps": [
+        "先弄清楚您的是哪一代产品。Swann目前的独立Wi-Fi系列（型号为SWIFI-*，由Swann Security应用管理）没有公开的RTSP或ONVIF支持，Swann也说明没有适用的电脑客户端。这条路走不通。",
+        "如果是DVR或NVR，请在本地登录。旧设备的用户名是admin，密码为空或12345；新设备会在设置向导里要求创建密码。",
+        "在录像机的网络设置里启用RTSP。另外还有一个单独的“verification”（验证）设置，会让用户名和密码变成可选项。所以，根据这个开关的状态，视频流可能不需要用户名和密码就能用，也可能完全拒绝用户名和密码。",
+        "测试：ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/ch01/0\" 。chNN是通道号，末尾的0是主码流，1是子码流。",
+        "如果失败，请检查您的录像机是不是贴牌产品。目前许多Swann NVR运行海康威视固件，使用 /Streaming/Channels/101 ；另一些来自大华，使用/chNN/0。由Reolink代工的Swann使用 /h264Preview_01_main 。",
+        "有些PoE摄像头（有记录的例子是SWNHD-865MSB）使用私有协议，在网络上根本不会正常出现。"
+      ]
+    },
+    "P-EZVIZ": {
+      "name": "萤石EZVIZ（需在应用里打开）",
+      "applies": "萤石（EZVIZ）的家用摄像头，其中大多数完全没有网页界面",
+      "ports": "ONVIF 80 · RTSP 554",
+      "steps": [
+        "先在EZVIZ应用里配对摄像头。有些型号必须至少通过EZVIZ云端配置过一次，才会在局域网里提供RTSP。",
+        "让手机和摄像头连接同一个Wi-Fi网络。这一步不能远程完成。",
+        "在EZVIZ应用里：Profile / App Settings → LAN Live View → 扫描网络 → 选择摄像头 → Local Service Settings → 把RTSP切换为On。",
+        "启用RTSP会自动启用ONVIF，没有单独的ONVIF开关。",
+        "用户名是admin，密码是印在设备标签上的6位验证码（VERIFICATION CODE）。它区分大小写，而且不是您的EZVIZ账号密码。",
+        "测试：ffprobe -rtsp_transport tcp \"rtsp://admin:VERIFYCODE@IP:554/Streaming/Channels/101\"",
+        "请关闭固件自动更新。大约从2023年6月的固件开始，EZVIZ默认关闭RTSP，而且每次更新都会再次关闭它，让所有第三方接入在没有任何提示的情况下失效。"
+      ]
+    },
+    "P-TAPO": {
+      "name": "TP-Link Tapo",
+      "applies": "插电式Tapo摄像头。电池型号（C410、C420、C425、C460、C645D、C660、D230）没有RTSP。",
+      "ports": "ONVIF 2020（不是80）· RTSP 554",
+      "steps": [
+        "确认型号支持。电池和太阳能型号不支持。D235、D225和TD25只有在安装跳线、接好固定供电，并且启用Always-On Mode（常开模式）时，才支持RTSP。",
+        "在Tapo应用里配对摄像头，并在路由器上为它设置DHCP地址保留，避免地址变动。",
+        "创建Camera Account（摄像头账号）：Tapo应用 → Home → 选择摄像头 → Device Settings（齿轮图标）→ Advanced Settings → Camera Account。设置用户名，以及6到32个字符的密码。",
+        "这个摄像头账号与您的TP-Link云端登录是两套账号，RTSP和ONVIF只接受它。您的Tapo账号密码不能用。",
+        "把ONVIF客户端指向2020端口，而不是80。Tapo只支持Profile S，ONVIF没有双向语音。",
+        "测试：ffprobe -rtsp_transport tcp \"rtsp://camuser:campass@IP:554/stream1\" 。/stream1 是高画质视频流，/stream2 是标准画质。",
+        "在双镜头型号上，长焦镜头是 /stream6 （高画质）和 /stream7 （标准画质）。ONVIF客户端只能访问广角镜头。",
+        "固定固件版本。Tapo有多个版本的固件曾让C200和C210的RTSP和ONVIF认证失效；社区的解决办法是降级。",
+        "注意：Tapo Care云存储不能与NVR或microSD卡录像同时使用。"
+      ]
+    },
+    "P-VIGI": {
+      "name": "TP-Link VIGI",
+      "applies": "VIGI的全部摄像头和NVR产品",
+      "ports": "当前固件为ONVIF 80（从旧固件升级的设备也可以用2020）· RTSP 554",
+      "steps": [
+        "通过VIGI应用或网页管理界面初始化摄像头，并设置管理员用户名和密码。它不像Tapo那样有单独的“摄像头账号”，ONVIF和RTSP用的就是初始化时设置的账号。",
+        "启用ONVIF：摄像头的Web Management Interface → Settings → Network Settings → Advanced → ONVIF。",
+        "如果您的VMS拒绝ONVIF登录，请检查摘要算法设置。有些型号提供MD5、MD5/SHA-256和SHA-256；第三方的兼容性各不相同，MD5是稳妥的默认选择。",
+        "测试：ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/stream1\" 。/stream1 是高画质，/stream2 是低画质。",
+        "VIGI同时支持ONVIF Profile S、T和G，在消费级和准专业级产品里覆盖最全。Profile G意味着NVR或VMS可以查询和控制摄像头自己的录像。",
+        "只用RTSP而不用ONVIF时，不能修改摄像头设置。需要控制配置时，请使用ONVIF。",
+        "有些来自大华的VIGI固件完全没有ONVIF User菜单，这时直接使用网页管理员账号。"
+      ]
+    },
+    "P-WYZE": {
+      "name": "Wyze",
+      "applies": "Wyze Cam v2、v3和Pan v1可用已停止维护的固件；其他型号通过docker-wyze-bridge",
+      "ports": "",
+      "steps": [
+        "先弄清楚您在选择什么。Wyze的RTSP固件是已停止维护的测试版，只适用于Cam v2、Cam v3和Cam Pan v1。Wyze已经撤下下载，并说明不承诺继续维护。刷入它还会让您用不上以后的所有应用功能，并使Cam Plus AI变得不稳定。所有Wyze型号都没有ONVIF，从来没有过。",
+        "对几乎所有人来说，更好的办法是docker-wyze-bridge（mrlt8/docker-wyze-bridge）。它在原厂固件上使用Wyze的TUTK P2P协议，再以RTSP、WebRTC、RTMP和LL-HLS重新发布。它支持约20个型号，包括v1到v4、v3 Pro、所有Pan型号、Outdoor、Doorbell和Floodlight。",
+        "使用桥接工具：从Wyze开发者门户获取API Key和Key ID。自2024年5月起，除了账号的用户名和密码，还必须提供它们。",
+        "运行容器，然后从 rtsp://BRIDGE-HOST:8554/CAMERA-NICKNAME 取流。快照在 http://BRIDGE-HOST:5000/snapshot/CAMERA-NICKNAME.jpg ，网页界面在5000端口。",
+        "如果您确实要用固件的办法：从社区镜像（Lukejb14/Wyze-RTSP或whotookmylogin/Wyze-RTSP）下载RTSP版本，在FAT32格式的microSD卡上把它改名为demo.bin，插入卡，按住Setup并接通电源，直到指示灯变成蓝色常亮。",
+        "然后在Wyze应用里：选择摄像头 → Settings → Advanced Settings → RTSP → 打开 → 创建用户名和密码（4到10个字符，只能用字母和数字）→ Generate URL。刷入固件之后才会出现RTSP菜单。",
+        "测试：ffprobe -rtsp_transport tcp \"rtsp://user:pass@IP:554/live\"",
+        "gtxaspec/wz_mini_hacks是第三种选择：适用于采用Ingenic芯片的Wyze摄像头的自定义固件，能在Wyze从未支持的型号上恢复RTSP。"
+      ]
+    },
+    "P-EUFY": {
+      "name": "eufy（Anker）",
+      "applies": "带NAS/RTSP功能的eufy摄像头。所有eufy型号都没有ONVIF。",
+      "ports": "",
+      "steps": [
+        "确认型号支持。eufy没有公布汇总的支持列表，只在零散的问答文章里逐个型号确认。已确认可用：eufyCam S3 Pro、eufyCam 2 / 2C / 2 Pro / 2C Pro、插电式Indoor Cam系列、Indoor Cam Mini 2K、Indoor Cam S350、Floodlight Cam 2 Pro和E340。不在这个列表里，并不能证明不支持。",
+        "对于eufyCam型号，必须有HomeBase，并且它要与您的NAS连接同一个路由器。请为HomeBase设置固定IP保留，这是eufy的要求。",
+        "在应用里启用：eufy Security应用 → 选择摄像头 → Settings → General → Storage → RTSP/NAS。有些应用版本把它放在Camera Settings → Storage → NAS (RTSP)。",
+        "应用会为您生成RTSP地址、用户名和密码。请复制那串地址。eufy没有公布通用的地址规律，靠猜并不可靠。",
+        "RTSP账号是专用的本地账号，默认随机生成，最多16字节，只能用下划线、字母和数字。它同时支持Basic和Digest认证，与您的eufy云端登录无关。",
+        "用应用生成的地址测试：ffprobe -rtsp_transport tcp \"<address from the app>\"",
+        "与HomeBase 2相比，HomeBase 3（S380）的视频流功能有所退步，P2P和BLE的实现也变了。HB3的RTSP可以用，但不稳定，请有心理准备。",
+        "对于本身没有RTSP的型号，桥接办法是bropat/eufy-security-client接入eufy-security-ws，再用fuatakgun/eufy_security接入Home Assistant。所有地方的Streaming Quality和Codec都要设为LOW，并且需要一个共享管理员权限的第二个eufy账号，因为启动这个加载项会强制其他所有会话退出登录。"
+      ]
+    },
+    "P-FOSCAM": {
+      "name": "Foscam",
+      "applies": "Foscam高清摄像头（FI9xxx、C系列、R系列及之后的型号）",
+      "ports": "RTSP默认88，与HTTP共用端口。有十六个指定型号改用554。",
+      "steps": [
+        "完成首次设置并设定密码。只用字母和数字，长度超过5个字符。Foscam的文档说明，特殊字符会导致NVR和NAS无法登录。",
+        "弄清楚您的型号使用哪个RTSP端口。大多数Foscam高清型号的RTSP在88端口，与HTTP共用。以下型号改用554：C1, C1 Lite, C1 Lite V3, C1 V3, FI9816P, FI9816P V3, FI9800P, FI9800P V3, FI9803P V2, FI9803P V4, FI9821EP V2, FI9821P V3, FI9826P V3, FI9831P V3, FI9851P V3, FI9853EP V2。",
+        "在需要时启用ONVIF。C1、FI9816P、FI9803P V2、C1 Lite和FI9800P必须在摄像头设置里手动打开；其他型号已经是打开的。",
+        "您的ONVIF客户端必须支持ONVIF 2.1或更高版本。",
+        "先在88端口测试：ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:88/videoMain\" ，如果被拒绝，再试554。",
+        "路径用的是名称，不是编号：/videoMain、/videoSub，以及只有声音的/audio。",
+        "旧款标清Foscam（FI8xxx系列）没有RTSP，也没有ONVIF。它们通过HTTP在/videostream.cgi提供MJPEG，需要使用Foscam自己的协议。"
+      ]
+    },
+    "P-UNV": {
+      "name": "宇视Uniview（UNV）/ Uniarch",
+      "applies": "宇视（Uniview）的摄像头和NVR，以及Uniarch经济型系列",
+      "ports": "ONVIF 80 · RTSP 554",
+      "steps": [
+        "找到摄像头。DHCP默认启用；只有在没有DHCP服务器响应时，才会退回到192.168.1.13。NVR默认是192.168.1.30，而NVR的PoE网口在172.16.0.x网段运行自己的DHCP。",
+        "用admin / 123456登录，并按要求修改密码：9到32个字符，包含数字、字母和特殊字符。",
+        "不需要启用任何东西。ONVIF默认就是打开的，标准的摄像头网页界面里没有ONVIF开关。不用再找那个菜单了。",
+        "ONVIF直接使用普通的admin账号。与海康威视和大华不同，宇视没有单独的ONVIF账号列表。",
+        "在Setup → Common → Time里设置NTP。",
+        "如果需要把RTSP端口从554改成别的，请到Setup → Network → Port里确认。",
+        "摄像头的视频流路径从1开始编号：/media/video1 是主码流，/media/video2 是子码流，/media/video3 是第三码流。双镜头型号的第二个镜头在 /media2/video1 。",
+        "NVR的码流编号从0开始：/unicast/c1/s0/live是通道1的主码流，/unicast/c1/s1/live是通道1的子码流。同一家的产品，两种编号方式正好相反，很容易弄错。",
+        "测试：ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/media/video1\"",
+        "宇视使用自己的REST API，叫作LAPI。海康威视的ISAPI和大华的CGI路径在这里都不能用。"
+      ]
+    },
+    "P-XM": {
+      "name": "雄迈（Xiongmai）/ XMEye平台",
+      "applies": "Hiseeu、ANRAN（旧款AR-*型号）、Techage、Escam、许多Zosi，以及部分Night Owl和Defender设备。可通过XMEye或iCSee应用，或开放的34567端口辨认。",
+      "ports": "ONVIF 8899 · RTSP 554 · HTTP 80 · 私有控制端口34567",
+      "steps": [
+        "先确认平台，再做其他事。如果摄像头用XMEye或iCSee应用配对，它就是雄迈平台，适用本步骤。如果用Eseecloud配对，厂商说明没有RTSP，到此为止。",
+        "扫描34567或8899端口，或用XMEye电脑版工具找到设备。它没有可靠的默认IP。",
+        "用admin和空密码登录，这是该平台的出厂状态。请立即设置真正的密码；这个平台长期以来出现过许多默认密码和绕过认证的CVE漏洞。",
+        "把摄像头放在隔离的VLAN里，禁止它访问外网。不要跳过这一步：请把雄迈平台的固件视为不可信。",
+        "把ONVIF客户端指向8899端口，而不是80。这是该平台的标志。",
+        "它的RTSP写法很特别：用户名和密码写在路径里，而不是写成user:pass@。在许多雄迈固件上，末尾的问号是必需的，漏掉它是常见的失败原因。",
+        "测试：ffprobe -rtsp_transport tcp \"rtsp://IP:554/user=admin&password=&channel=1&stream=0.sdp?\"",
+        "stream=0是主码流，stream=1是子码流。如果这个路径被拒绝，请试试简短写法/11和/12。",
+        "预计只能同时连接1–2个RTSP客户端。同时运行VMS和手机应用，通常会让其中一个断开。",
+        "其中许多设备的子码流最高只有640×480或352×288。这个平台的固件更新有过悄悄更改或移除RTSP的先例，请固定固件版本。"
+      ]
+    },
+    "P-ZOSI": {
+      "name": "Zosi",
+      "applies": "Zosi的C系列和ZG/ZND系列摄像头及套装",
+      "ports": "RTSP 554 · 雄迈平台的设备为ONVIF 8899",
+      "steps": [
+        "用Zosi Tool V2工具找到摄像头。它们出厂时使用DHCP，没有固定的默认IP。",
+        "登录并设置密码。根据产品的代次，出厂账号是admin加空密码，或admin/123456。",
+        "弄清楚您的是Wi-Fi版还是PoE版。这是Zosi的关键所在：两者使用完全不同的RTSP路径，而同一个型号两种版本都有销售。",
+        "独立Wi-Fi摄像头：主码流是 /video1 ，子码流是 /video2 。",
+        "PoE摄像头：主码流是/ucast/11，子码流是/ucast/12。",
+        "两个都测试：ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/video1\" ，然后是 \"rtsp://admin:PASS@IP:554/ucast/11\"",
+        "如果都不行，设备很可能用的是雄迈固件。请试试雄迈平台的步骤，ONVIF用8899端口，路径用/user=...stream=0.sdp?。",
+        "Zosi公布的型号列表是按有线连接划定的。同一型号的电池版和纯Wi-Fi版不在其中。"
+      ]
+    },
+    "P-VSTAR": {
+      "name": "VStarcam / Sricam ODM系列",
+      "applies": "VStarcam C系列、Sricam SP/AP系列，以及使用同类固件的深圳ODM摄像头",
+      "ports": "VStarcam RTSP 10554 · Sricam RTSP 554和8554 · ONVIF 80、81、888或8080，视固件而定",
+      "steps": [
+        "在局域网里找到摄像头。它们出厂时使用DHCP。",
+        "用出厂账号登录：VStarcam是admin/888888，Sricam是admin/admin或admin加空密码。请立即更改密码。",
+        "VStarcam的RTSP端口是10554，不是554。测试：ffprobe -rtsp_transport tcp \"rtsp://admin:888888@IP:10554/udp/av0_0\" 。av0_0是主码流，av0_1是子码流。有些固件用/tcp/av0_0代替/udp/。",
+        "对于Sricam，先在554端口试/onvif1（主码流）和/onvif2（子码流），再试厂商公布的554端口上的/1/h264major和8554端口上的/profile0。",
+        "请运行ONVIF搜索，不要去猜ONVIF端口。同一个品牌里，它可能是80、81、888或8080。",
+        "预计ONVIF只能部分兼容。视频一般能用；在这个平台上，云台控制以及事件或移动主题经常失败。请按只用视频来规划。"
+      ]
+    },
+    "P-WANSVIEW": {
+      "name": "Wansview",
+      "applies": "Wansview NCM系列（可靠）和W/Q系列（不确定）",
+      "ports": "",
+      "steps": [
+        "确认产品系列。NCM系列有线摄像头有完整的网页界面，带RTSP和ONVIF设置页面。通过Wansview Cloud应用使用的家用W和Q系列，RTSP往往是关闭的，或者根本没有，而用来打开它的网页界面只有某些固件才能访问。",
+        "用摄像头的DHCP地址打开网页界面，以admin登录（出厂密码为admin或空）。",
+        "打开RTSP Setting和ONVIF Setting页面，把两者都启用。",
+        "按这个顺序测试。Wansview同一型号用过不同的芯片，所以路径不一样：先试 /live/ch0 （主码流）和/live/ch1（子码流），再试/11和/12，然后试/ucast/11。",
+        "测试：ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:554/live/ch0\""
+      ]
+    },
+    "P-REVOTECH": {
+      "name": "Revotech",
+      "applies": "Revotech I706、I712、I6032、I3012、IF02/IF04和H系列",
+      "ports": "RTSP 8554（不是554）",
+      "steps": [
+        "找到摄像头。没有DHCP服务器响应时，通常是192.168.1.168。",
+        "以admin登录，密码为admin或空，然后更改密码。",
+        "在断定摄像头没有RTSP之前，先试8554端口。这是Revotech独有的特点，也是大多数人放弃这些摄像头的原因。",
+        "测试：ffprobe -rtsp_transport tcp \"rtsp://admin:PASS@IP:8554/stream1\" ，再试/live0.264、/live1.264和/profile0。",
+        "它们默认使用H.265。如果您的客户端较旧，请在网页界面里把编码改为H.264。",
+        "大多数型号有ONVIF，但在部分型号上表现不标准。请用ONVIF搜索读取视频流地址，不要写死。"
+      ]
+    },
+    "P-AQARA": {
+      "name": "Aqara",
+      "applies": "摄像头网关G5 Pro（CH-C03E、CH-C03D、CH-C07E、CH-C07D）及更新的型号。G3、G2H Pro和Camera E1没有RTSP。",
+      "ports": "RTSP 8554（不是554）· ONVIF 5000",
+      "steps": [
+        "确认型号。Aqara自己的说法是，RTSP是新上市摄像头的标准功能，但旧硬件无法稳定运行。该用的型号是G5 Pro；G3、G2H Pro和E1不支持，以后也不会支持。",
+        "在Aqara Home应用的摄像头设置里启用RTSP。应用会为您生成一组简短的用户名和密码。",
+        "注意端口不是标准的：RTSP在8554，不是554。",
+        "测试：ffprobe -rtsp_transport tcp \"rtsp://user:pass@IP:8554/1080p\" 。地址按分辨率命名：/1520p、/1080p和/360p。",
+        "G5 Pro在后来的固件里加入了ONVIF，据说使用5000端口和相同的用户名、密码。Aqara没有相关文档，也没有说明支持哪个Profile，依赖它之前请先验证。",
+        "G5 Pro没有云台。它是唯一适合为24/7的NVR供流的Aqara型号，并且是以固定摄像头的方式供流。"
+      ]
+    },
+    "P-GENERIC": {
+      "name": "未知平台：先搜索，再设置",
+      "applies": "任何无法辨认平台的摄像头，以及本资料中标为文档较少的所有品牌",
+      "ports": "",
+      "steps": [
+        "不要猜地址，请用搜索取得视频流地址：这样更快，得到的地址也一定是对的。",
+        "先扫描端口：nmap -sV -p 80,443,554,558,88,888,2020,3702,7070,7441,8000,8080,8554,8899,9008,10554,34567 <IP> 。34567端口开放，说明是雄迈。8899端口开放，说明是雄迈，或V380/YOOSEE一类的产品。7070端口可能是ACTi。",
+        "确认ONVIF在不登录的情况下有响应：curl -s -X POST http://IP/onvif/device_service -H 'Content-Type: application/soap+xml; charset=utf-8' --data '<?xml version=\"1.0\"?><s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><GetSystemDateAndTime xmlns=\"http://www.onvif.org/ver10/device/wsdl\"/></s:Body></s:Envelope>'",
+        "这个请求还会返回摄像头的时间。请与您的时间比较：相差超过约两分钟，就会让WS-UsernameToken认证失败，而且错误提示会误导人。",
+        "列出媒体配置：onvif-cli media GetProfiles --user admin --password 'PASS' --host IP --port 80",
+        "然后用配置令牌（profile token），通过GetStreamUri取得真正的视频流地址。不要自己拼接，也不要永久缓存：重启、IP改变或重新配置之后，它都可能改变。",
+        "如果ONVIF有响应，但用您确定正确的用户名和密码仍返回401，几乎可以肯定摄像头有单独的ONVIF账号列表。请在网页界面里找ONVIF User菜单。",
+        "通过TCP验证：ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height \"<uri>\"",
+        "如果能够连接但没有画面，说明遇到了私有编码。请设为普通的H.264，并关闭Smart Codec或任何带“+”的变体。如果没有声音，请检查摄像头上的媒体配置是否绑定了AudioEncoderConfiguration。",
+        "如果以上都不行，请依次试试常见路径：/Streaming/Channels/101 （海康威视系列）、 /cam/realmonitor?channel=1&subtype=0 （大华系列）、 /live/ch0 、/live0.264、/11、/onvif1、 /stream1 、/profile1、/h264、 /media/video1 。"
+      ]
+    },
+    "P-BRIDGE": {
+      "name": "只走云端：需要桥接工具",
+      "applies": "Ring、直连Wi-Fi的Arlo型号、2021年及以后的Google Nest、Blink、Tuya/Smart Life、使用原厂固件的小米（Xiaomi Mi Home）",
+      "ports": "",
+      "steps": [
+        "摄像头这一侧没有RTSP或ONVIF可以打开。您能得到的一切都来自桥接工具：它代替您登录厂商的云端，再把视频流在本地重新发布。厂商可以单方面让其中任何一个停用，所以只能把它们当作方便的手段，绝不能当作可用性的保证。",
+        "RING：使用tsightler/ring-mqtt。它内置go2rtc，并运行按需启动的RTSP服务器；有客户端连接时会启动FFmpeg，拉取Ring的云端视频流并重新封装（直接复制视频，不转码）。视频流地址是 rtsp://HOST/CAMERAID_live 和 rtsp://HOST/CAMERAID_event 。注意：实时视频流开着时，Ring会停止发送移动通知，而连续取流会很快耗尽电池型号的电量。回放事件需要Ring Protect套餐。",
+        "ARLO：只适用于通过基站连接的型号（Pro、Pro 2，以及接在VMB4000/VMB4500上的Audio Doorbell）。Meatballs1/arlo-cam-api在带USB Wi-Fi网卡的树莓派上模拟VMB4000r3基站，做法是克隆真实基站的SSID和WPA-PSK，或通过WPS让摄像头与您的假基站配对。它在TCP 5000端口提供REST API。直连Wi-Fi的型号（Pro 3/4/5、Essential、Ultra）从不加入基站的无线网络，因此无法使用。使用FFmpeg的程序会因为RTCP超时处理，在大约6秒后让摄像头断开；libVLC和Live555更可靠。摄像头一旦连到您的假基站，Arlo手机应用就完全不能用了。",
+        "GOOGLE NEST：没有本地途径。旧型号（Nest Cam Indoor/Outdoor、Cam IQ、Nest Hub Max、旧款Doorbell）可以从Smart Device Management API得到短时有效的rtsps:// 地址，有效期5分钟，需要用ExtendRtspStream保持连接。Device Access要求每个Google账号一次性支付US$5注册费，并且要有GCP项目。还要小心一个陷阱：只有摄像头由NEST应用管理时，RTSP才能用；迁移到Google Home后，它会改用WebRTC，RTSP随之消失。2021年及以后的所有设备都只有WebRTC，请通过Home Assistant的nest集成把它们接入go2rtc。",
+        "BLINK：要如实说明roger-/blinkbridge做的是什么。它不是实时视频流。它通过blinkpy轮询Blink的云端，下载最近一段移动片段，用FFmpeg取出最后一帧，做成半秒的静止视频，再通过MediaMTX循环播放，延迟最多30秒。请在Blink应用里关闭Photo Capture，否则会干扰blinkpy。如果您想要的是事件和快照，而不是假的视频，请直接使用fronzbot/blinkpy。用于Frigate和NVR并不可行。",
+        "TUYA / SMART LIFE（涂鸦）：这个平台通过云端使用WebRTC。tuya-local是用于开关、传感器和云台命令的本地控制集成，不能提供视频。请使用seydx/tuya-ipc-terminal：它登录涂鸦云端，通过MQTT发现摄像头，建立与网页客户端相同的WebRTC会话，再重新发布为 rtsp://localhost:PORT/CAMERA-NAME 。适用于sp和dghsxj设备类别。它仍然完全依赖云端。少数涂鸦ODM摄像头确实自带RTSP，在554端口上；请在 http://IP 查看摄像头自己的网页界面，而不是在Smart Life应用里找。",
+        "小米 / MI HOME（米家）：原厂固件两者都没有。唯一可行的途径是EliasKotlyar/Xiaomi-Dafang-Hacks：从SD卡启动的替代固件，适用于采用Ingenic T10/T20芯片的小方1S（Xiaofang 1S）和大方（Dafang），提供RTSP、MJPEG、ONVIF和MQTT，不需要云端。2020年以后的小米摄像头采用不同的芯片，不在支持范围内。不要在改过的设备上安装最新的原厂固件，那会让改造失效。"
+      ]
+    },
+    "P-NONE": {
+      "name": "没有本地视频流途径",
+      "applies": "TP-Link Kasa、SimpliSafe、Rhombus、Apple HomeKit Secure Video、Defender PhoenixM2，以及Swann和Night Owl只能用应用的系列",
+      "ports": "",
+      "steps": [
+        "没有什么可以设置的。这些产品没有RTSP，没有ONVIF，也没有值得推荐的桥接工具。请先确认这一点，再决定要不要花时间。",
+        "TP-LINK KASA：TP-Link说得很明白，Kasa摄像头不支持RTSP或ONVIF，所以无法在电脑上查看视频流。社区长期以来的请求都被拒绝了。TP-Link自己给出的答案是改买Tapo。",
+        "SIMPLISAFE：官方立场是，这些摄像头只为SimpliSafe系统设计。bachya/simplisafe-python涵盖报警状态、传感器和事件；视频明确没有实现。",
+        "RHOMBUS：没有RTSP，也没有ONVIF输出。接入方式是私有的Secure Raw Stream，即通过HTTPS传输的H.264，在控制台里通过Copy Link获取：Devices → 摄像头 → More Details → Secure Raw Streams → Create。它只能在局域网内使用，不带AI分析、时间戳或事件标记，许可证过期后就停止工作。RTSP解锁只作为产品停产时的让步提供，并且会影响保修。Rhombus可以通过Rhombus Relay接入第三方ONVIF摄像头，但那是输入，不是输出。",
+        "APPLE HOMEKIT SECURE VIDEO：这是一个值得说清楚的概念错误。HKSV是摄像头视频流的接收方，不是提供方。HomeKit摄像头把SRTP传给您的家居中枢，把加密片段传到iCloud；没有API，也没有本地地址。Scrypted和Homebridge是把您已有的RTSP摄像头提供给HomeKit，箭头只有向内一个方向。正确的做法是买一个自带RTSP的摄像头，再把它桥接到HomeKit。",
+        "DEFENDER PHOENIXM2：模拟无线摄像头，与专用的LCD显示器底座配对，完全没有IP功能。按照它的设计，根本不存在可以获取的网络视频流。",
+        "SWANN和NIGHT OWL只能用应用的系列：SWIFI-*云端系列，以及Night Owl的Wi-Fi摄像头和门铃，都没有公开的RTSP或ONVIF支持，厂商也确认没有电脑客户端。许多用户反映，Night Owl的独立摄像头被锁定在自家的NVR上。"
+      ]
+    }
+  },
+  "cloud": {
+    "Ring": "rtsp://<ring-mqtt-host>/<camera_id>_live",
+    "Arlo": "通过arlo-cam-api（假基站）",
+    "Google Nest": "通过SDM API获得的云端rtsps:// 地址，每次会话5分钟",
+    "Blink": "无：blinkbridge生成的是静止画面，不是视频",
+    "SimpliSafe": "无",
+    "TP-Link Kasa": "无",
+    "Tuya / Smart Life": "rtsp://localhost:<port>/<camera-name> ，通过tuya-ipc-terminal",
+    "Xiaomi / Mi Home": "只能通过Dafang-Hacks自定义固件",
+    "Apple HomeKit Secure Video": "无：HKSV接收视频流，不提供视频流"
+  }
+}

@@ -28,7 +28,7 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--accent); outline-
 .top .wrap { display: flex; align-items: center; gap: 1rem; min-height: 4rem; flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: .6rem; color: var(--fg); text-decoration: none; font-weight: 650; }
 .brand img { width: 34px; height: 34px; border-radius: 8px; }
-.top nav { margin-left: auto; display: flex; gap: 1.1rem; flex-wrap: wrap; font-size: .95rem; }
+.top nav { margin-inline-start: auto; display: flex; gap: 1.1rem; flex-wrap: wrap; font-size: .95rem; }
 .top nav a { color: var(--muted); text-decoration: none; }
 .top nav a:hover, .top nav a[aria-current] { color: var(--fg); }
 
@@ -60,15 +60,16 @@ h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
 .shot { margin: 0; }
 
 ul.ticks { list-style: none; padding: 0; margin: 0; }
-ul.ticks li { padding-left: 1.6rem; position: relative; margin: .45rem 0; }
-ul.ticks li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+ul.ticks li { padding-inline-start: 1.6rem; position: relative; margin: .45rem 0; }
+ul.ticks li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: var(--accent); font-weight: 700; }
 ul.limits li::before { content: "–"; color: var(--muted); }
 
 .two { display: grid; gap: 2rem; grid-template-columns: 1fr; }
 @media (min-width: 800px) { .two { grid-template-columns: 1fr 1fr; } }
 
 .brands { color: var(--muted); font-size: .95rem; }
-.notice { border-left: 4px solid var(--accent); background: var(--soft); padding: 1rem 1.25rem; border-radius: 0 var(--radius) var(--radius) 0; }
+.notice { border-inline-start: 4px solid var(--accent); background: var(--soft); padding: 1rem 1.25rem;
+          border-start-end-radius: var(--radius); border-end-end-radius: var(--radius); }
 
 /* Product tiles on dimitec.ca */
 .product { display: grid; gap: 1.25rem; grid-template-columns: 1fr; background: var(--soft); border: 1px solid var(--line);
@@ -78,9 +79,38 @@ ul.limits li::before { content: "–"; color: var(--muted); }
 .product h3 { font-size: 1.35rem; margin: 0; }
 
 table { border-collapse: collapse; width: 100%; font-size: .95rem; }
-th, td { text-align: left; padding: .55rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th, td { text-align: start; padding: .55rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { color: var(--muted); font-weight: 600; width: 34%; }
 
 footer { border-top: 1px solid var(--line); padding: 2rem 0 3rem; color: var(--muted); font-size: .9rem; }
 footer .wrap { display: flex; gap: 1rem 2rem; flex-wrap: wrap; justify-content: space-between; }
 footer a { color: var(--muted); }
+
+/* Language menu in the top bar (built by tools/site/build-i18n.js) */
+.lang-menu { position: relative; display: inline-block; }
+.lang-menu summary { cursor: pointer; list-style: none; white-space: nowrap; }
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu ul { position: absolute; inset-inline-end: 0; top: 1.8rem; z-index: 20; margin: 0; padding: .4rem 0; list-style: none;
+  background: #fff; border: 1px solid rgba(127,127,127,.35); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.15); min-width: 12rem; }
+.lang-menu li a { display: block; padding: .3rem .9rem; margin: 0 !important; white-space: nowrap; }
+.lang-menu li a[aria-current] { font-weight: 700; }
+@media (prefers-color-scheme: dark) { .lang-menu ul { background: #1b1b1b; } }
+/* On phones the list hangs from the header, so it stays inside the screen wherever the button lands. */
+@media (max-width: 640px) { .top { position: relative; } .lang-menu { position: static; } .lang-menu ul { top: 100%; inset-inline-end: auto; inset-inline-start: 20px; } }
+
+/* Korean breaks lines between words, not inside them. */
+:lang(ko) { word-break: keep-all; overflow-wrap: anywhere; }
+
+/* Chinese: a Simplified Chinese font, so the system does not pick Japanese letter shapes. */
+html:lang(zh) body, a[lang|=zh], strong[lang|=zh] { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", sans-serif; }
+
+/* Persian: its own fonts and room for the marks; joined letters must not be spaced or squeezed. */
+html:lang(fa) body, a[lang=fa], strong[lang=fa] { font-family: "Segoe UI", Tahoma, "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", sans-serif; }
+html:lang(fa) body { line-height: 1.8; }
+h1:lang(fa), h2:lang(fa), .eyebrow:lang(fa) { letter-spacing: 0; }
+h1:lang(fa) { line-height: 1.35; }
+h2:lang(fa) { line-height: 1.45; }
+h1:lang(zh) { line-height: 1.25; }
+
+/* Right-to-left pages: addresses, code and English names keep their own direction. */
+[dir=rtl] code, [dir=rtl] pre, [dir=rtl] a[href^="mailto:"] { direction: ltr; unicode-bidi: isolate; }

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="25774F3B33B5F05448AE809F3C4D613A">
+<title>Ring、Arlo、Nest、Blink能用RTSP看吗？</title>
+<meta name="description" content="哪些云摄像头没有本地RTSP或ONVIF视频流，有哪些社区开发的桥接工具，以及为什么本地查看应用无法直接打开它们。">
+<link rel="canonical" href="https://guides.dimitec.ca/zh/cloud-cameras/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/cloud-cameras/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/cloud-cameras/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/cloud-cameras/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/cloud-cameras/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/cloud-cameras/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/cloud-cameras/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/cloud-cameras/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/cloud-cameras/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/cloud-cameras/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/cloud-cameras/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/cloud-cameras/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/cloud-cameras/">
+<link rel="alternate" hreflang="zh-Hans" href="https://guides.dimitec.ca/zh/cloud-cameras/">
+<link rel="alternate" hreflang="fa" href="https://guides.dimitec.ca/fa/cloud-cameras/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/cloud-cameras/">
+<meta property="og:title" content="Ring、Arlo、Nest、Blink能用RTSP看吗？">
+<meta property="og:description" content="哪些云摄像头没有本地RTSP或ONVIF视频流，有哪些社区开发的桥接工具，以及为什么本地查看应用无法直接打开它们。">
+<meta property="og:url" content="https://guides.dimitec.ca/zh/cloud-cameras/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://guides.dimitec.ca/img/prosight-share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","inLanguage":"zh-Hans","headline":"Ring、Arlo、Nest、Blink等云摄像头：能在本地查看吗？","description":"哪些云摄像头没有本地RTSP或ONVIF视频流，有哪些社区开发的桥接工具，以及为什么本地查看应用无法直接打开它们。","dateModified":"2026-12-20","url":"https://guides.dimitec.ca/zh/cloud-cameras/","publisher":{"@type":"Organization","name":"Dimitec Technologies Inc.","url":"https://www.dimitec.ca/"}}</script>
+<script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
+if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;
+var alt={};[].forEach.call(d.querySelectorAll('link[rel=alternate][hreflang]'),function(l){alt[l.hreflang.toLowerCase()]=l.href});
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+function go(t){if(t.slice(0,2)==="zh")t="zh-hans";if(alt[t]&&alt[t]!==location.href.split("#")[0])location.replace(alt[t]+location.hash)}
+if(s){if(s!=="en")go(s);return}
+var L=navigator.languages||[navigator.language||""];
+for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
+}catch(e){}})();</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/zh/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight摄像头设置指南</a>
+  <nav aria-label="Site"><a href="/zh/">全部品牌</a><a href="https://thebestjason.github.io/camera-lookup/">型号查询</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 简体中文</summary><ul><li><a href="/cloud-cameras/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/cloud-cameras/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/cloud-cameras/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/cloud-cameras/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/cloud-cameras/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/cloud-cameras/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/cloud-cameras/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/cloud-cameras/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/cloud-cameras/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/cloud-cameras/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/cloud-cameras/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/cloud-cameras/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/cloud-cameras/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li><li><a href="/fa/cloud-cameras/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">只走云端的摄像头</p>
+<h1>Ring、Arlo、Nest、Blink等云摄像头：能在本地查看吗？</h1>
+<p class="lede">简单说：不能直接查看。这些摄像头把视频发送到厂商的云端，在您的网络里没有RTSP或ONVIF视频流，所以ProSight和其他本地查看应用无法单独打开它们。其中一些有社区开发的桥接工具，可以把云端视频流在本地重新发布。这些工具不是官方的，厂商一有改动就可能失效。</p>
+<section class="facts"><h2>按品牌查看</h2><dl>
+<dt>Ring</dt><dd>rtsp://&lt;ring-mqtt-host&gt;/&lt;camera_id&gt;_live</dd>
+<dt>Arlo</dt><dd>通过arlo-cam-api（假基站）</dd>
+<dt>Google Nest</dt><dd>通过SDM API获得的云端rtsps:// 地址，每次会话5分钟</dd>
+<dt>Blink</dt><dd>无：blinkbridge生成的是静止画面，不是视频</dd>
+<dt>SimpliSafe</dt><dd>无</dd>
+<dt>TP-Link Kasa</dt><dd>无</dd>
+<dt>Tuya / Smart Life</dt><dd>rtsp://localhost:&lt;port&gt;/&lt;camera-name&gt; ，通过tuya-ipc-terminal</dd>
+<dt>Xiaomi / Mi Home</dt><dd>只能通过Dafang-Hacks自定义固件</dd>
+<dt>Apple HomeKit Secure Video</dt><dd>无：HKSV接收视频流，不提供视频流</dd>
+</dl></section>
+<h2>只走云端：需要桥接工具</h2>
+<p>Ring、直连Wi-Fi的Arlo型号、2021年及以后的Google Nest、Blink、Tuya/Smart Life、使用原厂固件的小米（Xiaomi Mi Home）</p>
+<ol class="steps"><li>摄像头这一侧没有RTSP或ONVIF可以打开。您能得到的一切都来自桥接工具：它代替您登录厂商的云端，再把视频流在本地重新发布。厂商可以单方面让其中任何一个停用，所以只能把它们当作方便的手段，绝不能当作可用性的保证。</li>
+<li>RING：使用tsightler/ring-mqtt。它内置go2rtc，并运行按需启动的RTSP服务器；有客户端连接时会启动FFmpeg，拉取Ring的云端视频流并重新封装（直接复制视频，不转码）。视频流地址是 <code>rtsp://HOST/CAMERAID_live</code> 和 <code>rtsp://HOST/CAMERAID_event</code> 。注意：实时视频流开着时，Ring会停止发送移动通知，而连续取流会很快耗尽电池型号的电量。回放事件需要Ring Protect套餐。</li>
+<li>ARLO：只适用于通过基站连接的型号（Pro、Pro 2，以及接在VMB4000/VMB4500上的Audio Doorbell）。Meatballs1/arlo-cam-api在带USB Wi-Fi网卡的树莓派上模拟VMB4000r3基站，做法是克隆真实基站的SSID和WPA-PSK，或通过WPS让摄像头与您的假基站配对。它在TCP 5000端口提供REST API。直连Wi-Fi的型号（Pro 3/4/5、Essential、Ultra）从不加入基站的无线网络，因此无法使用。使用FFmpeg的程序会因为RTCP超时处理，在大约6秒后让摄像头断开；libVLC和Live555更可靠。摄像头一旦连到您的假基站，Arlo手机应用就完全不能用了。</li>
+<li>GOOGLE NEST：没有本地途径。旧型号（Nest Cam Indoor/Outdoor、Cam IQ、Nest Hub Max、旧款Doorbell）可以从Smart Device Management API得到短时有效的rtsps:// 地址，有效期5分钟，需要用ExtendRtspStream保持连接。Device Access要求每个Google账号一次性支付US$5注册费，并且要有GCP项目。还要小心一个陷阱：只有摄像头由NEST应用管理时，RTSP才能用；迁移到Google Home后，它会改用WebRTC，RTSP随之消失。2021年及以后的所有设备都只有WebRTC，请通过Home Assistant的nest集成把它们接入go2rtc。</li>
+<li>BLINK：要如实说明roger-/blinkbridge做的是什么。它不是实时视频流。它通过blinkpy轮询Blink的云端，下载最近一段移动片段，用FFmpeg取出最后一帧，做成半秒的静止视频，再通过MediaMTX循环播放，延迟最多30秒。请在Blink应用里关闭Photo Capture，否则会干扰blinkpy。如果您想要的是事件和快照，而不是假的视频，请直接使用fronzbot/blinkpy。用于Frigate和NVR并不可行。</li>
+<li>TUYA / SMART LIFE（涂鸦）：这个平台通过云端使用WebRTC。tuya-local是用于开关、传感器和云台命令的本地控制集成，不能提供视频。请使用seydx/tuya-ipc-terminal：它登录涂鸦云端，通过MQTT发现摄像头，建立与网页客户端相同的WebRTC会话，再重新发布为 <code>rtsp://localhost:PORT/CAMERA-NAME</code> 。适用于sp和dghsxj设备类别。它仍然完全依赖云端。少数涂鸦ODM摄像头确实自带RTSP，在554端口上；请在 <code>http://IP</code> 查看摄像头自己的网页界面，而不是在Smart Life应用里找。</li>
+<li>小米 / MI HOME（米家）：原厂固件两者都没有。唯一可行的途径是EliasKotlyar/Xiaomi-Dafang-Hacks：从SD卡启动的替代固件，适用于采用Ingenic T10/T20芯片的小方1S（Xiaofang 1S）和大方（Dafang），提供RTSP、MJPEG、ONVIF和MQTT，不需要云端。2020年以后的小米摄像头采用不同的芯片，不在支持范围内。不要在改过的设备上安装最新的原厂固件，那会让改造失效。</li></ol>
+<h2>没有本地视频流途径</h2>
+<p>TP-Link Kasa、SimpliSafe、Rhombus、Apple HomeKit Secure Video、Defender PhoenixM2，以及Swann和Night Owl只能用应用的系列</p>
+<ol class="steps"><li>没有什么可以设置的。这些产品没有RTSP，没有ONVIF，也没有值得推荐的桥接工具。请先确认这一点，再决定要不要花时间。</li>
+<li>TP-LINK KASA：TP-Link说得很明白，Kasa摄像头不支持RTSP或ONVIF，所以无法在电脑上查看视频流。社区长期以来的请求都被拒绝了。TP-Link自己给出的答案是改买Tapo。</li>
+<li>SIMPLISAFE：官方立场是，这些摄像头只为SimpliSafe系统设计。bachya/simplisafe-python涵盖报警状态、传感器和事件；视频明确没有实现。</li>
+<li>RHOMBUS：没有RTSP，也没有ONVIF输出。接入方式是私有的Secure Raw Stream，即通过HTTPS传输的H.264，在控制台里通过Copy Link获取：Devices → 摄像头 → More Details → Secure Raw Streams → Create。它只能在局域网内使用，不带AI分析、时间戳或事件标记，许可证过期后就停止工作。RTSP解锁只作为产品停产时的让步提供，并且会影响保修。Rhombus可以通过Rhombus Relay接入第三方ONVIF摄像头，但那是输入，不是输出。</li>
+<li>APPLE HOMEKIT SECURE VIDEO：这是一个值得说清楚的概念错误。HKSV是摄像头视频流的接收方，不是提供方。HomeKit摄像头把SRTP传给您的家居中枢，把加密片段传到iCloud；没有API，也没有本地地址。Scrypted和Homebridge是把您已有的RTSP摄像头提供给HomeKit，箭头只有向内一个方向。正确的做法是买一个自带RTSP的摄像头，再把它桥接到HomeKit。</li>
+<li>DEFENDER PHOENIXM2：模拟无线摄像头，与专用的LCD显示器底座配对，完全没有IP功能。按照它的设计，根本不存在可以获取的网络视频流。</li>
+<li>SWANN和NIGHT OWL只能用应用的系列：SWIFI-*云端系列，以及Night Owl的Wi-Fi摄像头和门铃，都没有公开的RTSP或ONVIF支持，厂商也确认没有电脑客户端。许多用户反映，Night Owl的独立摄像头被锁定在自家的NVR上。</li></ol>
+<p class="note">如果您正在运行这样的桥接工具，并且得到了普通的<code>rtsp://</code>地址，可以在ProSight里用<strong>Add by RTSP URL</strong>（通过RTSP地址添加）试试。我们不测试桥接工具，也不为它们提供支持。如果您要选购用于本地查看的摄像头，请选自带RTSP/ONVIF的型号：参见<a href="/zh/">品牌指南</a>。</p>
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong>是一款免费、无广告的安卓应用，最多可显示家庭网络里的8个RTSP/ONVIF摄像头，支持声音、双向对讲、云台控制和移动侦测提醒。视频从摄像头直接传到手机。</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=zh-CN&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Dcloud-cameras-zh">在Google Play上获取</a></p>
+  <p class="small">只能在与摄像头相同的网络里使用（不支持远程查看）。需要安卓8.0或更高版本。可选订阅ProSight Plus会增加双画面和四画面、截图、录像，以及在手机上运行的人形侦测。 应用的菜单为英文。</p>
+</aside>
+</main>
+<footer><div class="wrap">
+  <div class="langs">语言: <a href="/cloud-cameras/" hreflang="en" lang="en" data-lang="en">English</a> · <a href="/de/cloud-cameras/" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="/fr/cloud-cameras/" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="/es/cloud-cameras/" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="/it/cloud-cameras/" hreflang="it" lang="it" data-lang="it">Italiano</a> · <a href="/nl/cloud-cameras/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a> · <a href="/pl/cloud-cameras/" hreflang="pl" lang="pl" data-lang="pl">Polski</a> · <a href="/tr/cloud-cameras/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a> · <a href="/ja/cloud-cameras/" hreflang="ja" lang="ja" data-lang="ja">日本語</a> · <a href="/ko/cloud-cameras/" hreflang="ko" lang="ko" data-lang="ko">한국어</a> · <a href="/id/cloud-cameras/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a> · <a href="/pt-br/cloud-cameras/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a> · <strong lang="zh-Hans">简体中文</strong> · <a href="/fa/cloud-cameras/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">媒体资料</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight隐私政策</a></div>
+  <div class="small">步骤来自我们的<a href="https://thebestjason.github.io/camera-lookup/">摄像头型号查询（Camera Model Lookup）</a>资料。固件更新会改变菜单，也可能在版本之间关闭某些协议，请以您手中的摄像头为准。品牌名称归各自所有者所有；本站与它们没有关联。</div>
+</div></footer>
+</body>
+</html>

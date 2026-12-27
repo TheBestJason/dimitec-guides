@@ -1,7 +1,7 @@
 # Translating the guides
 
 Source: `_src/i18n/en.json`. Write `_src/i18n/<code>.json` with **exactly the same keys and
-structure**, values translated. Codes: de fr es it nl pl tr ja ko id pt-br.
+structure**, values translated. Codes: de fr es it nl pl tr ja ko id pt-br zh fa.
 
 These pages are technical setup guides for people configuring home security cameras. Write the
 way a good local tech site would: natural, precise, and in an informal register where that's

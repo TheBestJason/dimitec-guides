@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="25774F3B33B5F05448AE809F3C4D613A">
+<title>نشانی RTSP و تنظیم Imou در اندروید، بدون ابر</title>
+<meta name="description" content="چطور RTSP و ONVIF را در دوربین‌های Imou روشن کنید، نشانی دقیق استریم و پورت‌ها، و تماشای آن‌ها در اندروید روی شبکهٔ خانه.">
+<link rel="canonical" href="https://guides.dimitec.ca/fa/imou/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/imou/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/imou/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/imou/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/imou/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/imou/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/imou/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/imou/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/imou/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/imou/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/imou/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/imou/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/imou/">
+<link rel="alternate" hreflang="zh-Hans" href="https://guides.dimitec.ca/zh/imou/">
+<link rel="alternate" hreflang="fa" href="https://guides.dimitec.ca/fa/imou/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/imou/">
+<meta property="og:title" content="نشانی RTSP و تنظیم Imou در اندروید، بدون ابر">
+<meta property="og:description" content="چطور RTSP و ONVIF را در دوربین‌های Imou روشن کنید، نشانی دقیق استریم و پورت‌ها، و تماشای آن‌ها در اندروید روی شبکهٔ خانه.">
+<meta property="og:url" content="https://guides.dimitec.ca/fa/imou/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://guides.dimitec.ca/img/prosight-share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="fa_IR">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"fa","name":"چطور دوربین‌های Imou را بدون فضای ابری در اندروید ببینیم","description":"چطور RTSP و ONVIF را در دوربین‌های Imou روشن کنید، نشانی دقیق استریم و پورت‌ها، و تماشای آن‌ها در اندروید روی شبکهٔ خانه.","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"در اولین ورود، مراحل راه‌اندازی اولیه را کامل کنید؛ میان‌افزارهای جدید شما را وادار می‌کنند رمز بسازید و ایمیل بازیابی بدهید. نشانی IP پیش‌فرض 192.168.1.108 است."},{"@type":"HowToStep","position":2,"text":"پیش از تنظیم ONVIF، سرور NTP و منطقهٔ زمانی درست را در Setting → System → General → Date & Time تعیین کنید."},{"@type":"HowToStep","position":3,"text":"پورت‌ها را بررسی کنید. Setting → Network → Port: پورت HTTP 80 و RTSP 554. ONVIF از همان پورت HTTP استفاده می‌کند؛ فیلد جداگانه‌ای برای پورت ONVIF نیست."},{"@type":"HowToStep","position":4,"text":"یک کاربر ONVIF بسازید. Setting → System → Account → ONVIF User → Add (در رابط جدیدتر و Amcrest: Maintain → Account → ONVIF User → Add). این فهرست حساب جداگانه‌ای است. توصیهٔ خود Dahua و Amcrest این است که نام کاربری و رمز ONVIF همان نام کاربری و رمز ورود وب باشد."},{"@type":"HowToStep","position":5,"text":"در میان‌افزارهای جدیدتر Amcrest که حساب admin را از راه ONVIF رد می‌کنند، کاربری دقیقاً با نام onvif بسازید؛ این راه‌حل در مستندات آمده است."},{"@type":"HowToStep","position":6,"text":"کدک را روی H.264 ساده بگذارید. Setting → Camera → Video: گزینهٔ Smart Codec را خاموش کنید و نرخ بیت را حداکثر 4096 kbps نگه دارید. ویکی خود Dahua می‌گوید برای افزودن با RTSP، تصویر باید H.264 باشد و نمی‌تواند H.265 باشد."},{"@type":"HowToStep","position":7,"text":"اگر به ONVIF نیاز دارید، HTTPS را روشن نکنید؛ در این پلتفرم معمولاً پیدا شدن و اتصال ONVIF را خراب می‌کند."},{"@type":"HowToStep","position":8,"text":"آزمایش: ffprobe -rtsp_transport tcp \"rtsp://onvif:PASS@IP:554/cam/realmonitor?channel=1&subtype=0\""},{"@type":"HowToStep","position":9,"text":"به شماره‌گذاری دقت کنید: channel= در RTSP از 1 شروع می‌شود، ولی channel= در CGI عکس از 0 شروع می‌شود و پیش‌فرض آن 0 است. subtype 0 یعنی اصلی، 1 یعنی فرعی و 2 یعنی سوم."},{"@type":"HowToStep","position":10,"text":"وقتی نام کاربری و رمز را داخل نشانی می‌گذارید، نویسه‌های ویژهٔ رمز را با کد درصدی بنویسید: @ می‌شود %40، : می‌شود %3A، / می‌شود %2F."}]}</script>
+<script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
+if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;
+var alt={};[].forEach.call(d.querySelectorAll('link[rel=alternate][hreflang]'),function(l){alt[l.hreflang.toLowerCase()]=l.href});
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+function go(t){if(t.slice(0,2)==="zh")t="zh-hans";if(alt[t]&&alt[t]!==location.href.split("#")[0])location.replace(alt[t]+location.hash)}
+if(s){if(s!=="en")go(s);return}
+var L=navigator.languages||[navigator.language||""];
+for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
+}catch(e){}})();</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/fa/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> راهنمای دوربین <bdi dir="ltr">ProSight</bdi></a>
+  <nav aria-label="Site"><a href="/fa/">همهٔ برندها</a><a href="https://thebestjason.github.io/camera-lookup/">جست‌وجوی مدل</a><a href="https://www.dimitec.ca"><bdi dir="ltr">Dimitec</bdi></a><details class="lang-menu"><summary aria-label="Language">🌐 فارسی</summary><ul><li><a href="/imou/" hreflang="en" lang="en" data-lang="en"><bdi dir="ltr">English</bdi></a></li><li><a href="/de/imou/" hreflang="de" lang="de" data-lang="de"><bdi dir="ltr">Deutsch</bdi></a></li><li><a href="/fr/imou/" hreflang="fr" lang="fr" data-lang="fr"><bdi dir="ltr">Français</bdi></a></li><li><a href="/es/imou/" hreflang="es" lang="es" data-lang="es"><bdi dir="ltr">Español</bdi></a></li><li><a href="/it/imou/" hreflang="it" lang="it" data-lang="it"><bdi dir="ltr">Italiano</bdi></a></li><li><a href="/nl/imou/" hreflang="nl" lang="nl" data-lang="nl"><bdi dir="ltr">Nederlands</bdi></a></li><li><a href="/pl/imou/" hreflang="pl" lang="pl" data-lang="pl"><bdi dir="ltr">Polski</bdi></a></li><li><a href="/tr/imou/" hreflang="tr" lang="tr" data-lang="tr"><bdi dir="ltr">Türkçe</bdi></a></li><li><a href="/ja/imou/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/imou/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/imou/" hreflang="id" lang="id" data-lang="id"><bdi dir="ltr">Bahasa Indonesia</bdi></a></li><li><a href="/pt-br/imou/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br"><bdi dir="ltr">Português (Brasil)</bdi></a></li><li><a href="/zh/imou/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a></li><li><a href="/fa/imou/" hreflang="fa" lang="fa" data-lang="fa" aria-current="true">فارسی</a></li></ul></details></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">پلتفرم <bdi dir="ltr">Dahua</bdi></p>
+<h1>چطور دوربین‌های <bdi dir="ltr">Imou</bdi> را بدون فضای ابری در اندروید ببینیم</h1>
+<p class="lede">دوربین‌های <bdi dir="ltr">Imou</bdi> روی پلتفرم <strong><bdi dir="ltr">Dahua</bdi></strong> کار می‌کنند. این راهنما این موارد را پوشش می‌دهد: <bdi dir="ltr">Dahua</bdi>، <bdi dir="ltr">Amcrest</bdi>، <bdi dir="ltr">Lorex</bdi> (پیش از 2023)، <bdi dir="ltr">Imou</bdi>، چند نسل از <bdi dir="ltr">Honeywell</bdi> و <bdi dir="ltr">Night Owl</bdi>، و <bdi dir="ltr">Defender IP4MCB1</bdi> (نشانه: مسیر <bdi dir="ltr">/cam/realmonitor</bdi> یا نشانی <bdi dir="ltr">IP</bdi> پیش‌فرض 192.168.1.108). مراحل را دنبال کنید تا استریم محلی ویدئوی دوربین روشن شود، سپس آن را به نمایشگری مانند <bdi dir="ltr">ProSight</bdi> اضافه کنید.</p>
+
+<section class="facts">
+  <h2>مرجع سریع</h2>
+  <dl>
+    <dt>نشانی استریم</dt><dd><ul class="plain"><li><code>rtsp://admin:&lt;safety-code&gt;@&lt;ip&gt;:554/cam/realmonitor?channel=1&amp;subtype=0</code></li></ul><span class="small"><bdi dir="ltr">&lt;u&gt;</bdi> و <bdi dir="ltr">&lt;p&gt;</bdi> نام کاربری و رمز عبور دوربین هستند؛ <bdi dir="ltr">&lt;ip&gt;</bdi> نشانی آن در شبکهٔ شماست.</span></dd>
+    <dt>پورت‌ها</dt><dd><bdi dir="ltr">ONVIF 80 · RTSP 554 · SDK 37777</bdi> (نه <bdi dir="ltr">ONVIF</bdi>)</dd>
+    <dt>مدل‌ها در مرجع ما</dt><dd>257 — <a href="https://thebestjason.github.io/camera-lookup/">مدل دقیق خود را پیدا کنید</a></dd>
+  </dl>
+</section>
+
+<h2>راه‌اندازی دوربین، گام به گام</h2>
+<ol class="steps">
+  <li>در اولین ورود، مراحل راه‌اندازی اولیه را کامل کنید؛ میان‌افزارهای جدید شما را وادار می‌کنند رمز بسازید و ایمیل بازیابی بدهید. نشانی <bdi dir="ltr">IP</bdi> پیش‌فرض 192.168.1.108 است.</li>
+  <li>پیش از تنظیم <bdi dir="ltr">ONVIF</bdi>، سرور <bdi dir="ltr">NTP</bdi> و منطقهٔ زمانی درست را در <bdi dir="ltr">Setting → System → General → Date &amp; Time</bdi> تعیین کنید.</li>
+  <li>پورت‌ها را بررسی کنید. <bdi dir="ltr">Setting → Network → Port</bdi>: پورت <bdi dir="ltr">HTTP 80</bdi> و <bdi dir="ltr">RTSP 554. ONVIF</bdi> از همان پورت <bdi dir="ltr">HTTP</bdi> استفاده می‌کند؛ فیلد جداگانه‌ای برای پورت <bdi dir="ltr">ONVIF</bdi> نیست.</li>
+  <li>یک کاربر <bdi dir="ltr">ONVIF</bdi> بسازید. <bdi dir="ltr">Setting → System → Account → ONVIF User → Add</bdi> (در رابط جدیدتر و <bdi dir="ltr">Amcrest: Maintain → Account → ONVIF User → Add</bdi>). این فهرست حساب جداگانه‌ای است. توصیهٔ خود <bdi dir="ltr">Dahua</bdi> و <bdi dir="ltr">Amcrest</bdi> این است که نام کاربری و رمز <bdi dir="ltr">ONVIF</bdi> همان نام کاربری و رمز ورود وب باشد.</li>
+  <li>در میان‌افزارهای جدیدتر <bdi dir="ltr">Amcrest</bdi> که حساب <bdi dir="ltr">admin</bdi> را از راه <bdi dir="ltr">ONVIF</bdi> رد می‌کنند، کاربری دقیقاً با نام <bdi dir="ltr">onvif</bdi> بسازید؛ این راه‌حل در مستندات آمده است.</li>
+  <li>کدک را روی <bdi dir="ltr">H.264</bdi> ساده بگذارید. <bdi dir="ltr">Setting → Camera → Video</bdi>: گزینهٔ <bdi dir="ltr">Smart Codec</bdi> را خاموش کنید و نرخ بیت را حداکثر <bdi dir="ltr">4096 kbps</bdi> نگه دارید. ویکی خود <bdi dir="ltr">Dahua</bdi> می‌گوید برای افزودن با <bdi dir="ltr">RTSP</bdi>، تصویر باید <bdi dir="ltr">H.264</bdi> باشد و نمی‌تواند <bdi dir="ltr">H.265</bdi> باشد.</li>
+  <li>اگر به <bdi dir="ltr">ONVIF</bdi> نیاز دارید، <bdi dir="ltr">HTTPS</bdi> را روشن نکنید؛ در این پلتفرم معمولاً پیدا شدن و اتصال <bdi dir="ltr">ONVIF</bdi> را خراب می‌کند.</li>
+  <li>آزمایش: <code>ffprobe -rtsp_transport tcp &quot;rtsp://onvif:PASS@IP:554/cam/realmonitor?channel=1&amp;subtype=0&quot;</code></li>
+  <li>به شماره‌گذاری دقت کنید: <bdi dir="ltr">channel=</bdi> در <bdi dir="ltr">RTSP</bdi> از 1 شروع می‌شود، ولی <bdi dir="ltr">channel=</bdi> در <bdi dir="ltr">CGI</bdi> عکس از 0 شروع می‌شود و پیش‌فرض آن 0 است. <bdi dir="ltr">subtype 0</bdi> یعنی اصلی، 1 یعنی فرعی و 2 یعنی سوم.</li>
+  <li>وقتی نام کاربری و رمز را داخل نشانی می‌گذارید، نویسه‌های ویژهٔ رمز را با کد درصدی بنویسید: @ می‌شود %40، : می‌شود %<bdi dir="ltr">3A</bdi>، / می‌شود %<bdi dir="ltr">2F</bdi>.</li>
+</ol>
+<p class="small">بررسی از کامپیوتر (اختیاری): <code>ffprobe -v warning -rtsp_transport tcp &quot;rtsp://&lt;user&gt;:&lt;pass&gt;@&lt;ip&gt;:554/cam/realmonitor?channel=1&amp;subtype=0&quot;</code></p>
+
+<h2>افزودن به <bdi dir="ltr">ProSight</bdi></h2>
+<ol class="steps">
+  <li>مطمئن شوید گوشی به همان وای‌فای دوربین وصل است.</li>
+  <li><bdi dir="ltr">ProSight</bdi> را باز کنید و به <strong><bdi dir="ltr">Settings → Camera Pairing</bdi></strong> (تنظیمات ← جفت‌سازی دوربین) بروید. <bdi dir="ltr">ProSight</bdi> شبکهٔ شما را برای یافتن دوربین‌ها می‌گردد.</li>
+  <li>کنار دوربین خود <strong><bdi dir="ltr">Pair</bdi></strong> (جفت کردن) را بزنید و با نام کاربری و رمز عبور دوربین وارد شوید.</li>
+  <li>اگر پیدا نشد، <strong><bdi dir="ltr">Add by RTSP URL</bdi></strong> (افزودن با نشانی <bdi dir="ltr">RTSP</bdi>) را بزنید و نشانی استریم بالا را با <bdi dir="ltr">IP</bdi>، نام کاربری و رمز عبور دوربین خود وارد کنید. در <strong><bdi dir="ltr">Manual setup (advanced)</bdi></strong> (تنظیم دستی، پیشرفته) می‌توانید پورت و مسیر را خودتان تعیین کنید.</li>
+</ol>
+<p class="note"><strong>نکتهٔ برنامه دربارهٔ <bdi dir="ltr">Imou</bdi>:</strong> رمز عبور همان کد ایمنی <bdi dir="ltr">(safety code)</bdi> چاپ‌شده روی دوربین است، نه رمز حساب <bdi dir="ltr">Imou</bdi> شما.</p>
+<p class="small">مکالمهٔ دوطرفه و چرخش و زوم، افزون بر <bdi dir="ltr">RTSP</bdi>، به روشن بودن <bdi dir="ltr">ONVIF</bdi> هم نیاز دارند.</p>
+
+<aside class="cta">
+  <p><strong><bdi dir="ltr">ProSight: IP Camera Viewer</bdi></strong> برنامه‌ای رایگان و بدون تبلیغات برای اندروید است که تا هشت دوربین <bdi dir="ltr">RTSP/ONVIF</bdi> شبکهٔ خانه را نشان می‌دهد، با صدا، مکالمهٔ دوطرفه، چرخش و زوم <bdi dir="ltr">(PTZ)</bdi> و هشدار حرکت. ویدئو مستقیم از دوربین به گوشی می‌رود.</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=fa&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Dimou-fa">دریافت از <bdi dir="ltr">Google Play</bdi></a></p>
+  <p class="small">فقط در همان شبکهٔ دوربین‌ها کار می‌کند (بدون تماشا از راه دور). اندروید 8.0 یا بالاتر. اشتراک اختیاری <bdi dir="ltr">ProSight Plus</bdi> نمای دوتایی و چهارتایی، عکس، ضبط و تشخیص انسان روی خود گوشی را اضافه می‌کند. منوهای برنامه به زبان انگلیسی هستند.</p>
+</aside>
+
+<h2>ضبط روی کامپیوتر ویندوزی (بتا)</h2>
+<p><bdi dir="ltr">ProSight</bdi> برای ویندوز دوربین‌های <bdi dir="ltr">RTSP</bdi> و <bdi dir="ltr">ONVIF</bdi> را روی دیسک خودتان ضبط می‌کند و لحظه‌هایی را که انسان یا خودرو در آن‌هاست پیدا می‌کند. ضبط‌ها و تشخیص روی کامپیوتر شما می‌ماند.</p>
+<p class="small">این یک نسخهٔ آزمایشی به زبان انگلیسی است. تا امروز بیشتر با دوربین‌های شبیه‌سازی‌شده آزمایش شده، پس با دوربین‌های واقعی انتظار ایراد داشته باشید. ویندوز دربارهٔ ناشر ناشناس هشدار می‌دهد، چون فایل نصب هنوز امضا نشده است.</p>
+<p><a href="https://prosight.dimitec.ca/fa/windows/">دربارهٔ <bdi dir="ltr">ProSight</bdi> برای ویندوز</a></p>
+
+<h2>همان پلتفرم، همان مراحل</h2><ul><li><a href="/fa/dahua/"><bdi dir="ltr">Dahua</bdi></a></li><li><a href="/fa/amcrest/"><bdi dir="ltr">Amcrest</bdi></a></li><li><a href="/fa/lorex/"><bdi dir="ltr">Lorex</bdi></a></li></ul>
+<p class="small">آخرین بررسی: <bdi dir="ltr">2026-12-20</bdi>.</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">زبان: <a href="/imou/" hreflang="en" lang="en" data-lang="en"><bdi dir="ltr">English</bdi></a> · <a href="/de/imou/" hreflang="de" lang="de" data-lang="de"><bdi dir="ltr">Deutsch</bdi></a> · <a href="/fr/imou/" hreflang="fr" lang="fr" data-lang="fr"><bdi dir="ltr">Français</bdi></a> · <a href="/es/imou/" hreflang="es" lang="es" data-lang="es"><bdi dir="ltr">Español</bdi></a> · <a href="/it/imou/" hreflang="it" lang="it" data-lang="it"><bdi dir="ltr">Italiano</bdi></a> · <a href="/nl/imou/" hreflang="nl" lang="nl" data-lang="nl"><bdi dir="ltr">Nederlands</bdi></a> · <a href="/pl/imou/" hreflang="pl" lang="pl" data-lang="pl"><bdi dir="ltr">Polski</bdi></a> · <a href="/tr/imou/" hreflang="tr" lang="tr" data-lang="tr"><bdi dir="ltr">Türkçe</bdi></a> · <a href="/ja/imou/" hreflang="ja" lang="ja" data-lang="ja">日本語</a> · <a href="/ko/imou/" hreflang="ko" lang="ko" data-lang="ko">한국어</a> · <a href="/id/imou/" hreflang="id" lang="id" data-lang="id"><bdi dir="ltr">Bahasa Indonesia</bdi></a> · <a href="/pt-br/imou/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br"><bdi dir="ltr">Português (Brasil)</bdi></a> · <a href="/zh/imou/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh">简体中文</a> · <strong lang="fa">فارسی</strong></div>
+  <div>© <bdi dir="ltr">2026 Dimitec Technologies Inc., Canada</bdi> · <a href="https://www.dimitec.ca/press">رسانه‌ها</a> · <a href="https://prosight.dimitec.ca/privacy.html">حریم خصوصی <bdi dir="ltr">ProSight</bdi></a></div>
+  <div class="small">مراحل از مرجع <a href="https://thebestjason.github.io/camera-lookup/">جست‌وجوی مدل دوربین <bdi dir="ltr">(Camera Model Lookup)</bdi></a> ما گرفته شده است. منوها با هر میان‌افزار (فرم‌ور) تغییر می‌کنند و ممکن است پروتکل‌ها بین نسخه‌ها خاموش شوند؛ پس با دوربین خودتان مقایسه کنید. نام برندها متعلق به صاحبانشان است؛ این سایت وابستگی‌ای به آن‌ها ندارد.</div>
+</div></footer>
+</body>
+</html>

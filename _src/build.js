@@ -9,6 +9,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const rtl = require('./rtl.js'); // copied from the Whatababy repository (tools/site/rtl.js)
 
 const ROOT = path.join(__dirname, '..');
 const I18N = path.join(__dirname, 'i18n');
@@ -32,6 +33,9 @@ const LANGS = {
   ko: { tag: 'ko', hl: 'ko', name: '한국어' },
   id: { tag: 'id', hl: 'id', name: 'Bahasa Indonesia' },
   'pt-br': { tag: 'pt-BR', hl: 'pt-BR', name: 'Português (Brasil)' },
+  zh: { tag: 'zh-Hans', hl: 'zh-CN', name: '简体中文', og: 'zh_CN' },
+  // Numbers stay in Latin digits, like the ports and addresses around them.
+  fa: { tag: 'fa', hl: 'fa', name: 'فارسی', og: 'fa_IR', rtl: true, num: 'fa-u-nu-latn' },
 };
 
 const html = fs.readFileSync(BOOK, 'utf8');
@@ -164,7 +168,7 @@ function stepHtml(t) {
   const hold = m => { const t = m.match(/[.]+$/); if (t && /:\/\//.test(m)) m = m.slice(0, -t[0].length); keep.push(m); return `\u0000${keep.length - 1}\u0000` + (t && /:\/\//.test(m + t[0]) ? t[0] : ''); };
   let out = t
     .replace(/ffprobe [^"“”]*["“][^"”]*["”]/g, hold)
-    .replace(/(?:rtsps?|https?):\/\/[^\s"',;)、。）]+/g, hold)
+    .replace(/(?:rtsps?|https?):\/\/[^\s"',;)、。），；：،؛]+/g, hold)
     .replace(/(?<![\w/])\/[A-Za-z][\w./?=&-]*(?:_main|_sub|\.sdp|\/\d{3}|stream\d|video\d|live\/ch0|ch\d+\/\d)\b/g, hold);
   out = esc(out);
   return out.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${esc(keep[i])}</code>`);
@@ -208,18 +212,18 @@ d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(
 if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;
 var alt={};[].forEach.call(d.querySelectorAll('link[rel=alternate][hreflang]'),function(l){alt[l.hreflang.toLowerCase()]=l.href});
 var s=null;try{s=localStorage.getItem(K)}catch(x){}
-function go(t){if(alt[t]&&alt[t]!==location.href.split("#")[0])location.replace(alt[t]+location.hash)}
+function go(t){if(t.slice(0,2)==="zh")t="zh-hans";if(alt[t]&&alt[t]!==location.href.split("#")[0])location.replace(alt[t]+location.hash)}
 if(s){if(s!=="en")go(s);return}
 var L=navigator.languages||[navigator.language||""];
-for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(alt[b]){go(b);return}}
+for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
 }catch(e){}})();</script>`;
-const langMenu = (code, slug) => `<details class="lang-menu"><summary aria-label="Language">🌐 ${esc(LANGS[code].name)}</summary><ul>${langs.map(c => `<li><a href="${prefix(c)}/${slug ? slug + '/' : ''}" hreflang="${LANGS[c].tag}" lang="${LANGS[c].tag}" data-lang="${LANGS[c].tag.toLowerCase()}"${c === code ? ' aria-current="true"' : ''}>${esc(LANGS[c].name)}</a></li>`).join('')}</ul></details>`;
+const langMenu = (code, slug) => `<details class="lang-menu"><summary aria-label="Language">🌐 ${esc(LANGS[code].name)}</summary><ul>${langs.map(c => `<li><a href="${prefix(c)}/${slug ? slug + '/' : ''}" hreflang="${LANGS[c].tag}" lang="${LANGS[c].tag}" data-lang="${c}"${c === code ? ' aria-current="true"' : ''}>${esc(LANGS[c].name)}</a></li>`).join('')}</ul></details>`;
 const play = (code, campaign) => `${PLAY}&hl=${LANGS[code].hl}&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3D${encodeURIComponent(campaign + (code === 'en' ? '' : '-' + code))}`;
 
 function head(L, code, { title, desc, slug, jsonld }) {
   const url = pageUrl(code, slug);
   return `<!doctype html>
-<html lang="${LANGS[code].tag}">
+<html lang="${LANGS[code].tag}"${LANGS[code].rtl ? ' dir="rtl"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -236,7 +240,7 @@ ${alternates(slug)}
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:locale" content="${LANGS[code].tag.replace('-', '_')}">
+<meta property="og:locale" content="${LANGS[code].og || LANGS[code].tag.replace('-', '_')}">
 <link rel="icon" href="/img/prosight-icon.png">
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/guides.css">
@@ -254,7 +258,7 @@ ${REDIRECT_JS}
 function foot(L, code, slug) {
   const switcher = langs.map(c => c === code
     ? `<strong lang="${LANGS[c].tag}">${esc(LANGS[c].name)}</strong>`
-    : `<a href="${prefix(c)}/${slug ? slug + '/' : ''}" hreflang="${LANGS[c].tag}" lang="${LANGS[c].tag}" data-lang="${LANGS[c].tag.toLowerCase()}">${esc(LANGS[c].name)}</a>`).join(' · ');
+    : `<a href="${prefix(c)}/${slug ? slug + '/' : ''}" hreflang="${LANGS[c].tag}" lang="${LANGS[c].tag}" data-lang="${c}">${esc(LANGS[c].name)}</a>`).join(' · ');
   return `</main>
 <footer><div class="wrap">
   <div class="langs">${esc(L.ui.langLabel)}: ${switcher}</div>
@@ -279,7 +283,7 @@ const cta = (L, code, campaign) => `<aside class="cta">
 const write = (code, slug, content) => {
   const dir = path.join(ROOT, prefix(code).slice(1), slug || '');
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), content);
+  fs.writeFileSync(path.join(dir, 'index.html'), LANGS[code].rtl ? rtl(content) : content);
 };
 const brandName = (L, p) => L.titles[p.slug] || en.titles[p.slug] || brandRow(p.brands[0]).name.replace(/^Eufy$/, 'eufy');
 
@@ -287,7 +291,7 @@ const brandName = (L, p) => L.titles[p.slug] || en.titles[p.slug] || brandRow(p.
 const sitemap = [];
 for (const code of langs) {
   const L = loadLang(code);
-  const loc = LANGS[code].tag;
+  const loc = LANGS[code].tag, num = LANGS[code].num || loc;
   const byProc = {};
   for (const p of PAGES) (byProc[p.proc] = byProc[p.proc] || []).push(p);
 
@@ -316,7 +320,7 @@ for (const code of langs) {
   <dl>
     <dt>${esc(L.ui.streamAddress)}</dt><dd><ul class="plain">${urls}</ul><span class="small">${L.ui.streamLegend}</span></dd>
     ${proc.ports ? `<dt>${esc(L.ui.ports)}</dt><dd>${esc(proc.ports)}</dd>` : ''}
-    <dt>${esc(L.ui.modelsInLookup)}</dt><dd>${models.toLocaleString(loc)} — <a href="${LOOKUP}">${esc(L.ui.findModel)}</a></dd>
+    <dt>${esc(L.ui.modelsInLookup)}</dt><dd>${models.toLocaleString(num)} — <a href="${LOOKUP}">${esc(L.ui.findModel)}</a></dd>
   </dl>
 </section>
 
@@ -382,7 +386,7 @@ ${cta(L, code, slug)}
 <p class="eyebrow">${esc(L.ui.indexEyebrow)}</p>
 <h1>${esc(L.ui.indexH1)}</h1>
 <p class="lede">${L.ui.indexLede}</p>
-<p class="small">${fill(L.ui.indexSmall, { lookup: LOOKUP, count: book.counts.total.toLocaleString(loc) })}</p>
+<p class="small">${fill(L.ui.indexSmall, { lookup: LOOKUP, count: book.counts.total.toLocaleString(num) })}</p>
 <div class="grid">
 ${Object.entries(groups).map(([g, ps]) => `<section><h2>${esc(g)}</h2><ul>${ps.map(p => `<li><a href="${prefix(code)}/${p.slug}/">${esc(brandName(L, p))}</a></li>`).join('')}</ul></section>`).join('\n')}
 <section><h2>${esc(L.ui.indexCloudGroup)}</h2><ul><li><a href="${prefix(code)}/cloud-cameras/">${esc(L.ui.indexCloudLink)}</a></li></ul></section>

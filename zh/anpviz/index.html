@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="25774F3B33B5F05448AE809F3C4D613A">
+<title>Anpviz的RTSP地址与安卓设置，不用云端</title>
+<meta name="description" content="怎样在Anpviz摄像头上打开RTSP和ONVIF，准确的视频流地址和端口，以及怎样在家庭网络里用安卓手机观看。">
+<link rel="canonical" href="https://guides.dimitec.ca/zh/anpviz/">
+<link rel="alternate" hreflang="en" href="https://guides.dimitec.ca/anpviz/">
+<link rel="alternate" hreflang="de" href="https://guides.dimitec.ca/de/anpviz/">
+<link rel="alternate" hreflang="fr" href="https://guides.dimitec.ca/fr/anpviz/">
+<link rel="alternate" hreflang="es" href="https://guides.dimitec.ca/es/anpviz/">
+<link rel="alternate" hreflang="it" href="https://guides.dimitec.ca/it/anpviz/">
+<link rel="alternate" hreflang="nl" href="https://guides.dimitec.ca/nl/anpviz/">
+<link rel="alternate" hreflang="pl" href="https://guides.dimitec.ca/pl/anpviz/">
+<link rel="alternate" hreflang="tr" href="https://guides.dimitec.ca/tr/anpviz/">
+<link rel="alternate" hreflang="ja" href="https://guides.dimitec.ca/ja/anpviz/">
+<link rel="alternate" hreflang="ko" href="https://guides.dimitec.ca/ko/anpviz/">
+<link rel="alternate" hreflang="id" href="https://guides.dimitec.ca/id/anpviz/">
+<link rel="alternate" hreflang="pt-BR" href="https://guides.dimitec.ca/pt-br/anpviz/">
+<link rel="alternate" hreflang="zh-Hans" href="https://guides.dimitec.ca/zh/anpviz/">
+<link rel="alternate" hreflang="fa" href="https://guides.dimitec.ca/fa/anpviz/">
+<link rel="alternate" hreflang="x-default" href="https://guides.dimitec.ca/anpviz/">
+<meta property="og:title" content="Anpviz的RTSP地址与安卓设置，不用云端">
+<meta property="og:description" content="怎样在Anpviz摄像头上打开RTSP和ONVIF，准确的视频流地址和端口，以及怎样在家庭网络里用安卓手机观看。">
+<meta property="og:url" content="https://guides.dimitec.ca/zh/anpviz/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://guides.dimitec.ca/img/prosight-share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="/img/prosight-icon.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"zh-Hans","name":"怎样不用云端，在安卓上查看Anpviz摄像头","description":"怎样在Anpviz摄像头上打开RTSP和ONVIF，准确的视频流地址和端口，以及怎样在家庭网络里用安卓手机观看。","dateModified":"2026-12-20","step":[{"@type":"HowToStep","position":1,"text":"激活摄像头。它出厂时没有密码，激活之前不会传输数据。请用浏览器打开它的IP，或用SADP工具找到它。密码必须为8–16个字符，至少包含两类字符。"},{"@type":"HowToStep","position":2,"text":"先校准时间，再做其他事。Configuration → System → System Settings → Time Settings（配置 → 系统 → 系统设置 → 时间设置）。指定一个NTP服务器，并设好时区。时间不准会让ONVIF认证失败，而且错误提示会误导人。"},{"@type":"HowToStep","position":3,"text":"启用ONVIF。Configuration → Network → Advanced Settings → Integration Protocol → 勾选Enable ONVIF。固件V5.5.0及更高版本默认是关闭的。"},{"@type":"HowToStep","position":4,"text":"在同一页面上添加ONVIF用户：点按Add。这是与网页界面分开的另一套账号；对ONVIF来说，您的admin账号并不存在。用户名用onvif，Level设为Administrator，密码沿用激活时的密码。"},{"@type":"HowToStep","position":5,"text":"把ONVIF认证的下拉菜单从Digest改为Digest&WS-UsernameToken，然后重启摄像头。不重启，更改就不会生效；大多数“ONVIF认证失败”的问题都是到这一步才解决的。"},{"@type":"HowToStep","position":6,"text":"设置RTSP认证。System → Security → Authentication：RTSP Authentication = digest/basic，RTSP Digest Algorithm = MD5，WEB Digest Algorithm = MD5。较旧的客户端需要Basic；Network Optix 6.1及更高版本拒绝Basic，要求使用Digest。"},{"@type":"HowToStep","position":7,"text":"关闭Smart编码。Configuration → Video/Audio → Video：把Video Encoding设为H.264（不要选H.264+或H.265+），Profile选High，码率不超过4096 kbps。带“+”的变体是私有格式，会让第三方解码器出错。"},{"@type":"HowToStep","position":8,"text":"调试期间关闭登录锁定。Maintenance and Security → Security → Login Management → 取消勾选Enable Illegal Login Lock（旧界面：System → Security → Security Service）。几次登录失败后，它会把VMS的IP列入黑名单，造成“开始能用，后来就断了”的故障。"},{"@type":"HowToStep","position":9,"text":"测试视频流：ffprobe -rtsp_transport tcp \"rtsp://onvif:PASS@IP:554/Streaming/Channels/101\""},{"@type":"HowToStep","position":10,"text":"通道ID的算法：（通道号 × 100）+ 码流号，其中1=主码流，2=子码流，3=第三码流。通道1的主码流 = 101。在有16路模拟输入的NVR上，数字通道从17开始，所以是1701。"}]}</script>
+<script>(function(){try{var d=document,h=d.documentElement,K="dimitec-lang",ua=navigator.userAgent;
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-lang]");if(a)try{localStorage.setItem(K,a.getAttribute("data-lang"))}catch(x){}});
+if(h.lang!=="en"||/bot|crawl|spider|slurp|preview|lighthouse/i.test(ua))return;
+var alt={};[].forEach.call(d.querySelectorAll('link[rel=alternate][hreflang]'),function(l){alt[l.hreflang.toLowerCase()]=l.href});
+var s=null;try{s=localStorage.getItem(K)}catch(x){}
+function go(t){if(t.slice(0,2)==="zh")t="zh-hans";if(alt[t]&&alt[t]!==location.href.split("#")[0])location.replace(alt[t]+location.hash)}
+if(s){if(s!=="en")go(s);return}
+var L=navigator.languages||[navigator.language||""];
+for(var i=0;i<L.length;i++){var t=(L[i]||"").toLowerCase(),b=t.split("-")[0];if(b==="en")return;if(b==="pt"){go("pt-br");return}if(b==="zh")b="zh-hans";if(alt[b]){go(b);return}}
+}catch(e){}})();</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="/zh/"><img src="/img/prosight-icon.png" alt="" width="34" height="34"> ProSight摄像头设置指南</a>
+  <nav aria-label="Site"><a href="/zh/">全部品牌</a><a href="https://thebestjason.github.io/camera-lookup/">型号查询</a><a href="https://www.dimitec.ca">Dimitec</a><details class="lang-menu"><summary aria-label="Language">🌐 简体中文</summary><ul><li><a href="/anpviz/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/de/anpviz/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/anpviz/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/es/anpviz/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/it/anpviz/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/nl/anpviz/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/pl/anpviz/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/tr/anpviz/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/ja/anpviz/" hreflang="ja" lang="ja" data-lang="ja">日本語</a></li><li><a href="/ko/anpviz/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></li><li><a href="/id/anpviz/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/pt-br/anpviz/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a></li><li><a href="/zh/anpviz/" hreflang="zh-Hans" lang="zh-Hans" data-lang="zh" aria-current="true">简体中文</a></li><li><a href="/fa/anpviz/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></li></ul></details></nav>
+</div></header>
+<main class="wrap narrow">
+
+<p class="eyebrow">海康威视平台</p>
+<h1>怎样不用云端，在安卓上查看Anpviz摄像头</h1>
+<p class="lede">Anpviz摄像头使用<strong>Hikvision</strong>平台。本指南适用于：海康威视（Hikvision）、Annke、HiLook、HiWatch、Anpviz，以及其他品牌的海康威视OEM设备（可通过/Streaming/Channels/路径，或默认IP 192.0.0.64 / 192.168.1.64辨认）。请按步骤打开摄像头的本地视频流，再把它添加到ProSight之类的查看应用里。</p>
+
+<section class="facts">
+  <h2>速查</h2>
+  <dl>
+    <dt>视频流地址</dt><dd><ul class="plain"><li><code>rtsp://&lt;u&gt;:&lt;p&gt;@&lt;ip&gt;:554/Streaming/Channels/101</code></li></ul><span class="small">&lt;u&gt;和&lt;p&gt;是摄像头的用户名和密码；&lt;ip&gt;是它在您网络里的地址。</span></dd>
+    <dt>端口</dt><dd>ONVIF 80 · RTSP 554 · SDK 8000（不是ONVIF）</dd>
+    <dt>型号查询收录的型号数</dt><dd>7 — <a href="https://thebestjason.github.io/camera-lookup/">查找您的具体型号</a></dd>
+  </dl>
+</section>
+
+<h2>一步步设置摄像头</h2>
+<ol class="steps">
+  <li>激活摄像头。它出厂时没有密码，激活之前不会传输数据。请用浏览器打开它的IP，或用SADP工具找到它。密码必须为8–16个字符，至少包含两类字符。</li>
+  <li>先校准时间，再做其他事。Configuration → System → System Settings → Time Settings（配置 → 系统 → 系统设置 → 时间设置）。指定一个NTP服务器，并设好时区。时间不准会让ONVIF认证失败，而且错误提示会误导人。</li>
+  <li>启用ONVIF。Configuration → Network → Advanced Settings → Integration Protocol → 勾选Enable ONVIF。固件V5.5.0及更高版本默认是关闭的。</li>
+  <li>在同一页面上添加ONVIF用户：点按Add。这是与网页界面分开的另一套账号；对ONVIF来说，您的admin账号并不存在。用户名用onvif，Level设为Administrator，密码沿用激活时的密码。</li>
+  <li>把ONVIF认证的下拉菜单从Digest改为Digest&amp;WS-UsernameToken，然后重启摄像头。不重启，更改就不会生效；大多数“ONVIF认证失败”的问题都是到这一步才解决的。</li>
+  <li>设置RTSP认证。System → Security → Authentication：RTSP Authentication = digest/basic，RTSP Digest Algorithm = MD5，WEB Digest Algorithm = MD5。较旧的客户端需要Basic；Network Optix 6.1及更高版本拒绝Basic，要求使用Digest。</li>
+  <li>关闭Smart编码。Configuration → Video/Audio → Video：把Video Encoding设为H.264（不要选H.264+或H.265+），Profile选High，码率不超过4096 kbps。带“+”的变体是私有格式，会让第三方解码器出错。</li>
+  <li>调试期间关闭登录锁定。Maintenance and Security → Security → Login Management → 取消勾选Enable Illegal Login Lock（旧界面：System → Security → Security Service）。几次登录失败后，它会把VMS的IP列入黑名单，造成“开始能用，后来就断了”的故障。</li>
+  <li>测试视频流：<code>ffprobe -rtsp_transport tcp &quot;rtsp://onvif:PASS@IP:554/Streaming/Channels/101&quot;</code></li>
+  <li>通道ID的算法：（通道号 × 100）+ 码流号，其中1=主码流，2=子码流，3=第三码流。通道1的主码流 = 101。在有16路模拟输入的NVR上，数字通道从17开始，所以是1701。</li>
+</ol>
+<p class="small">在电脑上检查（可选）： <code>ffprobe -v warning -rtsp_transport tcp -show_entries stream=codec_name,width,height &quot;rtsp://&lt;user&gt;:&lt;pass&gt;@&lt;ip&gt;:554/Streaming/Channels/101&quot;</code></p>
+
+<h2>添加到ProSight</h2>
+<ol class="steps">
+  <li>确认手机和摄像头连接的是同一个Wi-Fi网络。</li>
+  <li>打开ProSight，进入<strong>Settings → Camera Pairing</strong>（设置 → 摄像头配对）。ProSight会在您的网络里搜索摄像头。</li>
+  <li>点按您的摄像头旁边的<strong>Pair</strong>（配对），用摄像头的用户名和密码登录。</li>
+  <li>如果没有找到，点按<strong>Add by RTSP URL</strong>（通过RTSP地址添加），填入上面的视频流地址，并换成您摄像头的IP地址、用户名和密码。在<strong>Manual setup (advanced)</strong>（手动设置，高级）里可以自己指定端口和路径。</li>
+</ol>
+
+<p class="small">双向对讲和云台控制除了RTSP，还需要打开ONVIF。</p>
+
+<aside class="cta">
+  <p><strong>ProSight: IP Camera Viewer</strong>是一款免费、无广告的安卓应用，最多可显示家庭网络里的8个RTSP/ONVIF摄像头，支持声音、双向对讲、云台控制和移动侦测提醒。视频从摄像头直接传到手机。</p>
+  <p><a class="btn" href="https://play.google.com/store/apps/details?id=com.dimitec.prosight&hl=zh-CN&referrer=utm_source%3Dguides%26utm_medium%3Dweb%26utm_campaign%3Danpviz-zh">在Google Play上获取</a></p>
+  <p class="small">只能在与摄像头相同的网络里使用（不支持远程查看）。需要安卓8.0或更高版本。可选订阅ProSight Plus会增加双画面和四画面、截图、录像，以及在手机上运行的人形侦测。 应用的菜单为英文。</p>
+</aside>
+
+<h2>在Windows电脑上录像（测试版）</h2>
+<p>ProSight Windows版把RTSP和ONVIF摄像头的画面录到您自己的硬盘上，并找出有人和车辆出现的时刻。录像和识别都留在您的电脑上。</p>
+<p class="small">这是测试版本，界面为英文。目前主要用模拟摄像头测试过，接真实摄像头时可能会遇到问题。安装程序还没有签名，所以Windows会提示“未知发布者”。</p>
+<p><a href="https://prosight.dimitec.ca/zh/windows/">了解ProSight Windows版</a></p>
+
+<h2>相同平台，相同步骤</h2><ul><li><a href="/zh/hikvision/">海康威视（Hikvision）</a></li><li><a href="/zh/annke/">Annke</a></li><li><a href="/zh/hilook-hiwatch/">HiLook和HiWatch</a></li></ul>
+<p class="small">最近核对日期：2026-12-20。</p>
+</main>
+<footer><div class="wrap">
+  <div class="langs">语言: <a href="/anpviz/" hreflang="en" lang="en" data-lang="en">English</a> · <a href="/de/anpviz/" hreflang="de" lang="de" data-lang="de">Deutsch</a> · <a href="/fr/anpviz/" hreflang="fr" lang="fr" data-lang="fr">Français</a> · <a href="/es/anpviz/" hreflang="es" lang="es" data-lang="es">Español</a> · <a href="/it/anpviz/" hreflang="it" lang="it" data-lang="it">Italiano</a> · <a href="/nl/anpviz/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a> · <a href="/pl/anpviz/" hreflang="pl" lang="pl" data-lang="pl">Polski</a> · <a href="/tr/anpviz/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a> · <a href="/ja/anpviz/" hreflang="ja" lang="ja" data-lang="ja">日本語</a> · <a href="/ko/anpviz/" hreflang="ko" lang="ko" data-lang="ko">한국어</a> · <a href="/id/anpviz/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a> · <a href="/pt-br/anpviz/" hreflang="pt-BR" lang="pt-BR" data-lang="pt-br">Português (Brasil)</a> · <strong lang="zh-Hans">简体中文</strong> · <a href="/fa/anpviz/" hreflang="fa" lang="fa" data-lang="fa">فارسی</a></div>
+  <div>© 2026 Dimitec Technologies Inc., Canada · <a href="https://www.dimitec.ca/press">媒体资料</a> · <a href="https://prosight.dimitec.ca/privacy.html">ProSight隐私政策</a></div>
+  <div class="small">步骤来自我们的<a href="https://thebestjason.github.io/camera-lookup/">摄像头型号查询（Camera Model Lookup）</a>资料。固件更新会改变菜单，也可能在版本之间关闭某些协议，请以您手中的摄像头为准。品牌名称归各自所有者所有；本站与它们没有关联。</div>
+</div></footer>
+</body>
+</html>
