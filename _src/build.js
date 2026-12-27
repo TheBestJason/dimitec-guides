@@ -17,7 +17,8 @@ const BOOK = path.join(ROOT, '..', 'camera-lookup', 'index.html');
 const SITE = 'https://guides.dimitec.ca';
 const LOOKUP = 'https://thebestjason.github.io/camera-lookup/';
 const PLAY = 'https://play.google.com/store/apps/details?id=com.dimitec.prosight';
-const UPDATED = '2026-12-20';
+const UPDATED = '2026-12-20'; // when the steps were last checked
+const CHANGED = '2026-12-27'; // when the pages last changed
 
 // Language code (URL folder) -> hreflang / html lang, Google Play hl, display name.
 const LANGS = {
@@ -300,8 +301,10 @@ for (const code of langs) {
     const proc = L.procs[p.proc];
     const brand = brandName(L, p);
     const models = rows.reduce((n, r) => n + r.models, 0);
-    const title = fill(L.ui.pageTitle, { brand });
-    const desc = fill(L.ui.pageDesc, { brand });
+    // People search for "tapo onvif port": say the number in the title, except where a brand has no single one
+    const port = ['night-owl', 'zosi', 'vstarcam-sricam'].includes(p.slug) ? '' : (en.procs[p.proc].ports.match(/ONVIF (\d+)/) || [])[1];
+    const plainTitle = fill(L.ui.pageTitle, { brand }), title = !port ? plainTitle : code === 'en' ? `${brand} RTSP URL and ONVIF port ${port}: setup steps` : [...plainTitle].length < 48 ? `${plainTitle} (ONVIF ${port})` : plainTitle;
+    const desc = port && code === 'en' ? `${brand} cameras: ONVIF port ${port}, RTSP port ${en.procs[p.proc].ports.match(/RTSP (\d+)/)[1]}. The exact stream address, the steps to switch both on, and how to watch on Android at home.` : fill(L.ui.pageDesc, { brand });
     const sameProc = byProc[p.proc].filter(x => x !== p);
     const jsonld = {
       '@context': 'https://schema.org', '@type': 'HowTo', inLanguage: loc,
@@ -403,7 +406,7 @@ ${pc(L, code)}
 const slugs = ['', ...new Set(sitemap)];
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${slugs.flatMap(slug => langs.map(code => `  <url><loc>${pageUrl(code, slug)}</loc><lastmod>${UPDATED}</lastmod>
+${slugs.flatMap(slug => langs.map(code => `  <url><loc>${pageUrl(code, slug)}</loc><lastmod>${CHANGED}</lastmod>
 ${langs.map(c => `    <xhtml:link rel="alternate" hreflang="${LANGS[c].tag}" href="${pageUrl(c, slug)}"/>`).join('\n')}
     <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl('en', slug)}"/>
   </url>`)).join('\n')}
