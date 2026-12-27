@@ -54,4 +54,4 @@ ${groups.map(([t, l], i) => `<details class="group${i === on ? ' on' : ''}" name
 ${menu || ''}
 <button class="burger" type="button" aria-expanded="false" aria-controls="menu">${esc(w[0])}</button><!--bar--></div></${tag}>`;
 }
-module.exports = { bar, codeOf, langs: Object.keys(W) };
+module.exports = { bar, codeOf, langs: Object.keys(W), W, HOUSE, BRANDS };

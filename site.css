@@ -56,7 +56,7 @@ h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
 .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr)); }
 .card { background: var(--soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; }
 .card p { margin: 0; color: var(--muted); }
-.shots { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+.shots { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); }
 .shot { margin: 0; }
 
 ul.ticks { list-style: none; padding: 0; margin: 0; }
