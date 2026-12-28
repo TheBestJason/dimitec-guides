@@ -159,7 +159,7 @@
         "Test : ffprobe -rtsp_transport tcp \"rtsp://camuser:campass@IP:554/stream1\" — /stream1 est le flux haute qualité, /stream2 le flux standard.",
         "Sur les modèles à double objectif, le téléobjectif correspond à /stream6 (haute qualité) et /stream7 (standard). Les clients ONVIF n'accèdent qu'à l'objectif grand-angle.",
         "Figez la version du firmware. Plusieurs versions de Tapo ont cassé l'authentification RTSP et ONVIF sur les C200 et C210 ; la solution trouvée par la communauté a été de revenir à une version antérieure.",
-        "Notez que le stockage cloud Tapo Care ne peut pas fonctionner en même temps que l'enregistrement sur NVR ou sur carte microSD."
+        "Enregistrement : une caméra Tapo peut utiliser deux de ces trois solutions en même temps, mais pas les trois : le stockage cloud Tapo Care, le stockage local (carte microSD ou Tapo Hub) et un NVR ou un NAS."
       ]
     },
     "P-VIGI": {

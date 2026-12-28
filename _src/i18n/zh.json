@@ -163,7 +163,7 @@
         "测试：ffprobe -rtsp_transport tcp \"rtsp://camuser:campass@IP:554/stream1\" 。/stream1 是高画质视频流，/stream2 是标准画质。",
         "在双镜头型号上，长焦镜头是 /stream6 （高画质）和 /stream7 （标准画质）。ONVIF客户端只能访问广角镜头。",
         "固定固件版本。Tapo有多个版本的固件曾让C200和C210的RTSP和ONVIF认证失效；社区的解决办法是降级。",
-        "注意：Tapo Care云存储不能与NVR或microSD卡录像同时使用。"
+        "录像：Tapo 摄像头可以同时使用以下三种方式中的任意两种，但不能三种同时使用：Tapo Care 云存储、本地存储（microSD 卡或 Tapo Hub），以及 NVR 或 NAS。"
       ]
     },
     "P-VIGI": {

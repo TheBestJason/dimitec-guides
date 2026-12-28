@@ -156,7 +156,7 @@
         "Test: ffprobe -rtsp_transport tcp \"rtsp://camuser:campass@IP:554/stream1\" — /stream1 yüksek kaliteli akış, /stream2 standart akıştır.",
         "Çift lensli modellerde telefoto lensin akışları /stream6 (yüksek) ve /stream7 (standart) yollarıdır. ONVIF istemcileri yalnızca geniş açılı lense erişebilir.",
         "Firmware'i sabitleyin. Birçok Tapo sürümü C200 ve C210'da RTSP ve ONVIF kimlik doğrulamasını bozdu; topluluğun çözümü sürüm düşürmek oldu.",
-        "Tapo Care bulut depolamasının NVR veya microSD kaydıyla aynı anda çalışamayacağını unutmayın."
+        "Kayıt: Bir Tapo kamera şu üç yoldan ikisini aynı anda kullanabilir, ancak üçünü birden kullanamaz: Tapo Care bulut depolaması, yerel depolama (microSD kart veya Tapo Hub) ve NVR veya NAS."
       ]
     },
     "P-VIGI": {

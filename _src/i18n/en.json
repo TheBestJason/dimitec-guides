@@ -159,7 +159,7 @@
         "Test: ffprobe -rtsp_transport tcp \"rtsp://camuser:campass@IP:554/stream1\" — /stream1 is the high-quality stream, /stream2 is standard.",
         "On dual-lens models, the telephoto lens is /stream6 (high) and /stream7 (standard). ONVIF clients only reach the wide-angle lens.",
         "Pin the firmware. Multiple Tapo releases have broken RTSP and ONVIF authentication on the C200 and C210; the community fix has been to downgrade.",
-        "Note that Tapo Care cloud storage cannot run at the same time as NVR or microSD recording."
+        "Recording: a Tapo camera can use two of these three at the same time, but not all three: Tapo Care cloud storage, local storage (microSD card or Tapo Hub), and an NVR or NAS."
       ]
     },
     "P-VIGI": {

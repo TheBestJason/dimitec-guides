@@ -159,7 +159,7 @@
         "Uji: ffprobe -rtsp_transport tcp \"rtsp://camuser:campass@IP:554/stream1\" — /stream1 adalah stream kualitas tinggi, /stream2 adalah standar.",
         "Pada model lensa ganda, lensa telefoto ada di /stream6 (tinggi) dan /stream7 (standar). Klien ONVIF hanya bisa menjangkau lensa sudut lebar.",
         "Kunci versi firmware. Beberapa rilis Tapo telah merusak autentikasi RTSP dan ONVIF pada C200 dan C210; solusi dari komunitas adalah melakukan downgrade.",
-        "Perlu dicatat bahwa penyimpanan cloud Tapo Care tidak bisa berjalan bersamaan dengan perekaman NVR atau microSD."
+        "Perekaman: kamera Tapo dapat memakai dua dari tiga cara ini secara bersamaan, tetapi tidak ketiganya: penyimpanan cloud Tapo Care, penyimpanan lokal (kartu microSD atau Tapo Hub), dan NVR atau NAS."
       ]
     },
     "P-VIGI": {

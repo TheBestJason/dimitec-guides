@@ -159,7 +159,7 @@
         "Teste: ffprobe -rtsp_transport tcp \"rtsp://camuser:campass@IP:554/stream1\" — /stream1 é o stream de alta qualidade, /stream2 é o padrão.",
         "Nos modelos com duas lentes, a lente teleobjetiva é /stream6 (alta) e /stream7 (padrão). Clientes ONVIF só alcançam a lente grande-angular.",
         "Fixe a versão do firmware. Várias versões do Tapo quebraram a autenticação RTSP e ONVIF na C200 e na C210; a solução da comunidade tem sido fazer downgrade.",
-        "Observe que o armazenamento em nuvem Tapo Care não pode funcionar ao mesmo tempo que a gravação em NVR ou microSD."
+        "Gravação: uma câmera Tapo pode usar duas destas três opções ao mesmo tempo, mas não as três: o armazenamento em nuvem Tapo Care, o armazenamento local (cartão microSD ou Tapo Hub) e um NVR ou NAS."
       ]
     },
     "P-VIGI": {

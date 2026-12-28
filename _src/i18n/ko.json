@@ -159,7 +159,7 @@
         "테스트: ffprobe -rtsp_transport tcp \"rtsp://camuser:campass@IP:554/stream1\" — /stream1은 고화질 스트림, /stream2는 표준 화질입니다.",
         "듀얼 렌즈 모델에서는 망원 렌즈가 /stream6(고화질)과 /stream7(표준)입니다. ONVIF 클라이언트는 광각 렌즈에만 접근할 수 있습니다.",
         "펌웨어 버전을 고정하세요. 여러 Tapo 펌웨어가 C200과 C210에서 RTSP 및 ONVIF 인증을 망가뜨린 적이 있으며, 커뮤니티의 해결책은 다운그레이드였습니다.",
-        "Tapo Care 클라우드 저장소는 NVR 또는 microSD 녹화와 동시에 사용할 수 없다는 점에 유의하세요."
+        "녹화: Tapo 카메라는 Tapo Care 클라우드 저장소, 로컬 저장소(microSD 카드 또는 Tapo Hub), NVR 또는 NAS 세 가지 중 두 가지까지 동시에 사용할 수 있으며, 세 가지를 모두 동시에 사용할 수는 없습니다."
       ]
     },
     "P-VIGI": {
