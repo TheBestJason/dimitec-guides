@@ -281,6 +281,13 @@ const cta = (L, code, campaign) => `<aside class="cta">
   <p><a class="btn" href="${play(code, campaign)}">${esc(L.ui.ctaButton)}</a></p>
   <p class="small">${L.ui.ctaSmall}${L.ui.appEnglish ? ' ' + L.ui.appEnglish : ''}</p>
 </aside>`;
+// Brands people have at home: these cameras are also used in nurseries.
+const HOME_BRANDS = new Set(["amcrest", "aqara", "eufy", "ezviz", "foscam", "imou", "reolink", "tp-link-tapo", "vstarcam-sricam", "wansview", "wyze", "xmeye-icsee"]), BABY = require("./baby.js");
+const baby = (code, slug) => HOME_BRANDS.has(slug) ? `<h2>${esc(BABY[code][0])}</h2>
+<p>${esc(BABY[code][1])}</p>
+<p><a href="https://whatababy.dimitec.ca${prefix(code)}/camera-as-baby-monitor/">${esc(BABY[code][2])}</a></p>
+
+` : "";
 const write = (code, slug, content) => {
   const dir = path.join(ROOT, prefix(code).slice(1), slug || '');
   fs.mkdirSync(dir, { recursive: true });
@@ -347,7 +354,7 @@ ${cta(L, code, p.slug)}
 
 ${pc(L, code)}
 
-${sameProc.length ? `<h2>${esc(L.ui.samePlatform)}</h2><ul>${sameProc.map(x => `<li><a href="${prefix(code)}/${x.slug}/">${esc(brandName(L, x))}</a></li>`).join('')}</ul>` : ''}
+${baby(code, p.slug)}${sameProc.length ? `<h2>${esc(L.ui.samePlatform)}</h2><ul>${sameProc.map(x => `<li><a href="${prefix(code)}/${x.slug}/">${esc(brandName(L, x))}</a></li>`).join('')}</ul>` : ''}
 <p class="small">${esc(fill(L.ui.lastChecked, { date: UPDATED }))}</p>
 `;
     write(code, p.slug, head(L, code, { title, desc, slug: p.slug, jsonld }) + body + foot(L, code, p.slug));

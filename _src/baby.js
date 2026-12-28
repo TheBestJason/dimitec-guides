@@ -1,0 +1,18 @@
+// Pointer from the guides of home-camera brands to the WhataBaby guide: heading, text, link.
+// Copied from whatababy-legal/_src/camera-i18n.js (h, d, t); keep the two in step.
+module.exports = {
+  "en": ["Can your home camera and an old phone be your baby monitor?","Can the camera you already own, plus an old Android phone, be your baby monitor? What you need, where to place it, what to test, and when to buy one instead.","Use a home camera and an old phone as a baby monitor"],
+  "de": ["Können Kamera und altes Handy das Babyphone sein?","Taugen Kamera und altes Android-Handy als Babyphone? Was Sie brauchen, wohin die Kamera gehört, was zu testen ist und wann ein Kauf besser ist.","IP-Kamera und altes Handy als Babyphone nutzen"],
+  "fr": ["Votre caméra et un vieux téléphone peuvent-ils servir de babyphone ?","La caméra de la maison et un vieux téléphone Android peuvent-ils servir de babyphone ? Matériel, emplacement, tests, et quand mieux vaut en acheter un.","Caméra IP et vieux téléphone en babyphone"],
+  "es": ["¿Pueden tu cámara y un móvil viejo ser el vigilabebés?","¿La cámara de casa y un móvil Android viejo pueden ser tu vigilabebés? Qué necesitas, dónde colocarla, qué probar y cuándo conviene comprar uno.","Usar una cámara IP y un móvil viejo como vigilabebés"],
+  "it": ["La telecamera di casa e un vecchio telefono possono fare da baby monitor?","La telecamera di casa e un vecchio telefono Android possono fare da baby monitor? Cosa serve, dove metterla, cosa provare e quando conviene comprarne uno.","Telecamera IP e vecchio telefono come baby monitor"],
+  "nl": ["Kunnen je camera en een oude telefoon je babyfoon zijn?","Kunnen je camera en een oude Android-telefoon je babyfoon zijn? Wat je nodig hebt, waar je hem ophangt, wat je test en wanneer je er beter een koopt.","IP-camera en oude telefoon als babyfoon gebruiken"],
+  "pl": ["Czy domowa kamera i stary telefon mogą być nianią elektroniczną?","Czy domowa kamera i stary telefon z Androidem zastąpią nianię elektroniczną? Co jest potrzebne, gdzie ją umieścić, co sprawdzić i kiedy lepiej kupić nową.","Kamera IP i stary telefon jako niania elektroniczna"],
+  "tr": ["Evdeki kamera ve eski bir telefon bebek monitörü olabilir mi?","Evdeki kamera ve eski bir Android telefon bebek monitörü olabilir mi? Neler gerekir, kamera nereye konur, neler denenmeli ve ne zaman monitör almak daha iyi.","IP kamera ve eski telefonu bebek monitörü yapın"],
+  "ja": ["家のカメラと古いスマホはベビーモニターになる？","手持ちのネットワークカメラと古いAndroidスマホはベビーモニターになる？必要なもの、設置場所、事前の確認、専用機を選ぶべき場合をまとめました。","家のカメラと古いスマホをベビーモニターにする方法"],
+  "ko": ["집 카메라와 안 쓰는 휴대폰이 베이비 모니터가 될 수 있을까요?","집에 있는 IP 카메라와 오래된 안드로이드 폰이 베이비 모니터가 될 수 있을까요? 준비물, 설치 위치, 미리 확인할 것, 전용 제품이 나은 경우를 정리했습니다.","집 카메라와 안 쓰는 휴대폰을 베이비 모니터로 쓰는 법"],
+  "id": ["Bisakah kamera di rumah dan HP lama menjadi baby monitor?","Bisakah kamera di rumah dan HP Android lama menjadi baby monitor? Yang dibutuhkan, letak kamera, hal yang perlu diuji, dan kapan lebih baik membeli.","Kamera IP dan HP lama sebagai baby monitor"],
+  "pt-br": ["Sua câmera e um celular antigo podem ser a babá eletrônica?","A câmera de casa e um celular Android antigo podem ser a babá eletrônica? O que você precisa, onde colocar, o que testar e quando vale comprar uma.","Câmera IP e celular antigo como babá eletrônica"],
+  "zh": ["家里的摄像头和旧手机，能当婴儿监视器吗？","家里现有的网络摄像头和旧安卓手机，能不能当婴儿监视器？需要什么、摄像头放哪里、使用前要测试什么，以及什么时候买专用的更合适。","用家里的摄像头和旧手机做婴儿监视器"],
+  "fa": ["آیا دوربین خانه و یک گوشی قدیمی می‌توانند بیبی مانیتور باشند؟","آیا دوربین خانه و یک گوشی اندروید قدیمی می‌توانند بیبی مانیتور باشند؟ چه لازم دارید، دوربین را کجا بگذارید، چه چیزی را امتحان کنید و کی خرید بهتر است.","دوربین خانه و گوشی قدیمی به‌جای بیبی مانیتور"],
+};
