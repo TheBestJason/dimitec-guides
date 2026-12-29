@@ -14,7 +14,7 @@
     "pcBody": "Windows için ProSight, RTSP ve ONVIF kameraları kendi diskinize kaydeder ve kişi ve araç görülen anları bulur. Kayıtlar ve tanıma bilgisayarınızda kalır.",
     "pcBeta": "Bu bir deneme sürümüdür; İngilizce, Basitleştirilmiş Çince ve Farsça kullanılabilir. Şimdiye kadar daha çok simüle edilmiş kameralarla denendi; gerçek kameralarla pürüzler çıkabilir. Kurulum dosyası henüz imzalı olmadığı için Windows bilinmeyen yayımcı uyarısı gösterir.",
     "pcLink": "Windows için ProSight hakkında",
-    "appEnglish": "Uygulamanın menüleri İngilizcedir.",
+    "appEnglish": "Uygulama Türkçe dahil 14 dilde kullanılabilir.",
     "pageTitle": "{brand} RTSP URL'si ve Android kurulumu",
     "pageDesc": "{brand} kameralarda RTSP ve ONVIF'i açma, tam akış adresi ve portlar ve bunları ev ağınızda Android'de izleme.",
     "h1": "{brand} kameraları bulut olmadan Android'de nasıl izlenir",

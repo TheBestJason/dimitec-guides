@@ -26,8 +26,8 @@ Mexico, so use neutral Spanish (no vosotros, no regional slang). pt-br is Brazil
   translation in brackets after the first mention in a step.
 
 ## Fill in
-- `ui.appEnglish` is empty in English. Set it to one sentence in your language meaning
-  "The app's menus are in English."
+- `ui.appEnglish` is one sentence in your language meaning
+  "The app is available in 14 languages, including yours."
 - `titles`: translate only the joining word ("HiLook and HiWatch" → "HiLook und HiWatch"); keep
   brand names. You may omit titles that don't change.
 - `procs.*.ports`: translate only words like "not", "plain", "legacy firmware only".
