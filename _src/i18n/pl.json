@@ -20,6 +20,8 @@
     "h1": "Jak oglądać kamery {brand} na Androidzie bez chmury",
     "lede": "Kamery {brand} działają na platformie <strong>{platform}</strong>. Ten poradnik dotyczy następujących urządzeń: {applies}. Wykonaj poniższe kroki, aby włączyć lokalny strumień wideo kamery, a potem dodaj ją do przeglądarki obrazu, takiej jak ProSight.",
     "quickRef": "W skrócie",
+    "answer": "Adres RTSP kamer {brand} to {url}.",
+    "answerPorts": "ONVIF używa portu {onvif}, a RTSP portu {rtsp}.",
     "streamAddress": "Adres strumienia",
     "streamLegend": "&lt;u&gt; i &lt;p&gt; to nazwa użytkownika i hasło kamery; &lt;ip&gt; to jej adres w twojej sieci.",
     "ports": "Porty",

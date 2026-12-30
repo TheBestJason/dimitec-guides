@@ -20,6 +20,8 @@
     "h1": "Como ver câmeras {brand} no Android sem a nuvem",
     "lede": "As câmeras {brand} usam a plataforma <strong>{platform}</strong>. Este guia abrange {applies}. Siga os passos para ativar o stream de vídeo local da câmera e depois adicione-a a um visualizador como o ProSight.",
     "quickRef": "Referência rápida",
+    "answer": "O endereço RTSP das câmeras {brand} é {url}.",
+    "answerPorts": "O ONVIF usa a porta {onvif} e o RTSP, a porta {rtsp}.",
     "streamAddress": "Endereço do stream",
     "streamLegend": "&lt;u&gt; e &lt;p&gt; são o usuário e a senha da câmera; &lt;ip&gt; é o endereço dela na sua rede.",
     "ports": "Portas",

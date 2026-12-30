@@ -20,6 +20,8 @@
     "h1": "{brand} kameraları bulut olmadan Android'de nasıl izlenir",
     "lede": "{brand} kameraları şu platformu kullanır: <strong>{platform}</strong>. Bu rehber şunları kapsar: {applies}. Kameranın yerel video akışını açmak için adımları izleyin, ardından kamerayı ProSight gibi bir görüntüleyiciye ekleyin.",
     "quickRef": "Hızlı başvuru",
+    "answer": "{brand} kameraların RTSP adresi: {url}.",
+    "answerPorts": "ONVIF {onvif} numaralı portu, RTSP {rtsp} numaralı portu kullanır.",
     "streamAddress": "Akış adresi",
     "streamLegend": "&lt;u&gt; ve &lt;p&gt; kameranın kullanıcı adı ve parolasıdır; &lt;ip&gt; ise kameranın ağınızdaki adresidir.",
     "ports": "Portlar",

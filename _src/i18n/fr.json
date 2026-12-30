@@ -20,6 +20,8 @@
     "h1": "Comment regarder vos caméras {brand} sur Android sans le cloud",
     "lede": "Les caméras {brand} reposent sur la plateforme <strong>{platform}</strong>. Ce guide concerne : {applies}. Suivez les étapes pour activer le flux vidéo local de la caméra, puis ajoutez-la à une application de visionnage comme ProSight.",
     "quickRef": "Aide-mémoire",
+    "answer": "L'adresse RTSP des caméras {brand} est {url}.",
+    "answerPorts": "ONVIF utilise le port {onvif} et RTSP le port {rtsp}.",
     "streamAddress": "Adresse du flux",
     "streamLegend": "&lt;u&gt; et &lt;p&gt; sont le nom d'utilisateur et le mot de passe de la caméra ; &lt;ip&gt; est son adresse sur votre réseau.",
     "ports": "Ports",

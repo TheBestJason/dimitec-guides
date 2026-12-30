@@ -20,6 +20,8 @@
     "h1": "{brand}-camera's bekijken op Android zonder cloud",
     "lede": "{brand}-camera's draaien op het <strong>{platform}</strong>-platform. Deze handleiding behandelt {applies}. Volg de stappen om de lokale videostream van de camera aan te zetten en voeg hem daarna toe aan een viewer zoals ProSight.",
     "quickRef": "Snel overzicht",
+    "answer": "Het RTSP-adres van {brand}-camera's is {url}.",
+    "answerPorts": "ONVIF gebruikt poort {onvif}, RTSP poort {rtsp}.",
     "streamAddress": "Streamadres",
     "streamLegend": "&lt;u&gt; en &lt;p&gt; zijn de gebruikersnaam en het wachtwoord van de camera; &lt;ip&gt; is het adres van de camera in je netwerk.",
     "ports": "Poorten",

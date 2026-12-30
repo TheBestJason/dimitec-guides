@@ -100,6 +100,7 @@ const EN_UI = {
   pageDesc: 'How to switch on RTSP and ONVIF on {brand} cameras, the exact stream address and ports, and how to watch them on Android on your home network.',
   h1: 'How to view {brand} cameras on Android without the cloud',
   lede: '{brand} cameras run on the <strong>{platform}</strong> platform. This guide covers {applies}. Follow the steps to turn on the camera\'s local video stream, then add it to a viewer such as ProSight.',
+  answer: 'The RTSP address of {brand} cameras is {url}.', answerPorts: 'ONVIF uses port {onvif} and RTSP uses port {rtsp}.',
   quickRef: 'Quick reference', streamAddress: 'Stream address',
   streamLegend: '&lt;u&gt; and &lt;p&gt; are the camera\'s username and password; &lt;ip&gt; is its address on your network.',
   ports: 'Ports', modelsInLookup: 'Models in our lookup', findModel: 'find your exact model',
@@ -319,6 +320,9 @@ for (const code of langs) {
       step: proc.steps.map((t, i) => ({ '@type': 'HowToStep', position: i + 1, text: t })),
     };
     const urls = rows.map(r => `<li>${rows.length > 1 ? esc(r.name) + ': ' : ''}<code>${esc(r.rtsp)}</code></li>`).join('');
+    // The answer in one sentence, first on the page: what search snippets and AI assistants quote
+    const rp = (en.procs[p.proc].ports.match(/RTSP (\d+)/) || [])[1], stream = new Set(rows.map(r => r.rtsp)).size === 1 && /^rtsp:\/\/(?!<bridge)\S+$/.test(rows[0].rtsp) ? rows[0].rtsp : '';
+    const answer = [stream && fill(L.ui.answer, { brand: esc(brand), url: `<code>${esc(stream)}</code>` }), port && rp && fill(L.ui.answerPorts, { onvif: port, rtsp: rp })].filter(Boolean).join(' ');
     const platform = en.procs[p.proc].name.replace(/ platform$/, '');
     const body = `
 <p class="eyebrow">${esc(proc.name)}</p>
@@ -327,7 +331,8 @@ for (const code of langs) {
 
 <section class="facts">
   <h2>${esc(L.ui.quickRef)}</h2>
-  <dl>
+${answer ? `  <p>${answer}</p>
+` : ''}  <dl>
     <dt>${esc(L.ui.streamAddress)}</dt><dd><ul class="plain">${urls}</ul><span class="small">${L.ui.streamLegend}</span></dd>
     ${proc.ports ? `<dt>${esc(L.ui.ports)}</dt><dd>${esc(proc.ports)}</dd>` : ''}
     <dt>${esc(L.ui.modelsInLookup)}</dt><dd>${models.toLocaleString(num)} — <a href="${LOOKUP}">${esc(L.ui.findModel)}</a></dd>

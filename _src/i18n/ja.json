@@ -20,6 +20,8 @@
     "h1": "{brand} カメラをクラウドなしで Android で見る方法",
     "lede": "{brand} カメラは <strong>{platform}</strong> プラットフォームで動作しています。このガイドの対象は {applies} です。手順に従ってカメラのローカル映像ストリームを有効にし、ProSight などのビューアに追加してください。",
     "quickRef": "早見表",
+    "answer": "{brand} カメラの RTSP アドレスは {url} です。",
+    "answerPorts": "ONVIF はポート {onvif}、RTSP はポート {rtsp} を使います。",
     "streamAddress": "ストリームアドレス",
     "streamLegend": "&lt;u&gt; と &lt;p&gt; はカメラのユーザー名とパスワード、&lt;ip&gt; はネットワーク上のカメラのアドレスです。",
     "ports": "ポート",

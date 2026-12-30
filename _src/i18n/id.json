@@ -20,6 +20,8 @@
     "h1": "Cara melihat kamera {brand} di Android tanpa cloud",
     "lede": "Kamera {brand} berjalan di platform <strong>{platform}</strong>. Panduan ini mencakup {applies}. Ikuti langkah-langkahnya untuk menyalakan stream video lokal kamera, lalu tambahkan ke penampil seperti ProSight.",
     "quickRef": "Referensi cepat",
+    "answer": "Alamat RTSP kamera {brand} adalah {url}.",
+    "answerPorts": "ONVIF memakai port {onvif}, RTSP memakai port {rtsp}.",
     "streamAddress": "Alamat stream",
     "streamLegend": "&lt;u&gt; dan &lt;p&gt; adalah nama pengguna dan kata sandi kamera; &lt;ip&gt; adalah alamatnya di jaringan Anda.",
     "ports": "Port",

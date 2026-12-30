@@ -20,6 +20,8 @@
     "h1": "클라우드 없이 Android에서 {brand} 카메라를 보는 방법",
     "lede": "{brand} 카메라는 <strong>{platform}</strong> 플랫폼에서 동작합니다. 이 가이드의 대상: {applies}. 아래 단계에 따라 카메라의 로컬 영상 스트림을 켠 다음 ProSight 같은 뷰어에 추가하세요.",
     "quickRef": "빠른 참조",
+    "answer": "{brand} 카메라의 RTSP 주소: {url}.",
+    "answerPorts": "ONVIF는 {onvif}번 포트, RTSP는 {rtsp}번 포트를 사용합니다.",
     "streamAddress": "스트림 주소",
     "streamLegend": "&lt;u&gt;와 &lt;p&gt;는 카메라의 사용자 이름과 비밀번호이고, &lt;ip&gt;는 네트워크에서의 카메라 주소입니다.",
     "ports": "포트",

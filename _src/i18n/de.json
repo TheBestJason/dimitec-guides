@@ -20,6 +20,8 @@
     "h1": "{brand}-Kameras unter Android ansehen – ohne Cloud",
     "lede": "{brand}-Kameras laufen auf der Plattform <strong>{platform}</strong>. Diese Anleitung gilt für {applies}. Folge den Schritten, um den lokalen Videostream der Kamera einzuschalten, und füge sie dann in einem Viewer wie ProSight hinzu.",
     "quickRef": "Kurzübersicht",
+    "answer": "Die RTSP-Adresse von {brand}-Kameras lautet {url}.",
+    "answerPorts": "ONVIF nutzt Port {onvif}, RTSP Port {rtsp}.",
     "streamAddress": "Stream-Adresse",
     "streamLegend": "&lt;u&gt; und &lt;p&gt; sind Benutzername und Passwort der Kamera; &lt;ip&gt; ist ihre Adresse in deinem Netzwerk.",
     "ports": "Ports",

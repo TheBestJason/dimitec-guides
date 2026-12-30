@@ -20,6 +20,8 @@
     "h1": "Come vedere le telecamere {brand} su Android senza il cloud",
     "lede": "Le telecamere {brand} si basano sulla piattaforma <strong>{platform}</strong>. Questa guida riguarda: {applies}. Segui i passaggi per attivare il flusso video locale della telecamera, poi aggiungila a un visualizzatore come ProSight.",
     "quickRef": "Riepilogo rapido",
+    "answer": "L'indirizzo RTSP delle telecamere {brand} è {url}.",
+    "answerPorts": "ONVIF usa la porta {onvif}, RTSP la porta {rtsp}.",
     "streamAddress": "Indirizzo del flusso",
     "streamLegend": "&lt;u&gt; e &lt;p&gt; sono il nome utente e la password della telecamera; &lt;ip&gt; è il suo indirizzo nella tua rete.",
     "ports": "Porte",
